@@ -107,6 +107,10 @@ python -m src.features
 
 # Fase 2 — Famílias B e C: E5 + Regressão Logística, SetFit e 5 encoders fine-tunados (requer GPU)
 python -m src.train_encoder
+
+# Fase 3 — Família D: LLMs em zero-shot e few-shot
+python -m src.llm          # monta os prompts e estima o custo (nenhuma chamada de API)
+python -m src.llm --run    # executa as chamadas dos modelos com chave configurada
 ```
 
 A Fase 1 grava em `outputs/metrics/` as tabelas `phase1_results.csv` (uma linha por combinação), `phase1_val_grid.csv` (todas as configurações avaliadas na validação), `phase1_cv_folds.csv` (métricas por fold) e `phase1_report.json` (melhor clássico e ambiente); em `outputs/predictions/`, as predições de validação e fora-do-fold; e em `outputs/figures/`, o mapa de calor e o ranking da grade. O conjunto de teste não é lido antes da Fase 5.
@@ -122,6 +126,8 @@ from src.train_encoder import predict_with_saved_encoder, run_phase2_pipeline
 run_phase2_pipeline(checkpoint_dir=ENCODER_CHECKPOINTS_DIR)  # treina de novo as execuções sem checkpoint em disco
 saida = predict_with_saved_encoder(ENCODER_CHECKPOINTS_DIR / "bertimbau_large" / "seed_42", textos)
 ```
+
+A Fase 3 precisa das chaves de API em um arquivo `.env` na raiz (copie `.env.example`); modelos sem chave são ignorados. Os modelos, preços e a quantidade de exemplos do few-shot ficam em `LLM_MODELS` e nas constantes `LLM_*` de `src/config.py`. Sem `--run`, o comando grava apenas o prompt e os exemplos (`outputs/llm_responses/phase3_prompts.json`) e a estimativa de custo (`outputs/metrics/phase3_cost_estimate.csv`). Com `--run`, cada resposta é gravada em `outputs/llm_responses/` assim que chega, então a execução pode ser interrompida e retomada sem repetir chamadas; ao final saem `phase3_results.csv` (métricas, respostas inválidas, custo por 1.000 textos e latência), `phase3_report.json` e as predições de validação.
 
 
 ---

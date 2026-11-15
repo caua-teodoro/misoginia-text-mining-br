@@ -298,6 +298,68 @@ PHASE2_CV_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase2_family_b_cv_oof_predictio
 # do Git (`models/` está no .gitignore) e são usados no ensemble (Fase 4) e no teste (Fase 5).
 ENCODER_CHECKPOINTS_DIR = ROOT_DIR / "models" / "encoders"
 
+# =============================================================================
+# 7. Família D — LLMs (Fase 3)
+# =============================================================================
+# Três LLMs, em zero-shot e few-shot.
+#
+# `price_in` / `price_out`: preço por 1 milhão de tokens, na moeda `currency`.
+# `est_output_tokens`: tokens de saída por texto usados na estimativa prévia de custo
+#   (a resposta tem ~10 tokens; modelos com raciocínio cobram o raciocínio como saída).
+# `temperature`: 0.0 quando o provedor aceita o parâmetro; None quando o rejeita.
+LLM_MODELS = {
+    "sabia": {
+        "label": "Sabiá-4 (Maritaca)",
+        "provider": "maritaca",
+        "model": "sabia-4",
+        "api_key_env": "MARITACA_API_KEY",
+        "base_url": "https://chat.maritaca.ai/api",
+        "price_in": 5.00,
+        "price_out": 20.00,
+        "currency": "BRL",
+        "temperature": 0.0,
+        "est_output_tokens": 20,
+    },
+    "gpt": {
+        "label": "GPT-6.1 Sol (OpenAI)",
+        "provider": "openai",
+        "model": "gpt-6.1-sol",
+        "api_key_env": "OPENAI_API_KEY",
+        "base_url": None,
+        "price_in": 2.00,
+        "price_out": 10.00,
+        "currency": "USD",
+        "temperature": 0.0,
+        "est_output_tokens": 200,
+    },
+    "gemini": {
+        "label": "Gemini 1.5 Pro (Google)",
+        "provider": "gemini",
+        "model": "gemini-1.5-pro",
+        "api_key_env": "GEMINI_API_KEY",
+        # Endpoint do Gemini compatível com a API da OpenAI
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "price_in": 1.25,
+        "price_out": 5.00,
+        "currency": "USD",
+        "temperature": 0.0,
+        "est_output_tokens": 20,
+    },
+}
+LLM_SETTINGS = ["zero_shot", "few_shot"]
+LLM_FEW_SHOT_K = 8                 # exemplos fixos, 2 por combinação classe x fonte, tirados do treino (572)
+LLM_MAX_OUTPUT_TOKENS = 2048       # folga para o raciocínio interno dos modelos que raciocinam
+LLM_MAX_WORKERS = 4                # chamadas simultâneas por modelo
+LLM_MAX_RETRIES = 5
+LLM_BRL_PER_USD = 5.14             # câmbio informado na página de preços da Maritaca (2026-11-15)
+LLM_CHARS_PER_TOKEN = 3.0          # aproximação conservadora para a estimativa prévia (português)
+
+PHASE3_PROMPTS_FILE = LLM_RESPONSES_DIR / "phase3_prompts.json"
+PHASE3_COST_ESTIMATE_FILE = METRICS_DIR / "phase3_cost_estimate.csv"
+PHASE3_RESULTS_FILE = METRICS_DIR / "phase3_results.csv"
+PHASE3_REPORT_FILE = METRICS_DIR / "phase3_report.json"
+PHASE3_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase3_val_predictions.csv"
+
 
 def ensure_directories() -> None:
     """Garante que toda a árvore de diretórios do projeto exista."""

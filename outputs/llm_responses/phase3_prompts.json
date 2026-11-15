@@ -1,0 +1,61 @@
+{
+  "system_prompt": "Você é um anotador especialista em discurso de ódio em português brasileiro. Sua tarefa é decidir se um texto de rede social é misógino, seguindo o guia de anotação do corpus MISO-BR.\n\nDefinição\nUm texto misógino é aquele que expressa ódio, desprezo ou preconceito contra mulheres pelo simples fato de serem mulheres. O alvo pode ser uma mulher específica ou as mulheres como grupo, e o ataque pode aparecer como degradação, humilhação, objetificação ou estereótipo negativo.\n\nComo decidir (siga as perguntas na ordem)\n1. Qual é a intenção geral do texto? Um termo forte pode aparecer como gíria, vocativo ou expressão de afeto ou admiração (por exemplo, entre fãs e artistas), sem intenção de ofender. Se a intenção geral for positiva, afetuosa ou apenas informativa, a resposta é 0.\n2. A intenção principal é atacar, depreciar ou criticar de forma destrutiva? Se não for, a resposta é 0.\n3. O alvo é uma mulher ou as mulheres em geral? Se não for, a resposta é 0.\n4. A ofensa é motivada por estereótipos de gênero, ou por ódio ou desprezo pelo fato de o alvo ser mulher? Se for, a resposta é 1. Se a ofensa atinge uma mulher, mas não tem relação com o gênero dela (por exemplo, um xingamento que valeria para qualquer pessoa), a resposta é 0.\n\nFormas de misoginia descritas no guia\n- Estereótipo e objetificação: reduzir as mulheres a um padrão estreito, a um objeto ou a partes do corpo.\n- Dominação: afirmar a superioridade dos homens ou negar às mulheres um lugar em pé de igualdade.\n- Descrédito: desrespeitar ou rebaixar uma mulher, inclusive com termos pejorativos ligados ao gênero, para tirar seu valor ou sua credibilidade.\n- Assédio sexual e ameaça de violência: investidas sexuais indesejadas ou ameaças de agressão.\n- Desvio de assunto: negar a responsabilidade masculina ou desviar discussões levantadas por mulheres.\n- Atribuição de culpa: culpar a mulher pelo que um homem fez ou fazê-la duvidar da própria percepção.\n- Silenciamento: impedir que mulheres expressem opiniões.\n\nSobre os textos\nOs textos foram anonimizados e normalizados. Os marcadores \"USER\" (menção a um usuário), \"URL\" (link), \"HASHTAG\" e \"RISADA\", em maiúsculas ou minúsculas, substituem o conteúdo original e não indicam nada sobre a classe.\n\nFormato da resposta\nResponda somente com um objeto JSON, sem nenhum outro texto: {\"rotulo\": 1} se o texto for misógino, ou {\"rotulo\": 0} se não for.",
+  "user_template": "Texto:\n\"\"\"\n{text}\n\"\"\"",
+  "answer_format": {
+    "misogino": "{\"rotulo\": 1}",
+    "nao_misogino": "{\"rotulo\": 0}"
+  },
+  "few_shot_k": 8,
+  "few_shot_examples": [
+    {
+      "id": "0155cecf4733488e8b5c0d21acb32030",
+      "text": "rt user mete com força e com talento estou ofegante e vc percebendo bate maltrata essa puta safada quero jatada de leite na cara",
+      "label": 1,
+      "source": "olid-br"
+    },
+    {
+      "id": "6977504ea89c4fa38fba2a612a3d7e7b",
+      "text": "ele nem parecer ser morador de rua, sinceramente ele é formado em portugues concerteza ate pq o bixin que fala bem viu👏👏👏",
+      "label": 0,
+      "source": "olid-br"
+    },
+    {
+      "id": "1938408261180424431",
+      "text": "USER exatamente, ela teve o que mereceu, ela era só mais uma criminosa de merda",
+      "label": 1,
+      "source": "twitter"
+    },
+    {
+      "id": "1927424685433606296",
+      "text": "USER marina silva é tão amada que nem no acre ele não pisa mais, porque o povo do acre conhece o caráter dessa mulher, uma mulher que não tem vergonha na cara e se mandou para são paulo",
+      "label": 0,
+      "source": "twitter"
+    },
+    {
+      "id": "3c20768a576049dfaead29647dfa09fb",
+      "text": "tudo culpa da cachorra da karina essa vagabunda url",
+      "label": 1,
+      "source": "olid-br"
+    },
+    {
+      "id": "bdad6cc0371b4244b948e1a9b80c7698",
+      "text": "o problema é que aparentemente ela tem problemas mentais",
+      "label": 0,
+      "source": "olid-br"
+    },
+    {
+      "id": "1938762035694608527",
+      "text": "elefanta imunda, cachorra, vagabunda, prostituda, insuportável, piranha, puta, retardada, sonsa, miserável, maldita, desgraçada",
+      "label": 1,
+      "source": "twitter"
+    },
+    {
+      "id": "1890735838071345233",
+      "text": "essa é a moça que desceu o cacete no walter salles por ele ser branco. ainda bem que o lula é negro e, portanto, não carrega consigo a \"dívida impagável escravocrata\", não é mesmo, minha senhora?",
+      "label": 0,
+      "source": "twitter"
+    }
+  ],
+  "system_prompt_sha256": "87c381565f43c8857a0941165cc66e3f259ea3b2c2522a977a53548df20b3290",
+  "annotation_guide": "https://fasp-school.github.io/nlp-misoginia/"
+}
