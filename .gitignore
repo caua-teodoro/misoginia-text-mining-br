@@ -33,6 +33,8 @@ __pycache__/
 models/
 checkpoints/
 outputs/checkpoints/
+outputs/predictions/cache_*.npz
+outputs/metrics/*_cache.json
 wandb/
 mlruns/
 .hf_cache/

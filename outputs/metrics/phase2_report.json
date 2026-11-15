@@ -1,0 +1,227 @@
+{
+  "phase": "Fase 2 — Embeddings Congelados e Encoders Fine-Tunados (Famílias B e C)",
+  "environment": {
+    "python": "3.14.7",
+    "torch": "2.11.0+cu128",
+    "cuda_available": "True",
+    "device_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "transformers": "5.23.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "protocol": {
+    "train_size": 572,
+    "val_size": 144,
+    "test_set_used": false,
+    "transformer_seeds": [
+      42,
+      100,
+      2024
+    ],
+    "encoder_lr_grid": [
+      2e-05,
+      3e-05,
+      5e-05
+    ],
+    "encoder_max_epochs": 10,
+    "encoder_early_stopping_patience": 3,
+    "encoder_max_length": 160
+  },
+  "best_overall_phase2": {
+    "family": "B",
+    "model_key": "e5_base",
+    "model": "multilingual-E5 + Regressão Logística",
+    "hf_id": "intfloat/multilingual-e5-base",
+    "params": {
+      "C": 10.0
+    },
+    "val_f1_macro_mean": 0.7842,
+    "val_f1_macro_std": 0.0,
+    "val_roc_auc_mean": 0.8312,
+    "val_pr_auc_mean": 0.8409,
+    "val_f1_macro_twitter_mean": 0.725,
+    "val_f1_macro_olid_mean": 0.7966,
+    "train_time_s_mean": 3.23,
+    "latency_ms_per_1k_mean": 5615.59
+  },
+  "best_family_b": {
+    "model_key": "e5_base",
+    "model": "multilingual-E5 + Regressão Logística",
+    "params": {
+      "C": 10.0
+    },
+    "val_f1_macro_mean": 0.7842,
+    "val_f1_macro_std": 0.0,
+    "cv_f1_macro_mean": 0.7405,
+    "cv_f1_macro_std": 0.0326,
+    "train_time_s_mean": 3.23
+  },
+  "best_family_c": {
+    "model_key": "bertimbau_large",
+    "model": "BERTimbau Large",
+    "params": {
+      "learning_rate": 2e-05
+    },
+    "val_f1_macro_mean": 0.7816,
+    "val_f1_macro_std": 0.0047,
+    "train_time_s_mean": 286.37
+  },
+  "ranking_summary": [
+    {
+      "rank_val": 1,
+      "family": "B",
+      "model": "multilingual-E5 + Regressão Logística",
+      "params": {
+        "C": 10.0
+      },
+      "val_f1_macro_mean": 0.7842,
+      "val_f1_macro_std": 0.0,
+      "val_roc_auc_mean": 0.8312,
+      "val_pr_auc_mean": 0.8409,
+      "cv_f1_macro_mean": 0.7405,
+      "train_time_s_mean": 3.23,
+      "latency_ms_per_1k_mean": 5615.59
+    },
+    {
+      "rank_val": 2,
+      "family": "C",
+      "model": "BERTimbau Large",
+      "params": {
+        "learning_rate": 2e-05
+      },
+      "val_f1_macro_mean": 0.7816,
+      "val_f1_macro_std": 0.0047,
+      "val_roc_auc_mean": 0.852,
+      "val_pr_auc_mean": 0.8674,
+      "cv_f1_macro_mean": null,
+      "train_time_s_mean": 286.37,
+      "latency_ms_per_1k_mean": 7958.19
+    },
+    {
+      "rank_val": 3,
+      "family": "C",
+      "model": "Albertina PT-BR 100M",
+      "params": {
+        "learning_rate": 3e-05
+      },
+      "val_f1_macro_mean": 0.7753,
+      "val_f1_macro_std": 0.0262,
+      "val_roc_auc_mean": 0.799,
+      "val_pr_auc_mean": 0.7995,
+      "cv_f1_macro_mean": null,
+      "train_time_s_mean": 421.78,
+      "latency_ms_per_1k_mean": 42880.0
+    },
+    {
+      "rank_val": 4,
+      "family": "C",
+      "model": "BERTimbau Base",
+      "params": {
+        "learning_rate": 5e-05
+      },
+      "val_f1_macro_mean": 0.7608,
+      "val_f1_macro_std": 0.0113,
+      "val_roc_auc_mean": 0.8332,
+      "val_pr_auc_mean": 0.8457,
+      "cv_f1_macro_mean": null,
+      "train_time_s_mean": 53.9,
+      "latency_ms_per_1k_mean": 2803.3
+    },
+    {
+      "rank_val": 5,
+      "family": "C",
+      "model": "BERTabaporu",
+      "params": {
+        "learning_rate": 2e-05
+      },
+      "val_f1_macro_mean": 0.7449,
+      "val_f1_macro_std": 0.0176,
+      "val_roc_auc_mean": 0.8316,
+      "val_pr_auc_mean": 0.8358,
+      "cv_f1_macro_mean": null,
+      "train_time_s_mean": 73.53,
+      "latency_ms_per_1k_mean": 2941.76
+    },
+    {
+      "rank_val": 6,
+      "family": "C",
+      "model": "XLM-RoBERTa base",
+      "params": {
+        "learning_rate": 3e-05
+      },
+      "val_f1_macro_mean": 0.7448,
+      "val_f1_macro_std": 0.0238,
+      "val_roc_auc_mean": 0.8117,
+      "val_pr_auc_mean": 0.8195,
+      "cv_f1_macro_mean": null,
+      "train_time_s_mean": 128.54,
+      "latency_ms_per_1k_mean": 3477.21
+    },
+    {
+      "rank_val": 7,
+      "family": "B",
+      "model": "SetFit (multilingual-E5)",
+      "params": {
+        "num_iterations": 2,
+        "C": 10.0
+      },
+      "val_f1_macro_mean": 0.729,
+      "val_f1_macro_std": 0.0208,
+      "val_roc_auc_mean": 0.8061,
+      "val_pr_auc_mean": 0.8089,
+      "cv_f1_macro_mean": null,
+      "train_time_s_mean": 59.09,
+      "latency_ms_per_1k_mean": 3278.24
+    }
+  ],
+  "reference_phase1_best_classic": {
+    "classifier": "nbsvm",
+    "representation": "tfidf_char",
+    "model": "NB-SVM + TF-IDF caracteres (3–5)",
+    "params": {
+      "beta": 1.0,
+      "C": 10.0
+    },
+    "n_features": 12164,
+    "val": {
+      "f1_macro": 0.679,
+      "precision_pos": 0.7097,
+      "recall_pos": 0.6111,
+      "f1_pos": 0.6567,
+      "pr_auc": 0.7909,
+      "roc_auc": 0.7623
+    },
+    "cv_mean": {
+      "f1_macro": 0.7288,
+      "precision_pos": 0.7595,
+      "recall_pos": 0.6777,
+      "f1_pos": 0.7148,
+      "pr_auc": 0.824,
+      "roc_auc": 0.7969
+    },
+    "cv_std": {
+      "f1_macro": 0.0292,
+      "precision_pos": 0.0447,
+      "recall_pos": 0.0445,
+      "f1_pos": 0.0313,
+      "pr_auc": 0.028,
+      "roc_auc": 0.0283
+    },
+    "cv_f1_macro_by_source": {
+      "twitter": 0.7221,
+      "olid": 0.6793
+    },
+    "rank_val": 1,
+    "train_time_s": 0.254,
+    "latency_ms_per_1k": 209.15
+  },
+  "reference_baselines_dissertation": {
+    "RandomForest_Dissertacao_F1_Macro": 0.676,
+    "BERTimbau_Dissertacao_F1_Macro": 0.833
+  },
+  "figures": {
+    "ranking_and_cost_figure": "outputs\\figures\\phase2_ranking_and_cost.png",
+    "lr_search_figure": "outputs\\figures\\phase2_lr_search.png"
+  }
+}

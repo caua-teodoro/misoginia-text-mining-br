@@ -174,6 +174,126 @@ PHASE1_REPORT_FILE = METRICS_DIR / "phase1_report.json"
 PHASE1_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase1_val_predictions.csv"
 PHASE1_CV_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase1_cv_oof_predictions.csv"
 
+# =============================================================================
+# 6. Famílias B e C — Embeddings Congelados, SetFit e Encoders (Fase 2)
+# =============================================================================
+ENCODER_MAX_LENGTH = 160
+ENCODER_PATIENCE = 3
+ENCODER_WEIGHT_DECAY = 0.01
+ENCODER_WARMUP_RATIO = 0.10
+ENCODER_MAX_GRAD_NORM = 1.0
+
+# Família B — Parte 1: Embeddings congelados + Regressão Logística
+FAMILY_B_EMBEDDING_MODELS = {
+    "e5_base": {
+        "label": "multilingual-E5 + Regressão Logística",
+        "hf_id": "intfloat/multilingual-e5-base",
+        "query_prefix": "query: ",
+        "batch_size": 32,
+        "optional": False,
+    },
+    "bge_m3": {
+        "label": "BGE-M3 + Regressão Logística",
+        "hf_id": "BAAI/bge-m3",
+        "query_prefix": "",
+        "batch_size": 16,
+        "optional": True,
+    },
+}
+FAMILY_B_LOGREG_C_GRID = [0.01, 0.1, 1.0, 10.0, 100.0]
+
+# Família B — Parte 2: SetFit (ajuste contrastivo de pares + cabeça linear)
+SETFIT_CONFIG = {
+    "key": "setfit_e5",
+    "label": "SetFit (multilingual-E5)",
+    "hf_id": "intfloat/multilingual-e5-base",
+    "query_prefix": "query: ",
+    "batch_size": 16,
+    "grad_accum": 2,
+    "num_epochs": 1,
+    "body_learning_rate": 2e-5,
+    "num_iterations_grid": [1, 2],
+    "head_C_grid": [0.1, 1.0, 10.0],
+}
+
+# Família C: Encoders fine-tunados (5 obrigatórios no núcleo + 3 opcionais)
+FAMILY_C_MODELS = {
+    "bertimbau_base": {
+        "label": "BERTimbau Base",
+        "hf_id": "neuralmind/bert-base-portuguese-cased",
+        "batch_size": 16,
+        "grad_accum": 1,
+        "gradient_checkpointing": False,
+        "optional": False,
+    },
+    "bertimbau_large": {
+        "label": "BERTimbau Large",
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "batch_size": 8,
+        "grad_accum": 2,
+        "gradient_checkpointing": True,
+        "optional": False,
+    },
+    "bertabaporu": {
+        "label": "BERTabaporu",
+        "hf_id": "pablocosta/bertabaporu-base-uncased",
+        "batch_size": 16,
+        "grad_accum": 1,
+        "gradient_checkpointing": False,
+        "optional": False,
+    },
+    "albertina_100m": {
+        "label": "Albertina PT-BR 100M",
+        "hf_id": "PORTULAN/albertina-100m-portuguese-ptbr-encoder",
+        "batch_size": 16,
+        "grad_accum": 1,
+        "gradient_checkpointing": False,
+        "optional": False,
+    },
+    "xlm_roberta_base": {
+        "label": "XLM-RoBERTa base",
+        "hf_id": "FacebookAI/xlm-roberta-base",
+        "batch_size": 8,
+        "grad_accum": 2,
+        "gradient_checkpointing": True,
+        "optional": False,
+    },
+    "albertina_900m": {
+        "label": "Albertina PT-BR 900M",
+        "hf_id": "PORTULAN/albertina-900m-portuguese-ptbr-encoder",
+        "batch_size": 4,
+        "grad_accum": 4,
+        "gradient_checkpointing": True,
+        "optional": True,
+    },
+    "xlm_roberta_large": {
+        "label": "XLM-RoBERTa large",
+        "hf_id": "FacebookAI/xlm-roberta-large",
+        "batch_size": 8,
+        "grad_accum": 2,
+        "gradient_checkpointing": True,
+        "optional": True,
+    },
+    "mdeberta_v3": {
+        "label": "mDeBERTa-v3 base",
+        "hf_id": "microsoft/mdeberta-v3-base",
+        "batch_size": 8,
+        "grad_accum": 2,
+        "gradient_checkpointing": False,
+        "optional": True,
+    },
+}
+
+# Arquivos de saída da Fase 2
+PHASE2_LR_GRID_FILE = METRICS_DIR / "phase2_lr_search.csv"
+PHASE2_SEEDS_FILE = METRICS_DIR / "phase2_seeds_runs.csv"
+PHASE2_CV_FOLDS_FILE = METRICS_DIR / "phase2_family_b_cv_folds.csv"
+PHASE2_RESULTS_FILE = METRICS_DIR / "phase2_results.csv"
+PHASE2_REPORT_FILE = METRICS_DIR / "phase2_report.json"
+PHASE2_CACHE_FILE = METRICS_DIR / "phase2_runs_cache.json"
+PHASE2_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase2_val_predictions.csv"
+PHASE2_CV_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase2_family_b_cv_oof_predictions.csv"
+
 
 def ensure_directories() -> None:
     """Garante que toda a árvore de diretórios do projeto exista."""
