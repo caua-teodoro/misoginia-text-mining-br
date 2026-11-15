@@ -1,54 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[codz]
+*$py.class
+*.so
+
 # Ambientes virtuais
 .venv/
 venv/
 env/
-ENV/
+.env
+.env.*
 
-# Bytecode e caches do Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# IDEs / Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Caches de bibliotecas e modelos pesados (HuggingFace, PyTorch, pytest, etc.)
+.cache/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+models/
+checkpoints/
+wandb/
+lightning_logs/
 
-# Jupyter Notebook
-.ipynb_checkpoints/
-*/.ipynb_checkpoints/
+# Cache pesado de predições/embeddings intermediários (regerável via src/train_*.py)
+outputs/predictions/cache_*.npz
+outputs/predictions/cache_*.parquet
 
-# Variáveis de ambiente e chaves de API
-.env
-.env.*
-!.env.example
-
-# Pesos de modelos, checkpoints e caches pesados
+# Dados brutos pesados externos (exceto os congelados do projeto quando versionados)
+data/raw/unlabeled/
+data/raw/external_corpora/*.zip
+data/raw/external_corpora/*.tar.gz
 *.bin
 *.pt
 *.pth
 *.safetensors
 *.onnx
-*.gguf
-models/
-checkpoints/
-outputs/checkpoints/
-outputs/predictions/cache_*.npz
-outputs/metrics/*_cache.json
-wandb/
-mlruns/
-.hf_cache/
-huggingface_token*
-
-# Base não rotulada bruta pesada (exceto README/.gitkeep)
-data/raw/unlabeled/*.parquet
-data/raw/unlabeled/*.csv
-data/raw/unlabeled/*.jsonl
-
-# Arquivos de sistema e IDEs
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-*.swp
-*.swo

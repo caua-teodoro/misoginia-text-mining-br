@@ -1,44 +1,34 @@
-# =============================================================================
-# Dependências do Projeto: Detecção de Misoginia em PT-BR (MISO-BR)
-# =============================================================================
+# Ambiente unificado do projeto MISO-BR (Python 3.14.7 / CUDA 12.8 na máquina com GPU)
+# Nota: para instalar o PyTorch com suporte a CUDA 12.8 no Windows/Linux, use:
+#   pip install torch==2.11.0+cu128 --index-url https://download.pytorch.org/whl/cu128
 
-# Versões fixadas (==): as usadas para gerar os resultados das Fases 0 e 1 (Python 3.13).
-# As dependências das fases ainda não executadas seguem com limite mínimo (>=) e devem
-# ser fixadas quando a fase correspondente for rodada.
-#
-# ATENÇÃO: a Fase 2 foi executada em outra máquina (GPU), com Python 3.14.7, scikit-learn 1.9.1,
-# numpy 2.5.4 e pandas 3.1.1 (ver outputs/metrics/phase2_report.json), versões diferentes das
-# fixadas abaixo. Antes da Fase 5, unificar o ambiente (um `pip freeze` da máquina com GPU).
-
-# Dados e utilitários científicos (Fase 0 a 5)
-datasets>=2.19.0          # só para baixar o dataset; a cópia bruta já está em data/raw/
-huggingface-hub>=0.23.0
-pandas==2.3.3
-numpy==2.3.5
-scipy==1.16.3
-scikit-learn==1.7.2
-statsmodels==0.14.5
-tqdm==4.67.1
-
-# Visualização e Notebooks
-matplotlib==3.10.6
-seaborn==0.13.2
-jupyter>=1.0.0
-ipykernel==6.31.0
-nbformat==5.10.4
-nbclient==0.10.2
-nbconvert==7.16.6
-
-# Família A: Clássicos (Gradient Boosting)
+# Manipulação de dados e computação científica
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+scipy==1.18.1
 lightgbm==4.7.0
 
-# Famílias B e C: Embeddings, SetFit e Encoders Fine-Tunados
-# (o SetFit é implementado em src/train_encoder.py; as bibliotecas setfit e
-# sentence-transformers não são usadas)
-torch==2.11.0             # build com CUDA 12.8 (cu128) na máquina da Fase 2
-transformers==5.23.0
+# Download do dataset MISO-BR (Hugging Face Hub)
+datasets==5.2.0
+huggingface_hub==2.4.0
+pyarrow==26.0.1
 
-# Família D: LLMs (APIs e cache)
-openai>=1.30.0
-anthropic>=0.28.0
-python-dotenv>=1.0.1
+# Visualização e relatórios
+matplotlib==3.11.2
+seaborn==0.13.2
+tqdm==4.70.1
+
+# Fase 2 — Famílias B e C (Embeddings congelados, SetFit e Encoders fine-tunados)
+torch==2.11.0
+transformers==5.23.0
+accelerate==1.15.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+tokenizers==0.23.3
+
+# Notebooks
+jupyter==1.1.1
+ipykernel==7.4.0
+nbclient==0.11.0
+nbformat==5.11.1

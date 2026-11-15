@@ -26,10 +26,7 @@
     ],
     "encoder_max_epochs": 10,
     "encoder_early_stopping_patience": 3,
-    "encoder_max_length": 160,
-    "deterministic_models_single_run": [
-      "e5_base"
-    ]
+    "encoder_max_length": 160
   },
   "best_overall_phase2": {
     "family": "B",
@@ -45,8 +42,8 @@
     "val_pr_auc_mean": 0.8409,
     "val_f1_macro_twitter_mean": 0.725,
     "val_f1_macro_olid_mean": 0.7966,
-    "train_time_s_mean": 3.23,
-    "latency_ms_per_1k_mean": 5615.59
+    "train_time_s_mean": 3.21,
+    "latency_ms_per_1k_mean": 5600.12
   },
   "best_family_b": {
     "model_key": "e5_base",
@@ -58,7 +55,7 @@
     "val_f1_macro_std": null,
     "cv_f1_macro_mean": 0.7405,
     "cv_f1_macro_std": 0.0326,
-    "train_time_s_mean": 3.23
+    "train_time_s_mean": 3.21
   },
   "best_family_c": {
     "model_key": "bertimbau_large",
@@ -83,8 +80,8 @@
       "val_roc_auc_mean": 0.8312,
       "val_pr_auc_mean": 0.8409,
       "cv_f1_macro_mean": 0.7405,
-      "train_time_s_mean": 3.23,
-      "latency_ms_per_1k_mean": 5615.59
+      "train_time_s_mean": 3.21,
+      "latency_ms_per_1k_mean": 5600.12
     },
     {
       "rank_val": 2,
@@ -173,7 +170,7 @@
       "val_f1_macro_std": 0.0208,
       "val_roc_auc_mean": 0.8061,
       "val_pr_auc_mean": 0.8089,
-      "cv_f1_macro_mean": null,
+      "cv_f1_macro_mean": 0.7132,
       "train_time_s_mean": 59.09,
       "latency_ms_per_1k_mean": 3278.24
     }

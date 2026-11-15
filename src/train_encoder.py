@@ -1436,6 +1436,15 @@ def run_family_c_experiments(
                     save_dir=seed_ckpt_dir,
                 )
                 enc_cache[run_key] = s_out
+                if seed == SEED:
+                    for row in lr_grid_rows:
+                        if row["model_key"] == model_key and math.isclose(
+                            float(row["hyperparam_value"]), best_lr, rel_tol=1e-9, abs_tol=1e-12
+                        ):
+                            row["best_epoch"] = int(s_out["best_epoch"])
+                            row["train_time_s"] = float(s_out["train_time_s"])
+                            for k, v in s_out["metrics"].items():
+                                row[f"val_{k}"] = v
                 _save_runs_cache(cache)
                 if verbose:
                     print(
