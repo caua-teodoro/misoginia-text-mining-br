@@ -1,0 +1,20 @@
+{
+  "dataset_id": "fabiopassos/miso-br",
+  "requested_revision": "v1.0",
+  "resolved_revision": "v1.0",
+  "commit_sha": "8f891fc80dfa31d722ca5476e359d7eff1fc86dd",
+  "downloaded_at_utc": "2026-11-15T16:05:45.150259+00:00",
+  "train_rows": 716,
+  "test_rows": 180,
+  "total_rows": 896,
+  "columns": [
+    "id",
+    "text",
+    "label_misoginia",
+    "confidence_label",
+    "source",
+    "label_source"
+  ],
+  "train_sha256": "e2cd24768080688a7ba6223bd9c1b7877b26ab9c372c973d1d362fc40b59cb50",
+  "test_sha256": "79b710a24858419c2fc509474f7521ce149eeb84c88d6ba8585aca061a2f512e"
+}

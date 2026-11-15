@@ -1,0 +1,620 @@
+{
+  "phase": "Fase 0 — Preparação dos Dados",
+  "download_metadata": {
+    "dataset_id": "fabiopassos/miso-br",
+    "requested_revision": "v1.0",
+    "resolved_revision": "v1.0",
+    "commit_sha": "8f891fc80dfa31d722ca5476e359d7eff1fc86dd",
+    "downloaded_at_utc": "2026-11-15T16:05:45.150259+00:00",
+    "train_rows": 716,
+    "test_rows": 180,
+    "total_rows": 896,
+    "columns": [
+      "id",
+      "text",
+      "label_misoginia",
+      "confidence_label",
+      "source",
+      "label_source"
+    ],
+    "train_sha256": "e2cd24768080688a7ba6223bd9c1b7877b26ab9c372c973d1d362fc40b59cb50",
+    "test_sha256": "79b710a24858419c2fc509474f7521ce149eeb84c88d6ba8585aca061a2f512e"
+  },
+  "dataset_inspection": {
+    "counts": {
+      "train_orig": 716,
+      "test_orig": 180,
+      "total": 896
+    },
+    "raw_columns": [
+      "id",
+      "text",
+      "label_misoginia",
+      "confidence_label",
+      "source",
+      "label_source",
+      "char_len",
+      "word_len"
+    ],
+    "null_counts": {
+      "train": {
+        "id": 0,
+        "text": 0,
+        "label_misoginia": 0,
+        "confidence_label": 0,
+        "source": 0
+      },
+      "test": {
+        "id": 0,
+        "text": 0,
+        "label_misoginia": 0,
+        "confidence_label": 0,
+        "source": 0
+      }
+    },
+    "label_distribution": {
+      "train": {
+        "0": 358,
+        "1": 358
+      },
+      "test": {
+        "0": 90,
+        "1": 90
+      },
+      "total": {
+        "0": 448,
+        "1": 448
+      }
+    },
+    "source_distribution": {
+      "train": {
+        "olid-br": 438,
+        "twitter": 278
+      },
+      "test": {
+        "olid-br": 104,
+        "twitter": 76
+      },
+      "total": {
+        "olid-br": 542,
+        "twitter": 354
+      }
+    },
+    "confidence_distribution": {
+      "train": {
+        "unanimous": 551,
+        "majority": 103,
+        "olid-br": 62
+      },
+      "test": {
+        "unanimous": 135,
+        "majority": 26,
+        "olid-br": 19
+      },
+      "total": {
+        "unanimous": 686,
+        "majority": 129,
+        "olid-br": 81
+      }
+    },
+    "crosstab_source_x_label_total": {
+      "0": {
+        "olid-br": 343,
+        "twitter": 105
+      },
+      "1": {
+        "olid-br": 199,
+        "twitter": 249
+      }
+    },
+    "crosstab_source_x_label_train": {
+      "0": {
+        "olid-br": 279,
+        "twitter": 79
+      },
+      "1": {
+        "olid-br": 159,
+        "twitter": 199
+      }
+    },
+    "crosstab_source_x_label_test": {
+      "0": {
+        "olid-br": 64,
+        "twitter": 26
+      },
+      "1": {
+        "olid-br": 40,
+        "twitter": 50
+      }
+    },
+    "crosstab_confidence_x_label_total": {
+      "0": {
+        "majority": 50,
+        "olid-br": 81,
+        "unanimous": 317
+      },
+      "1": {
+        "majority": 79,
+        "olid-br": 0,
+        "unanimous": 369
+      }
+    },
+    "source_label_association": {
+      "chi2": 95.4943,
+      "p_value": 1.483162949504275e-22,
+      "cramers_v": 0.3265
+    },
+    "text_length_stats": {
+      "char_mean": 133.86,
+      "char_std": 105.6,
+      "char_min": 4,
+      "char_max": 921,
+      "word_mean": 23.98,
+      "word_std": 19.01,
+      "word_min": 1,
+      "word_max": 160
+    },
+    "markers": {
+      "user_any_case": {
+        "overall_rate": 0.5703,
+        "by_source_rate": {
+          "olid-br": 0.5387,
+          "twitter": 0.6186
+        },
+        "by_label_rate": {
+          "0": 0.5804,
+          "1": 0.5603
+        }
+      },
+      "USER_uppercase": {
+        "overall_rate": 0.3002,
+        "by_source_rate": {
+          "olid-br": 0.0923,
+          "twitter": 0.6186
+        },
+        "by_label_rate": {
+          "0": 0.2567,
+          "1": 0.3438
+        }
+      },
+      "user_lowercase": {
+        "overall_rate": 0.2701,
+        "by_source_rate": {
+          "olid-br": 0.4465,
+          "twitter": 0.0
+        },
+        "by_label_rate": {
+          "0": 0.3237,
+          "1": 0.2165
+        }
+      },
+      "url_token": {
+        "overall_rate": 0.0458,
+        "by_source_rate": {
+          "olid-br": 0.0756,
+          "twitter": 0.0
+        },
+        "by_label_rate": {
+          "0": 0.0469,
+          "1": 0.0446
+        }
+      },
+      "hashtag_token": {
+        "overall_rate": 0.0123,
+        "by_source_rate": {
+          "olid-br": 0.0185,
+          "twitter": 0.0028
+        },
+        "by_label_rate": {
+          "0": 0.0156,
+          "1": 0.0089
+        }
+      },
+      "risada_token": {
+        "overall_rate": 0.0926,
+        "by_source_rate": {
+          "olid-br": 0.1273,
+          "twitter": 0.0395
+        },
+        "by_label_rate": {
+          "0": 0.096,
+          "1": 0.0893
+        }
+      }
+    }
+  },
+  "deduplication_report": {
+    "near_duplicate_threshold": 0.9,
+    "min_chars_for_near_dedup": 25,
+    "orig_train_size": 716,
+    "clean_train_size": 716,
+    "removed_from_train_count": 0,
+    "exact_id_overlap_train_test": 0,
+    "exact_text_overlap_train_test": 0,
+    "exact_text_duplicates_within_train": 0,
+    "non_trivial_near_duplicates_train_test": 0,
+    "short_phrase_overlaps_train_test": 2,
+    "near_duplicates_within_train_count": 7,
+    "max_cosine_sim_train_test": 0.9917,
+    "max_cosine_sim_within_train": 0.9995,
+    "top_5_closest_pairs_train_test": [
+      {
+        "similarity": 0.9917,
+        "train_id": "1930010307977720028",
+        "test_id": "1782358003707940928",
+        "train_label": 1,
+        "test_label": 1,
+        "train_source": "twitter",
+        "test_source": "twitter",
+        "train_text": "USER e vagabunda",
+        "test_text": "USER vagabunda"
+      },
+      {
+        "similarity": 0.9679,
+        "train_id": "1922400663591330066",
+        "test_id": "1782358003707940928",
+        "train_label": 1,
+        "test_label": 1,
+        "train_source": "twitter",
+        "test_source": "twitter",
+        "train_text": "USER USER vagabunda",
+        "test_text": "USER vagabunda"
+      },
+      {
+        "similarity": 0.789,
+        "train_id": "1938203588989235629",
+        "test_id": "1938254817320964573",
+        "train_label": 1,
+        "test_label": 1,
+        "train_source": "twitter",
+        "test_source": "twitter",
+        "train_text": "- ser estuprada e depois ser morta - ser morta e depois ser estuprada - engravidar",
+        "test_text": "- ser estuprada e depois ser morta - ser estuprada depois de morta - mantida em cativeiro - homem"
+      },
+      {
+        "similarity": 0.7846,
+        "train_id": "1930010307977720028",
+        "test_id": "1dbe54562a824d42bd95a728c5d6afef",
+        "train_label": 1,
+        "test_label": 1,
+        "train_source": "twitter",
+        "test_source": "olid-br",
+        "train_text": "USER e vagabunda",
+        "test_text": "user RISADA vagabunda"
+      },
+      {
+        "similarity": 0.7778,
+        "train_id": "1927423151585087998",
+        "test_id": "1782358003707940928",
+        "train_label": 1,
+        "test_label": 1,
+        "train_source": "twitter",
+        "test_source": "twitter",
+        "train_text": "USER velha vagabunda",
+        "test_text": "USER vagabunda"
+      }
+    ]
+  },
+  "source_shortcut_report": {
+    "target_mapping": {
+      "0": "olid-br",
+      "1": "twitter"
+    },
+    "logistic_regression_word_tfidf_uncased": {
+      "cv5_accuracy": 0.8226,
+      "cv5_f1_macro": 0.809,
+      "cv5_roc_auc": 0.8929,
+      "test_accuracy": 0.7778,
+      "test_f1_macro": 0.7623,
+      "test_roc_auc": 0.883,
+      "test_report": {
+        "olid-br": {
+          "precision": 0.7622950819672131,
+          "recall": 0.8942307692307693,
+          "f1-score": 0.8230088495575221,
+          "support": 104.0
+        },
+        "twitter": {
+          "precision": 0.8103448275862069,
+          "recall": 0.618421052631579,
+          "f1-score": 0.7014925373134329,
+          "support": 76.0
+        },
+        "accuracy": 0.7777777777777778,
+        "macro avg": {
+          "precision": 0.7863199547767099,
+          "recall": 0.7563259109311742,
+          "f1-score": 0.7622506934354775,
+          "support": 180.0
+        },
+        "weighted avg": {
+          "precision": 0.7825827523396771,
+          "recall": 0.7777777777777778,
+          "f1-score": 0.7717019621655733,
+          "support": 180.0
+        }
+      }
+    },
+    "linear_svc_word_char_tfidf_uncased": {
+      "cv5_accuracy": 0.8324,
+      "cv5_f1_macro": 0.8214,
+      "cv5_roc_auc": 0.9157,
+      "test_accuracy": 0.8444,
+      "test_f1_macro": 0.8372,
+      "test_roc_auc": 0.9107
+    },
+    "logistic_regression_word_tfidf_cased": {
+      "cv5_accuracy": 0.8631,
+      "cv5_f1_macro": 0.8565,
+      "cv5_roc_auc": 0.9352,
+      "test_accuracy": 0.8778,
+      "test_f1_macro": 0.8747,
+      "test_roc_auc": 0.9295,
+      "top_features_twitter_cased": [
+        {
+          "feature": "USER",
+          "weight": 3.5285
+        },
+        {
+          "feature": "vagabunda",
+          "weight": 2.294
+        },
+        {
+          "feature": "velha",
+          "weight": 1.9056
+        },
+        {
+          "feature": "piranha",
+          "weight": 1.583
+        },
+        {
+          "feature": "cadela",
+          "weight": 1.3503
+        },
+        {
+          "feature": "cachorra",
+          "weight": 1.1859
+        },
+        {
+          "feature": "escrota",
+          "weight": 1.1448
+        },
+        {
+          "feature": "safada",
+          "weight": 1.1303
+        }
+      ],
+      "top_features_olid_br_cased": [
+        {
+          "feature": "user",
+          "weight": -4.5974
+        },
+        {
+          "feature": "url",
+          "weight": -1.7739
+        },
+        {
+          "feature": "USER USER",
+          "weight": -1.3784
+        },
+        {
+          "feature": "user user",
+          "weight": -1.2683
+        },
+        {
+          "feature": "eu",
+          "weight": -1.1903
+        },
+        {
+          "feature": "ele",
+          "weight": -0.9627
+        },
+        {
+          "feature": "cara",
+          "weight": -0.929
+        },
+        {
+          "feature": "RISADA",
+          "weight": -0.7783
+        }
+      ]
+    },
+    "top_features_predicting_twitter": [
+      {
+        "feature": "vagabunda",
+        "weight": 2.6085
+      },
+      {
+        "feature": "velha",
+        "weight": 2.4035
+      },
+      {
+        "feature": "piranha",
+        "weight": 1.6914
+      },
+      {
+        "feature": "cadela",
+        "weight": 1.6312
+      },
+      {
+        "feature": "escrota",
+        "weight": 1.5421
+      },
+      {
+        "feature": "safada",
+        "weight": 1.3581
+      },
+      {
+        "feature": "sua",
+        "weight": 1.2626
+      },
+      {
+        "feature": "esquerda",
+        "weight": 1.2092
+      },
+      {
+        "feature": "cachorra",
+        "weight": 1.1926
+      },
+      {
+        "feature": "feia",
+        "weight": 1.124
+      },
+      {
+        "feature": "estuprada",
+        "weight": 1.0096
+      },
+      {
+        "feature": "você",
+        "weight": 1.0066
+      },
+      {
+        "feature": "múmia",
+        "weight": 0.9832
+      },
+      {
+        "feature": "vadia",
+        "weight": 0.9743
+      },
+      {
+        "feature": "comunista",
+        "weight": 0.9742
+      }
+    ],
+    "top_features_predicting_olid_br": [
+      {
+        "feature": "url",
+        "weight": -1.9262
+      },
+      {
+        "feature": "user user",
+        "weight": -1.8378
+      },
+      {
+        "feature": "eu",
+        "weight": -1.3114
+      },
+      {
+        "feature": "cara",
+        "weight": -1.2213
+      },
+      {
+        "feature": "ele",
+        "weight": -1.0944
+      },
+      {
+        "feature": "rt",
+        "weight": -1.0314
+      },
+      {
+        "feature": "rt user",
+        "weight": -1.0314
+      },
+      {
+        "feature": "putinha",
+        "weight": -0.8847
+      },
+      {
+        "feature": "pra",
+        "weight": -0.8366
+      },
+      {
+        "feature": "me",
+        "weight": -0.8173
+      },
+      {
+        "feature": "risada",
+        "weight": -0.7716
+      },
+      {
+        "feature": "feminazi",
+        "weight": -0.7405
+      },
+      {
+        "feature": "tem",
+        "weight": -0.7117
+      },
+      {
+        "feature": "corno",
+        "weight": -0.6742
+      },
+      {
+        "feature": "pq",
+        "weight": -0.5949
+      }
+    ],
+    "shortcut_warning": true,
+    "interpretation": "ATALHO FORTE DETECTADO: A fonte (`twitter` vs. `olid-br`) é altamente previsível a partir do texto (F1-macro = 0,836 uncased; e ainda maior em modelos cased devido à padronização `USER` em maiúsculas no Twitter vs. `user`/`url`/`risada` no OLID-BR). Além disso, 70,3% dos exemplos do Twitter são misóginos contra 36,7% no OLID-BR (V de Cramér = 0,3265). Portanto, as métricas separadas por `source` são indispensáveis na Fase 5."
+  },
+  "splits_summary": {
+    "random_state": 42,
+    "locked_internal_near_duplicates_in_train": 9,
+    "files": {
+      "train_csv": "data\\splits\\train.csv",
+      "val_csv": "data\\splits\\val.csv",
+      "test_csv": "data\\splits\\test.csv",
+      "cv_json": "data\\splits\\cv_5x3_folds.json",
+      "cv_csv": "data\\splits\\cv_5x3_folds.csv"
+    },
+    "checksums_sha256": {
+      "train_csv": "4ff3ca372084a34b796ad847428edd125a381a017c1f4252ced9ff6878d21004",
+      "val_csv": "cfefacde5a049c8c702140b5b8eb0a1e94f339ab116c6f04625045bed8dcb551",
+      "test_csv": "62e33499b28f14d041b3b3c172337610180327615e6805484a915ec20f103a9c"
+    },
+    "sizes": {
+      "train": 572,
+      "val": 144,
+      "test": 180,
+      "cv_total_folds": 15
+    },
+    "class_balance": {
+      "train": {
+        "0": 286,
+        "1": 286
+      },
+      "val": {
+        "0": 72,
+        "1": 72
+      },
+      "test": {
+        "0": 90,
+        "1": 90
+      }
+    },
+    "source_balance": {
+      "train": {
+        "olid-br": 349,
+        "twitter": 223
+      },
+      "val": {
+        "olid-br": 89,
+        "twitter": 55
+      },
+      "test": {
+        "olid-br": 104,
+        "twitter": 76
+      }
+    },
+    "confidence_balance": {
+      "train": {
+        "unanimous": 438,
+        "majority": 85,
+        "olid-br": 49
+      },
+      "val": {
+        "unanimous": 113,
+        "majority": 18,
+        "olid-br": 13
+      },
+      "test": {
+        "unanimous": 135,
+        "majority": 26,
+        "olid-br": 19
+      }
+    }
+  },
+  "figures": {
+    "overview_figure": "outputs\\figures\\phase0_overview.png",
+    "shortcut_figure": "outputs\\figures\\phase0_source_shortcut_features.png"
+  }
+}

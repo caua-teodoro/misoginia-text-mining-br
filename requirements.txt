@@ -1,0 +1,37 @@
+# =============================================================================
+# Dependências do Projeto: Detecção de Misoginia em PT-BR (MISO-BR)
+# =============================================================================
+
+# Dados e utilitários científicos (Fase 0 a 5)
+datasets>=2.19.0
+huggingface-hub>=0.23.0
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+statsmodels>=0.14.2
+tqdm>=4.66.0
+
+# Visualização e Notebooks
+matplotlib>=3.8.0
+seaborn>=0.13.2
+jupyter>=1.0.0
+ipykernel>=6.29.0
+nbformat>=5.10.0
+nbclient>=0.10.0
+
+# Família A: Clássicos (Gradient Boosting)
+lightgbm>=4.3.0
+xgboost>=2.0.3
+
+# Famílias B e C: Embeddings, SetFit e Encoders Fine-Tunados
+torch>=2.3.0
+transformers>=4.41.0
+accelerate>=0.30.0
+sentence-transformers>=3.0.0
+setfit>=1.0.3
+
+# Família D: LLMs (APIs e cache)
+openai>=1.30.0
+anthropic>=0.28.0
+python-dotenv>=1.0.1

@@ -1,0 +1,52 @@
+# Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# Bytecode e caches do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Variáveis de ambiente e chaves de API
+.env
+.env.*
+!.env.example
+
+# Pesos de modelos, checkpoints e caches pesados
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.gguf
+models/
+checkpoints/
+outputs/checkpoints/
+wandb/
+mlruns/
+.hf_cache/
+huggingface_token*
+
+# Base não rotulada bruta pesada (exceto README/.gitkeep)
+data/raw/unlabeled/*.parquet
+data/raw/unlabeled/*.csv
+data/raw/unlabeled/*.jsonl
+
+# Arquivos de sistema e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
