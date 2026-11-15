@@ -26,7 +26,10 @@
     ],
     "encoder_max_epochs": 10,
     "encoder_early_stopping_patience": 3,
-    "encoder_max_length": 160
+    "encoder_max_length": 160,
+    "deterministic_models_single_run": [
+      "e5_base"
+    ]
   },
   "best_overall_phase2": {
     "family": "B",
@@ -37,7 +40,7 @@
       "C": 10.0
     },
     "val_f1_macro_mean": 0.7842,
-    "val_f1_macro_std": 0.0,
+    "val_f1_macro_std": null,
     "val_roc_auc_mean": 0.8312,
     "val_pr_auc_mean": 0.8409,
     "val_f1_macro_twitter_mean": 0.725,
@@ -52,7 +55,7 @@
       "C": 10.0
     },
     "val_f1_macro_mean": 0.7842,
-    "val_f1_macro_std": 0.0,
+    "val_f1_macro_std": null,
     "cv_f1_macro_mean": 0.7405,
     "cv_f1_macro_std": 0.0326,
     "train_time_s_mean": 3.23
@@ -76,7 +79,7 @@
         "C": 10.0
       },
       "val_f1_macro_mean": 0.7842,
-      "val_f1_macro_std": 0.0,
+      "val_f1_macro_std": null,
       "val_roc_auc_mean": 0.8312,
       "val_pr_auc_mean": 0.8409,
       "cv_f1_macro_mean": 0.7405,

@@ -104,9 +104,24 @@ python -m src.data
 
 # Fase 1 — Família A: 26 combinações, validação fixa + CV 5 x 3 (~10 min em CPU)
 python -m src.features
+
+# Fase 2 — Famílias B e C: E5 + Regressão Logística, SetFit e 5 encoders fine-tunados (requer GPU)
+python -m src.train_encoder
 ```
 
 A Fase 1 grava em `outputs/metrics/` as tabelas `phase1_results.csv` (uma linha por combinação), `phase1_val_grid.csv` (todas as configurações avaliadas na validação), `phase1_cv_folds.csv` (métricas por fold) e `phase1_report.json` (melhor clássico e ambiente); em `outputs/predictions/`, as predições de validação e fora-do-fold; e em `outputs/figures/`, o mapa de calor e o ranking da grade. O conjunto de teste não é lido antes da Fase 5.
+
+A Fase 2 grava `phase2_results.csv` (média ± desvio entre seeds e tempo de treino), `phase2_seeds_runs.csv` (uma linha por execução), `phase2_lr_search.csv` (busca de hiperparâmetros na validação), `phase2_family_b_cv_folds.csv` (CV 5 x 3 da Família B) e `phase2_report.json`; as predições de validação e fora-do-fold ficam em `outputs/predictions/`. As execuções já concluídas ficam em um cache local (`outputs/metrics/phase2_runs_cache.json`, fora do Git), então uma nova chamada só treina o que falta.
+
+Os pesos dos encoders não são gravados por padrão. Para guardar o checkpoint da melhor época de cada modelo e seed (necessário para o ensemble da Fase 4 e para a avaliação no teste da Fase 5), informe o diretório de checkpoints:
+
+```python
+from src.config import ENCODER_CHECKPOINTS_DIR
+from src.train_encoder import predict_with_saved_encoder, run_phase2_pipeline
+
+run_phase2_pipeline(checkpoint_dir=ENCODER_CHECKPOINTS_DIR)  # treina de novo as execuções sem checkpoint em disco
+saida = predict_with_saved_encoder(ENCODER_CHECKPOINTS_DIR / "bertimbau_large" / "seed_42", textos)
+```
 
 
 ---

@@ -294,6 +294,10 @@ PHASE2_CACHE_FILE = METRICS_DIR / "phase2_runs_cache.json"
 PHASE2_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase2_val_predictions.csv"
 PHASE2_CV_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase2_family_b_cv_oof_predictions.csv"
 
+# Checkpoints dos encoders fine-tunados (pesos da melhor época por modelo e seed). Ficam fora
+# do Git (`models/` está no .gitignore) e são usados no ensemble (Fase 4) e no teste (Fase 5).
+ENCODER_CHECKPOINTS_DIR = ROOT_DIR / "models" / "encoders"
+
 
 def ensure_directories() -> None:
     """Garante que toda a árvore de diretórios do projeto exista."""

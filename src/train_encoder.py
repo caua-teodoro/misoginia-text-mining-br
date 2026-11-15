@@ -274,7 +274,8 @@ def run_frozen_embeddings_experiment(
     1. Extrai os embeddings congelados dos 716 exemplos (`df_full`), que já contêm os
        572 de `df_train` e os 144 de `df_val`.
     2. Escolhe o hiperparâmetro `C` na validação fixa (572 -> 144) por maior F1-macro.
-    3. Avalia o melhor `C` na validação fixa (3 seeds) e nos 15 folds da CV 5 x 3.
+    3. Avalia o melhor `C` na validação fixa (execução única: o modelo é determinístico)
+       e nos 15 folds da CV 5 x 3.
     """
     lr_grid_rows: list[dict[str, Any]] = []
     seed_rows: list[dict[str, Any]] = []
@@ -365,12 +366,14 @@ def run_frozen_embeddings_experiment(
                 f"val F1-macro={best_val_f1:.4f} | ROC-AUC={best_val_roc:.4f}"
             )
 
-        # 2. Registro nas 3 seeds no split fixo (para tabela unificada com Família C)
+        # 2. Registro no split fixo (tabela unificada com a Família C). O modelo é determinístico
+        #    (extrator congelado + Regressão Logística convexa): há uma única execução, sem
+        #    variação entre seeds, e por isso uma única linha (desvio padrão não se aplica).
         sub_scores_val = subgroup_f1_scores(y_val, best_fit_out["y_pred"], df_val)
         train_total_s = time_per_text_s * len(df_train) + best_fit_out["fit_s"]
         latency_ms_1k = (time_per_text_s * len(df_val) + best_fit_out["pred_s"]) / len(df_val) * 1e6
 
-        for seed in TRANSFORMER_SEEDS:
+        for seed in [SEED]:
             seed_rows.append(
                 {
                     "family": "B",
@@ -398,7 +401,7 @@ def run_frozen_embeddings_experiment(
                         "y_pred": best_fit_out["y_pred"],
                         "y_prob": best_fit_out["y_prob"],
                         "y_score": best_fit_out["y_margin"],
-                        "score_kind": "proba",
+                        "score_kind": "margin",
                     }
                 )
             )
@@ -700,7 +703,7 @@ def run_setfit_experiment(
 ) -> dict[str, Any]:
     """
     Executa o SetFit (Família B):
-    1. Na `seed = 42`, escolhe `num_iterations` in `{5, 10}` e `C` in `{0.1, 1.0, 10.0}`
+    1. Na `seed = 42`, escolhe `num_iterations` e `C` (grades em `SETFIT_CONFIG`)
        na validação fixa (572 -> 144).
     2. Avalia a melhor configuração nas 3 seeds (`42`, `100`, `2024`) no split fixo.
     3. Avalia também nos 15 folds da CV 5 x 3 (conforme protocolo da Família B).
@@ -870,7 +873,7 @@ def run_setfit_experiment(
                     "y_pred": y_pred_arr,
                     "y_prob": y_prob_arr,
                     "y_score": y_margin_arr,
-                    "score_kind": "proba",
+                    "score_kind": "margin",
                 }
             )
         )
@@ -1036,11 +1039,17 @@ def fine_tune_single_encoder(
     max_epochs: int = ENCODER_MAX_EPOCHS,
     patience: int = ENCODER_PATIENCE,
     max_length: int = ENCODER_MAX_LENGTH,
+    save_dir: Path | None = None,
 ) -> dict[str, Any]:
     """
     Ajusta um encoder Transformer para classificação binária no treino (572) com
     early stopping na validação (144) monitorando `val_f1_macro` (até `max_epochs` épocas).
-    Restaura os pesos da época de maior `val_f1_macro`.
+    As métricas e predições retornadas são as da época de maior `val_f1_macro`.
+
+    Se `save_dir` for informado, os pesos dessa melhor época são guardados (cópia em CPU a
+    cada melhora) e gravados em `save_dir` ao final, com o tokenizer, para uso posterior com
+    `predict_with_saved_encoder` (ensemble da Fase 4 e avaliação no teste da Fase 5).
+    Sem `save_dir`, nenhum peso é guardado.
     """
     set_all_seeds(seed)
     device = get_device()
@@ -1126,6 +1135,7 @@ def fine_tune_single_encoder(
     best_epoch = 1
     epochs_no_improve = 0
     best_eval_out: dict[str, Any] = {}
+    best_state: dict[str, torch.Tensor] | None = None
     epoch_history: list[dict[str, Any]] = []
 
     for epoch in range(1, max_epochs + 1):
@@ -1177,6 +1187,8 @@ def fine_tune_single_encoder(
             best_loss = cur_loss
             best_epoch = epoch
             best_eval_out = copy.deepcopy(eval_out)
+            if save_dir is not None:
+                best_state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
             epochs_no_improve = 0
         else:
             epochs_no_improve += 1
@@ -1188,11 +1200,35 @@ def fine_tune_single_encoder(
     train_time_s = time.perf_counter() - t0
     latency_ms_per_1k = best_eval_out["infer_s"] / len(y_val) * 1e6
 
+    checkpoint_path = None
+    if save_dir is not None and best_state is not None:
+        save_dir = Path(save_dir)
+        save_dir.mkdir(parents=True, exist_ok=True)
+        model.load_state_dict(best_state)
+        model.save_pretrained(save_dir)
+        tokenizer.save_pretrained(save_dir)
+        with open(save_dir / "training_run.json", "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "hf_id": hf_id,
+                    "seed": seed,
+                    "learning_rate": learning_rate,
+                    "best_epoch": best_epoch,
+                    "val_f1_macro": best_eval_out["metrics"]["f1_macro"],
+                    "max_length": max_length,
+                },
+                f,
+                indent=2,
+            )
+        checkpoint_path = str(save_dir)
+    del best_state
+
     del model, tokenizer, optimizer, scheduler, scaler, train_loader, val_loader
     clear_gpu_memory()
 
     return {
         "best_epoch": best_epoch,
+        "checkpoint_path": checkpoint_path,
         "epochs_trained": len(epoch_history),
         "epoch_history": epoch_history,
         "metrics": best_eval_out["metrics"],
@@ -1204,11 +1240,66 @@ def fine_tune_single_encoder(
     }
 
 
+def predict_with_saved_encoder(
+    checkpoint_dir: Path,
+    texts: list[str],
+    batch_size: int = 32,
+    max_length: int = ENCODER_MAX_LENGTH,
+) -> dict[str, Any]:
+    """
+    Carrega um checkpoint gravado por `fine_tune_single_encoder(save_dir=...)` e prediz `texts`.
+    Retorna `y_pred` (limiar 0,5), `y_prob` (softmax da classe 1), `y_margin` (diferença de
+    logits) e `infer_s`. Usa a mesma configuração de precisão do treino.
+    """
+    device = get_device()
+    use_amp, amp_dtype, _ = get_amp_config(device)
+
+    tokenizer = AutoTokenizer.from_pretrained(checkpoint_dir)
+    model = AutoModelForSequenceClassification.from_pretrained(checkpoint_dir)
+    if getattr(model.config, "model_type", "") in ("deberta", "deberta-v2"):
+        model = model.float()
+        use_amp = False
+        amp_dtype = torch.float32
+    model.to(device)
+    model.eval()
+
+    logits_list = []
+    t0 = time.perf_counter()
+    with torch.no_grad():
+        for start in range(0, len(texts), batch_size):
+            enc = tokenizer(
+                texts[start : start + batch_size],
+                padding=True,
+                truncation=True,
+                max_length=max_length,
+                return_tensors="pt",
+            ).to(device)
+            with torch.amp.autocast(device_type=device.type, dtype=amp_dtype, enabled=use_amp):
+                logits = model(**enc).logits
+            logits_list.append(logits.float().cpu().numpy())
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    infer_s = time.perf_counter() - t0
+
+    del model, tokenizer
+    clear_gpu_memory()
+
+    all_logits = np.vstack(logits_list)
+    probs = torch.softmax(torch.from_numpy(all_logits), dim=1).numpy()[:, 1]
+    return {
+        "y_pred": (probs >= 0.5).astype(int),
+        "y_prob": probs,
+        "y_margin": all_logits[:, 1] - all_logits[:, 0],
+        "infer_s": infer_s,
+    }
+
+
 def run_family_c_experiments(
     df_train: pd.DataFrame,
     df_val: pd.DataFrame,
     include_optional: bool = False,
     verbose: bool = True,
+    checkpoint_dir: Path | None = None,
 ) -> dict[str, Any]:
     """
     Executa a Família C completa:
@@ -1216,6 +1307,12 @@ def run_family_c_experiments(
        na validação fixa (`572 -> 144`) usando `SEED = 42` (até 10 épocas com early stopping).
     2. Com o `best_lr` escolhido, avalia as 3 seeds (`42`, `100`, `2024`) no split fixo
        e registra média ± desvio padrão, métricas por subgrupo e tempo de treino.
+
+    Se `checkpoint_dir` for informado, as execuções das 3 seeds com o `best_lr` gravam os pesos
+    da melhor época em `checkpoint_dir/<model_key>/seed_<seed>`. Uma execução que está no cache
+    mas não tem checkpoint em disco é treinada de novo e substitui a entrada do cache, para que
+    as predições reportadas sejam sempre as do checkpoint salvo (o retreino em GPU pode não
+    reproduzir bit a bit a execução anterior).
     """
     cache = _load_runs_cache()
     enc_cache = cache.setdefault("family_c", {})
@@ -1309,9 +1406,13 @@ def run_family_c_experiments(
         # 2. Execução das 3 seeds (42, 100, 2024) com o best_lr escolhido
         for seed in TRANSFORMER_SEEDS:
             run_key = f"{model_key}_lr_{best_lr:.0e}_seed_{seed}"
-            if seed == SEED:
+            seed_ckpt_dir = None if checkpoint_dir is None else Path(checkpoint_dir) / model_key / f"seed_{seed}"
+            needs_checkpoint = seed_ckpt_dir is not None and not (seed_ckpt_dir / "training_run.json").exists()
+            if needs_checkpoint and verbose and (seed == SEED or run_key in enc_cache):
+                print(f"[Família C · Checkpoint] {model_label_str} | seed={seed}: sem checkpoint em disco, treinando de novo...")
+            if seed == SEED and not needs_checkpoint:
                 s_out = best_seed42_run
-            elif run_key in enc_cache:
+            elif run_key in enc_cache and not needs_checkpoint:
                 s_out = enc_cache[run_key]
                 if verbose:
                     print(
@@ -1332,6 +1433,7 @@ def run_family_c_experiments(
                     batch_size=int(cfg["batch_size"]),
                     grad_accum=int(cfg["grad_accum"]),
                     gradient_checkpointing=bool(cfg.get("gradient_checkpointing", False)),
+                    save_dir=seed_ckpt_dir,
                 )
                 enc_cache[run_key] = s_out
                 _save_runs_cache(cache)
@@ -1496,10 +1598,11 @@ def summarize_phase2_results(
         }
         for col in val_metric_cols:
             row[f"{col}_mean"] = float(grp[col].mean())
-            row[f"{col}_std"] = float(grp[col].std(ddof=1)) if len(grp) > 1 else 0.0
+            # Execução única (modelo determinístico): o desvio padrão não se aplica (NaN, não 0).
+            row[f"{col}_std"] = float(grp[col].std(ddof=1)) if len(grp) > 1 else float("nan")
 
         row["train_time_s_mean"] = float(grp["train_time_s"].mean())
-        row["train_time_s_std"] = float(grp["train_time_s"].std(ddof=1)) if len(grp) > 1 else 0.0
+        row["train_time_s_std"] = float(grp["train_time_s"].std(ddof=1)) if len(grp) > 1 else float("nan")
         row["latency_ms_per_1k_mean"] = float(grp["latency_ms_per_1k"].mean())
 
         # Anexa CV 5x3 se disponível (Família B)
@@ -1561,7 +1664,8 @@ def generate_phase2_figures(
     for i, row in ranked.iterrows():
         color = _TEAL if row["family"] == "B" else _BLUE
         mean_val = row["val_f1_macro_mean"]
-        std_val = row["val_f1_macro_std"]
+        has_std = bool(pd.notna(row["val_f1_macro_std"]))
+        std_val = float(row["val_f1_macro_std"]) if has_std else 0.0
 
         ax1.hlines(
             i, mean_val - std_val, mean_val + std_val, color=color, linewidth=2.4, alpha=0.5, zorder=2
@@ -1589,7 +1693,7 @@ def generate_phase2_figures(
         ax1.text(
             mean_val + std_val + 0.004,
             i,
-            f"{mean_val:.3f} ± {std_val:.3f}".replace(".", ","),
+            (f"{mean_val:.3f} ± {std_val:.3f}" if has_std else f"{mean_val:.3f} (execução única)").replace(".", ","),
             va="center",
             ha="left",
             fontsize=8.8,
@@ -1628,7 +1732,7 @@ def generate_phase2_figures(
     ax1.set_xlim(x_min, x_max)
     ax1.xaxis.grid(True, color=_GRID, linewidth=1)
     ax1.set_axisbelow(True)
-    ax1.set_xlabel("F1-macro na Validação (média ± dp em 3 seeds)", color=_INK_2, fontsize=9.8)
+    ax1.set_xlabel("F1-macro na Validação (média ± dp entre seeds)", color=_INK_2, fontsize=9.8)
     ax1.set_title("Famílias B e C — F1-macro na validação (144)", loc="left", fontsize=11.5, pad=28)
     for name, spine in ax1.spines.items():
         spine.set_visible(name == "bottom")
@@ -1646,7 +1750,7 @@ def generate_phase2_figures(
         ax2.errorbar(
             row["train_time_s_mean"],
             row["val_f1_macro_mean"],
-            yerr=row["val_f1_macro_std"],
+            yerr=row["val_f1_macro_std"] if pd.notna(row["val_f1_macro_std"]) else 0.0,
             fmt="o",
             markersize=8,
             color=color,
@@ -1742,6 +1846,11 @@ def _environment() -> dict[str, str]:
     return env
 
 
+def _round_or_none(value: Any, ndigits: int) -> float | None:
+    """Arredonda para o relatório JSON; valores ausentes (NaN) viram `null`."""
+    return None if pd.isna(value) else round(float(value), ndigits)
+
+
 def save_phase2_outputs(
     df_lr_grid: pd.DataFrame,
     df_seeds: pd.DataFrame,
@@ -1795,7 +1904,7 @@ def save_phase2_outputs(
             "hf_id": str(best_overall["hf_id"]),
             "params": json.loads(best_overall["params"]),
             "val_f1_macro_mean": round(float(best_overall["val_f1_macro_mean"]), 4),
-            "val_f1_macro_std": round(float(best_overall["val_f1_macro_std"]), 4),
+            "val_f1_macro_std": _round_or_none(best_overall["val_f1_macro_std"], 4),
             "val_roc_auc_mean": round(float(best_overall["val_roc_auc_mean"]), 4),
             "val_pr_auc_mean": round(float(best_overall["val_pr_auc_mean"]), 4),
             "val_f1_macro_twitter_mean": round(float(best_overall["val_f1_macro_twitter_mean"]), 4),
@@ -1808,7 +1917,7 @@ def save_phase2_outputs(
             "model": str(best_b["model"]),
             "params": json.loads(best_b["params"]),
             "val_f1_macro_mean": round(float(best_b["val_f1_macro_mean"]), 4),
-            "val_f1_macro_std": round(float(best_b["val_f1_macro_std"]), 4),
+            "val_f1_macro_std": _round_or_none(best_b["val_f1_macro_std"], 4),
             "cv_f1_macro_mean": (
                 round(float(best_b["cv_f1_macro_mean"]), 4)
                 if not np.isnan(best_b["cv_f1_macro_mean"])
@@ -1826,7 +1935,7 @@ def save_phase2_outputs(
             "model": str(best_c["model"]),
             "params": json.loads(best_c["params"]),
             "val_f1_macro_mean": round(float(best_c["val_f1_macro_mean"]), 4),
-            "val_f1_macro_std": round(float(best_c["val_f1_macro_std"]), 4),
+            "val_f1_macro_std": _round_or_none(best_c["val_f1_macro_std"], 4),
             "train_time_s_mean": round(float(best_c["train_time_s_mean"]), 2),
         },
         "ranking_summary": [
@@ -1836,7 +1945,7 @@ def save_phase2_outputs(
                 "model": str(r["model"]),
                 "params": json.loads(r["params"]),
                 "val_f1_macro_mean": round(float(r["val_f1_macro_mean"]), 4),
-                "val_f1_macro_std": round(float(r["val_f1_macro_std"]), 4),
+                "val_f1_macro_std": _round_or_none(r["val_f1_macro_std"], 4),
                 "val_roc_auc_mean": round(float(r["val_roc_auc_mean"]), 4),
                 "val_pr_auc_mean": round(float(r["val_pr_auc_mean"]), 4),
                 "cv_f1_macro_mean": (
@@ -1860,7 +1969,8 @@ def save_phase2_outputs(
 
 def run_phase2_pipeline(
     include_optional: bool = False,
-    run_setfit_cv: bool = False,
+    run_setfit_cv: bool = True,
+    checkpoint_dir: Path | None = None,
     verbose: bool = True,
 ) -> dict[str, Any]:
     """
@@ -1887,7 +1997,7 @@ def run_phase2_pipeline(
 
     # 3. Família C — 5 Encoders Fine-Tunados (busca de LR + 3 seeds)
     c_encoders = run_family_c_experiments(
-        df_train, df_val, include_optional=include_optional, verbose=verbose
+        df_train, df_val, include_optional=include_optional, verbose=verbose, checkpoint_dir=checkpoint_dir
     )
 
     df_lr_grid = pd.DataFrame(

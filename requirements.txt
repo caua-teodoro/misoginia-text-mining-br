@@ -5,6 +5,10 @@
 # Versões fixadas (==): as usadas para gerar os resultados das Fases 0 e 1 (Python 3.13).
 # As dependências das fases ainda não executadas seguem com limite mínimo (>=) e devem
 # ser fixadas quando a fase correspondente for rodada.
+#
+# ATENÇÃO: a Fase 2 foi executada em outra máquina (GPU), com Python 3.14.7, scikit-learn 1.9.1,
+# numpy 2.5.4 e pandas 3.1.1 (ver outputs/metrics/phase2_report.json), versões diferentes das
+# fixadas abaixo. Antes da Fase 5, unificar o ambiente (um `pip freeze` da máquina com GPU).
 
 # Dados e utilitários científicos (Fase 0 a 5)
 datasets>=2.19.0          # só para baixar o dataset; a cópia bruta já está em data/raw/
@@ -29,11 +33,10 @@ nbconvert==7.16.6
 lightgbm==4.7.0
 
 # Famílias B e C: Embeddings, SetFit e Encoders Fine-Tunados
-torch>=2.3.0
-transformers>=4.41.0
-accelerate>=0.30.0
-sentence-transformers>=3.0.0
-setfit>=1.0.3
+# (o SetFit é implementado em src/train_encoder.py; as bibliotecas setfit e
+# sentence-transformers não são usadas)
+torch==2.11.0             # build com CUDA 12.8 (cu128) na máquina da Fase 2
+transformers==5.23.0
 
 # Família D: LLMs (APIs e cache)
 openai>=1.30.0

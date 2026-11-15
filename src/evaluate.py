@@ -4,8 +4,9 @@ Módulo de avaliação do projeto MISO-BR:
 - Métricas por subgrupo (`source`, `confidence_label`)
 - Teste t corrigido para validação cruzada repetida (Nadeau & Bengio, 2003; Bouckaert & Frank, 2004)
 - Correção de Holm para comparações múltiplas
+- Bootstrap do F1-macro: intervalo de confiança e diferença pareada entre dois modelos
 
-Bootstrap e McNemar (usados apenas no teste) entram na Fase 5.
+O teste de McNemar (usado apenas no teste) entra na Fase 5.
 """
 
 from __future__ import annotations
@@ -116,3 +117,68 @@ def holm_correction(p_values: Sequence[float]) -> np.ndarray:
     adjusted = np.empty(m, dtype=float)
     adjusted[order] = np.minimum(adjusted_sorted, 1.0)
     return adjusted
+
+
+def _bootstrap_f1_macro(y_true: np.ndarray, y_pred: np.ndarray, indices: np.ndarray) -> np.ndarray:
+    """F1-macro binário de cada reamostragem (linhas de `indices`), calculado de forma vetorizada."""
+    yt, yp = y_true[indices], y_pred[indices]
+    tp = (yt & yp).sum(axis=1)
+    fp = ((1 - yt) & yp).sum(axis=1)
+    fn = (yt & (1 - yp)).sum(axis=1)
+    tn = ((1 - yt) & (1 - yp)).sum(axis=1)
+    f1_pos = 2 * tp / np.maximum(2 * tp + fp + fn, 1)
+    f1_neg = 2 * tn / np.maximum(2 * tn + fp + fn, 1)
+    return (f1_pos + f1_neg) / 2
+
+
+def bootstrap_f1_macro_ci(
+    y_true: Sequence[int],
+    y_pred: Sequence[int],
+    n_resamples: int = 10000,
+    confidence: float = 0.95,
+    random_state: int = 42,
+) -> dict[str, float]:
+    """
+    Intervalo de confiança percentil do F1-macro por bootstrap (reamostragem dos exemplos
+    com reposição). Retorna a estimativa pontual e os limites `ci_low` e `ci_high`.
+    """
+    y_true = np.asarray(y_true, dtype=int)
+    y_pred = np.asarray(y_pred, dtype=int)
+    rng = np.random.default_rng(random_state)
+    indices = rng.integers(0, len(y_true), size=(n_resamples, len(y_true)))
+    samples = _bootstrap_f1_macro(y_true, y_pred, indices)
+    alpha = (1.0 - confidence) / 2.0
+    return {
+        "f1_macro": float(_bootstrap_f1_macro(y_true, y_pred, np.arange(len(y_true))[None, :])[0]),
+        "ci_low": float(np.quantile(samples, alpha)),
+        "ci_high": float(np.quantile(samples, 1.0 - alpha)),
+    }
+
+
+def paired_bootstrap_f1_macro(
+    y_true: Sequence[int],
+    y_pred_a: Sequence[int],
+    y_pred_b: Sequence[int],
+    n_resamples: int = 10000,
+    confidence: float = 0.95,
+    random_state: int = 42,
+) -> dict[str, float]:
+    """
+    Bootstrap pareado da diferença de F1-macro (A - B): os dois modelos são avaliados nas
+    mesmas reamostragens. Retorna a diferença pontual, o intervalo percentil e um p-valor
+    bilateral aproximado (2 x a menor fração de reamostragens de cada lado de zero).
+    """
+    y_true = np.asarray(y_true, dtype=int)
+    y_pred_a = np.asarray(y_pred_a, dtype=int)
+    y_pred_b = np.asarray(y_pred_b, dtype=int)
+    rng = np.random.default_rng(random_state)
+    indices = rng.integers(0, len(y_true), size=(n_resamples, len(y_true)))
+    diff = _bootstrap_f1_macro(y_true, y_pred_a, indices) - _bootstrap_f1_macro(y_true, y_pred_b, indices)
+    full = np.arange(len(y_true))[None, :]
+    alpha = (1.0 - confidence) / 2.0
+    return {
+        "diff": float(_bootstrap_f1_macro(y_true, y_pred_a, full)[0] - _bootstrap_f1_macro(y_true, y_pred_b, full)[0]),
+        "ci_low": float(np.quantile(diff, alpha)),
+        "ci_high": float(np.quantile(diff, 1.0 - alpha)),
+        "p_value": float(min(1.0, 2.0 * min((diff <= 0).mean(), (diff >= 0).mean()))),
+    }
