@@ -1,0 +1,113 @@
+{
+  "phase": "Fase 1 — Clássicos (Família A)",
+  "environment": {
+    "python": "3.13.9",
+    "scikit-learn": "1.7.2",
+    "lightgbm": "4.7.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3"
+  },
+  "protocol": {
+    "n_combinations": 26,
+    "n_configurations_evaluated": 150,
+    "hyperparameter_selection": "maior F1-macro na validação fixa (572 -> 144); desempate por ROC-AUC e ordem da grade",
+    "cross_validation": "CV 5 x 3 sobre o treino original (716), estratificada por classe x fonte e agrupada por quase-duplicatas (folds da Fase 0)",
+    "best_classic_criterion": "maior F1-macro médio na CV 5 x 3",
+    "test_set_used": false,
+    "seed": 42
+  },
+  "best_classic": {
+    "classifier": "nbsvm",
+    "representation": "tfidf_char",
+    "model": "NB-SVM + TF-IDF caracteres (3–5)",
+    "params": {
+      "beta": 1.0,
+      "C": 10.0
+    },
+    "n_features": 12164,
+    "val": {
+      "f1_macro": 0.679,
+      "precision_pos": 0.7097,
+      "recall_pos": 0.6111,
+      "f1_pos": 0.6567,
+      "pr_auc": 0.7909,
+      "roc_auc": 0.7623
+    },
+    "cv_mean": {
+      "f1_macro": 0.7288,
+      "precision_pos": 0.7595,
+      "recall_pos": 0.6777,
+      "f1_pos": 0.7148,
+      "pr_auc": 0.824,
+      "roc_auc": 0.7969
+    },
+    "cv_std": {
+      "f1_macro": 0.0292,
+      "precision_pos": 0.0447,
+      "recall_pos": 0.0445,
+      "f1_pos": 0.0313,
+      "pr_auc": 0.028,
+      "roc_auc": 0.0283
+    },
+    "cv_f1_macro_by_source": {
+      "twitter": 0.7221,
+      "olid": 0.6793
+    },
+    "rank_val": 1,
+    "train_time_s": 0.254,
+    "latency_ms_per_1k": 209.15
+  },
+  "best_on_validation": {
+    "model": "NB-SVM + TF-IDF caracteres (3–5)",
+    "val_f1_macro": 0.679,
+    "cv_f1_macro_mean": 0.7288,
+    "rank_cv": 1
+  },
+  "statistically_tied_with_best": {
+    "count": 24,
+    "models": [
+      "NB-SVM + TF-IDF caracteres (3–5)",
+      "NB-SVM + TF-IDF palavras + caracteres",
+      "Regressão Logística + TF-IDF caracteres (3–5)",
+      "Random Forest + TF-IDF palavras + caracteres",
+      "Random Forest + TF-IDF caracteres (3–5)",
+      "Regressão Logística + TF-IDF palavras + caracteres",
+      "MultinomialNB + TF-IDF palavras + caracteres",
+      "LinearSVC + TF-IDF palavras + caracteres",
+      "LightGBM + TF-IDF caracteres (3–5)",
+      "LightGBM + BoW",
+      "MultinomialNB + TF-IDF caracteres (3–5)",
+      "LinearSVC + TF-IDF caracteres (3–5)",
+      "LightGBM + TF-IDF palavras + caracteres",
+      "Regressão Logística + TF-IDF palavras",
+      "Random Forest + BoW",
+      "Regressão Logística + BoW",
+      "Random Forest + TF-IDF palavras",
+      "MultinomialNB + BoW",
+      "MultinomialNB + TF-IDF palavras",
+      "LinearSVC + BoW",
+      "LinearSVC + TF-IDF palavras",
+      "NB-SVM + BoW",
+      "BernoulliNB + TF-IDF palavras + caracteres",
+      "BernoulliNB + BoW"
+    ]
+  },
+  "source_oracle_baseline": {
+    "val_f1_macro": 0.669,
+    "cv_f1_macro_mean": 0.6634,
+    "cv_f1_macro_std": 0.0051
+  },
+  "non_converged_fits": {
+    "validation_grid": 0,
+    "cross_validation": 0
+  },
+  "reference_baselines_dissertation": {
+    "RandomForest_Dissertacao_F1_Macro": 0.676,
+    "BERTimbau_Dissertacao_F1_Macro": 0.833
+  },
+  "figures": {
+    "heatmap_figure": "outputs\\figures\\phase1_grid_heatmap.png",
+    "ranking_figure": "outputs\\figures\\phase1_ranking.png"
+  }
+}

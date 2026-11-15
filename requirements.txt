@@ -2,27 +2,31 @@
 # Dependências do Projeto: Detecção de Misoginia em PT-BR (MISO-BR)
 # =============================================================================
 
+# Versões fixadas (==): as usadas para gerar os resultados das Fases 0 e 1 (Python 3.13).
+# As dependências das fases ainda não executadas seguem com limite mínimo (>=) e devem
+# ser fixadas quando a fase correspondente for rodada.
+
 # Dados e utilitários científicos (Fase 0 a 5)
-datasets>=2.19.0
+datasets>=2.19.0          # só para baixar o dataset; a cópia bruta já está em data/raw/
 huggingface-hub>=0.23.0
-pandas>=2.2.0
-numpy>=1.26.0
-scipy>=1.13.0
-scikit-learn>=1.5.0
-statsmodels>=0.14.2
-tqdm>=4.66.0
+pandas==2.3.3
+numpy==2.3.5
+scipy==1.16.3
+scikit-learn==1.7.2
+statsmodels==0.14.5
+tqdm==4.67.1
 
 # Visualização e Notebooks
-matplotlib>=3.8.0
-seaborn>=0.13.2
+matplotlib==3.10.6
+seaborn==0.13.2
 jupyter>=1.0.0
-ipykernel>=6.29.0
-nbformat>=5.10.0
-nbclient>=0.10.0
+ipykernel==6.31.0
+nbformat==5.10.4
+nbclient==0.10.2
+nbconvert==7.16.6
 
 # Família A: Clássicos (Gradient Boosting)
-lightgbm>=4.3.0
-xgboost>=2.0.3
+lightgbm==4.7.0
 
 # Famílias B e C: Embeddings, SetFit e Encoders Fine-Tunados
 torch>=2.3.0

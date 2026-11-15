@@ -18,17 +18,20 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.stats import chi2_contingency
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report, f1_score, roc_auc_score
+from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from sklearn.metrics.pairwise import cosine_similarity
-from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedKFold, cross_val_predict, train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
 from src.config import (
     CONFIDENCE_COL,
+    CSV_LINE_TERMINATOR,
     CV_FOLDS_CSV_FILE,
     CV_FOLDS_JSON_FILE,
     CV_N_REPEATS,
@@ -43,6 +46,7 @@ from src.config import (
     ID_COL,
     LABEL_COL,
     METRICS_DIR,
+    NEAR_DUPLICATE_MIN_CHARS,
     NEAR_DUPLICATE_THRESHOLD,
     RAW_METADATA_FILE,
     RAW_TEST_FILE,
@@ -81,6 +85,32 @@ def _strip_placeholders_for_near_dedup(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
+def _content_similarity(texts_fit: list[str], texts_other: list[str] | None = None) -> np.ndarray:
+    """
+    Similaridade de cosseno (TF-IDF de caracteres 3-5) calculada sobre o conteúdo dos
+    textos, isto é, sem os marcadores de anonimização. Sem essa remoção, textos formados
+    quase só por `hashtag hashtag ...` parecem cópias e textos iguais com quantidades
+    diferentes de `USER` deixam de parecer.
+    """
+    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), lowercase=True)
+    X_fit = vec.fit_transform([_strip_placeholders_for_near_dedup(t) for t in texts_fit])
+    if texts_other is None:
+        sim = cosine_similarity(X_fit)
+        np.fill_diagonal(sim, 0.0)
+        return sim
+    return cosine_similarity(X_fit, vec.transform([_strip_placeholders_for_near_dedup(t) for t in texts_other]))
+
+
+def near_duplicate_groups(texts: list[str], threshold: float = NEAR_DUPLICATE_THRESHOLD) -> np.ndarray:
+    """
+    Rótulo de grupo por texto: textos ligados por similaridade de conteúdo >= `threshold`
+    (direta ou transitivamente) recebem o mesmo rótulo. Usado para que quase-duplicatas
+    nunca fiquem em lados opostos de um fold da validação cruzada.
+    """
+    adjacency = csr_matrix(_content_similarity(texts) >= threshold)
+    return connected_components(adjacency, directed=False)[1]
+
+
 def download_miso_br(force: bool = False) -> dict[str, Any]:
     """
     Baixa o dataset `fabiopassos/miso-br` (revisão v1.0) do Hugging Face Hub
@@ -112,8 +142,8 @@ def download_miso_br(force: bool = False) -> dict[str, Any]:
     df_train = dataset["train"].to_pandas()
     df_test = dataset["test"].to_pandas()
 
-    df_train.to_csv(RAW_TRAIN_FILE, index=False, encoding="utf-8")
-    df_test.to_csv(RAW_TEST_FILE, index=False, encoding="utf-8")
+    df_train.to_csv(RAW_TRAIN_FILE, index=False, encoding="utf-8", lineterminator=CSV_LINE_TERMINATOR)
+    df_test.to_csv(RAW_TEST_FILE, index=False, encoding="utf-8", lineterminator=CSV_LINE_TERMINATOR)
 
     metadata = {
         "dataset_id": HF_DATASET_ID,
@@ -159,6 +189,8 @@ def inspect_dataset(df_train: pd.DataFrame, df_test: pd.DataFrame) -> dict[str, 
     fontes (`source`), concordância (`confidence_label`), comprimentos de texto e
     marcadores de anonimização (incluindo distinção de caixa USER vs. user).
     """
+    raw_columns = list(df_train.columns)
+    df_train, df_test = df_train.copy(), df_test.copy()
     df_all = pd.concat(
         [df_train.assign(split_orig="train"), df_test.assign(split_orig="test")],
         ignore_index=True,
@@ -202,7 +234,7 @@ def inspect_dataset(df_train: pd.DataFrame, df_test: pd.DataFrame) -> dict[str, 
             "test_orig": int(len(df_test)),
             "total": int(len(df_all)),
         },
-        "raw_columns": list(df_train.columns),
+        "raw_columns": raw_columns,
         "null_counts": {
             "train": {k: int(v) for k, v in df_train[EXPECTED_COLUMNS].isnull().sum().to_dict().items()},
             "test": {k: int(v) for k, v in df_test[EXPECTED_COLUMNS].isnull().sum().to_dict().items()},
@@ -250,22 +282,23 @@ def check_and_remove_duplicates(
     df_train: pd.DataFrame,
     df_test: pd.DataFrame,
     near_threshold: float = NEAR_DUPLICATE_THRESHOLD,
-    min_chars_for_near_dedup: int = 25,
+    min_chars_for_near_dedup: int = NEAR_DUPLICATE_MIN_CHARS,
 ) -> tuple[pd.DataFrame, dict[str, Any], pd.DataFrame]:
     """
     Verifica duplicatas exatas (por ID e por texto normalizado) e quase-duplicatas
-    (similaridade de cosseno em TF-IDF de caracteres 3-5 >= `near_threshold` em textos
-    com pelo menos `min_chars_for_near_dedup` caracteres) entre treino e teste e
-    dentro do treino.
+    (similaridade de cosseno em TF-IDF de caracteres 3-5 >= `near_threshold`, calculada
+    sobre o conteúdo sem marcadores de anonimização) entre treino e teste e dentro do
+    treino. Um par só conta como quase-duplicata não trivial se o conteúdo dos dois
+    textos tiver pelo menos `min_chars_for_near_dedup` caracteres.
 
     Regra do protocolo (Fase 0):
     - O conjunto de teste (180 exemplos) NUNCA é editado.
     - Se houver duplicatas exatas ou quase-duplicatas não-triviais entre treino e teste,
       elas são registradas e removidas do treino.
     - Pares curtos (ex.: insultos de 1-2 palavras como 'USER e vagabunda' vs 'USER vagabunda')
-      e pares internos do treino são registrados na tabela de auditoria (`phase0_duplicates.csv`),
-      e os pares internos do treino são agrupados na geração dos splits para não vazar entre
-      treino (572) e validação (144).
+      e pares internos do treino são registrados na tabela de auditoria (`phase0_duplicates.csv`).
+      Os pares internos do treino ficam do mesmo lado em todos os folds da CV 5 x 3 e, no
+      split fixo, os grupos longos ficam integralmente em `train.csv`.
     """
     train_copy = df_train[EXPECTED_COLUMNS].copy().reset_index(drop=True)
     test_copy = df_test[EXPECTED_COLUMNS].copy().reset_index(drop=True)
@@ -352,14 +385,16 @@ def check_and_remove_duplicates(
             seen_train_norm[t_norm] = i
 
     # 4. Quase-duplicatas entre treino e teste via TF-IDF de caracteres (3-5)
-    vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), lowercase=True)
-    X_train_vec = vec.fit_transform(train_norm.tolist())
-    X_test_vec = vec.transform(test_norm.tolist())
+    train_content = train_copy[TEXT_COL].map(_strip_placeholders_for_near_dedup)
+    test_content = test_copy[TEXT_COL].map(_strip_placeholders_for_near_dedup)
 
-    sim_train_test = cosine_similarity(X_train_vec, X_test_vec)
+    sim_train_test = _content_similarity(train_copy[TEXT_COL].tolist(), test_copy[TEXT_COL].tolist())
     max_sim_train_test = float(sim_train_test.max())
 
-    near_pairs_tt = np.argwhere((sim_train_test >= near_threshold) & (sim_train_test < 0.999999))
+    # Pares de texto normalizado idêntico já foram tratados acima como duplicatas exatas
+    near_pairs_tt = [
+        (i, j) for i, j in np.argwhere(sim_train_test >= near_threshold) if train_norm[i] != test_norm[j]
+    ]
     non_trivial_near_tt_count = 0
     short_lexical_overlap_tt_count = 0
 
@@ -368,7 +403,8 @@ def check_and_remove_duplicates(
         tr_text = str(train_copy.loc[i_int, TEXT_COL])
         te_text = str(test_copy.loc[j_int, TEXT_COL])
         is_long_enough = (
-            len(tr_text) >= min_chars_for_near_dedup and len(te_text) >= min_chars_for_near_dedup
+            len(train_content[i_int]) >= min_chars_for_near_dedup
+            and len(test_content[j_int]) >= min_chars_for_near_dedup
         )
         if is_long_enough:
             train_indices_to_remove.add(i_int)
@@ -398,18 +434,19 @@ def check_and_remove_duplicates(
         )
 
     # 5. Quase-duplicatas internas no treino (registradas para manter no mesmo split)
-    sim_train_train = cosine_similarity(X_train_vec)
-    np.fill_diagonal(sim_train_train, 0.0)
+    sim_train_train = _content_similarity(train_copy[TEXT_COL].tolist())
     max_sim_within_train = float(sim_train_train.max())
-    near_pairs_tr = np.argwhere(
-        (np.triu(sim_train_train, k=1) >= near_threshold) & (np.triu(sim_train_train, k=1) < 0.999999)
-    )
+    near_pairs_tr = [
+        (i, j)
+        for i, j in np.argwhere(np.triu(sim_train_train, k=1) >= near_threshold)
+        if train_norm[i] != train_norm[j]
+    ]
     for i, j in near_pairs_tr:
         i_int, j_int = int(i), int(j)
         records.append(
             {
                 "type": "near_duplicate_within_train",
-                "action": "grouped_in_train_split",
+                "action": "grouped_in_cv_folds",
                 "similarity": round(float(sim_train_train[i_int, j_int]), 4),
                 "train_idx": i_int,
                 "other_split": "train",
@@ -467,7 +504,6 @@ def check_and_remove_duplicates(
 
 def check_source_shortcut(
     df_train: pd.DataFrame,
-    df_test: pd.DataFrame,
     random_state: int = SEED,
 ) -> dict[str, Any]:
     """
@@ -477,12 +513,12 @@ def check_source_shortcut(
       1. TF-IDF de palavras (uncased) + Regressão Logística
       2. TF-IDF de palavras + caracteres 3-5 (uncased) + LinearSVC
       3. TF-IDF de palavras (cased, sensível a `USER` vs `user`) + Regressão Logística
+
+    A avaliação é feita por validação cruzada de 5 folds no treino original; o conjunto
+    de teste não é usado.
     """
     X_train = df_train[TEXT_COL].astype(str).tolist()
     y_train = (df_train[SOURCE_COL].astype(str) == "twitter").to_numpy(dtype=int)
-
-    X_test = df_test[TEXT_COL].astype(str).tolist()
-    y_test = (df_test[SOURCE_COL].astype(str) == "twitter").to_numpy(dtype=int)
 
     pipe_lr_uncased = Pipeline(
         [
@@ -524,22 +560,15 @@ def check_source_shortcut(
     oof_probs_lr = cross_val_predict(pipe_lr_uncased, X_train, y_train, cv=cv, method="predict_proba")[:, 1]
     oof_preds_lr = (oof_probs_lr >= 0.5).astype(int)
     pipe_lr_uncased.fit(X_train, y_train)
-    test_probs_lr = pipe_lr_uncased.predict_proba(X_test)[:, 1]
-    test_preds_lr = (test_probs_lr >= 0.5).astype(int)
 
     # 2. SVM Uncased
     oof_scores_svm = cross_val_predict(pipe_svm_uncased, X_train, y_train, cv=cv, method="decision_function")
     oof_preds_svm = (oof_scores_svm >= 0.0).astype(int)
-    pipe_svm_uncased.fit(X_train, y_train)
-    test_scores_svm = pipe_svm_uncased.decision_function(X_test)
-    test_preds_svm = (test_scores_svm >= 0.0).astype(int)
 
     # 3. LR Cased (mostra o efeito dos marcadores `USER` vs `user`)
     oof_probs_cased = cross_val_predict(pipe_lr_cased, X_train, y_train, cv=cv, method="predict_proba")[:, 1]
     oof_preds_cased = (oof_probs_cased >= 0.5).astype(int)
     pipe_lr_cased.fit(X_train, y_train)
-    test_probs_cased = pipe_lr_cased.predict_proba(X_test)[:, 1]
-    test_preds_cased = (test_probs_cased >= 0.5).astype(int)
 
     # Features do modelo uncased (vocabulário substantivo)
     feature_names = np.array(pipe_lr_uncased.named_steps["tfidf"].get_feature_names_out())
@@ -567,13 +596,20 @@ def check_source_shortcut(
     ]
 
     lr_cv_f1 = float(f1_score(y_train, oof_preds_lr, average="macro"))
-    lr_test_f1 = float(f1_score(y_test, test_preds_lr, average="macro"))
     svm_cv_f1 = float(f1_score(y_train, oof_preds_svm, average="macro"))
-    svm_test_f1 = float(f1_score(y_test, test_preds_svm, average="macro"))
     cased_cv_f1 = float(f1_score(y_train, oof_preds_cased, average="macro"))
-    cased_test_f1 = float(f1_score(y_test, test_preds_cased, average="macro"))
 
     shortcut_detected = max(lr_cv_f1, svm_cv_f1, cased_cv_f1) >= 0.75
+
+    sources = df_train[SOURCE_COL].astype(str)
+    labels = df_train[LABEL_COL].astype(int)
+    rate_twitter = float(labels[sources == "twitter"].mean())
+    rate_olid = float(labels[sources == "olid-br"].mean())
+    ct = pd.crosstab(sources, labels)
+    cramers_v = float(np.sqrt(chi2_contingency(ct)[0] / (len(df_train) * (min(ct.shape) - 1))))
+
+    def _pt(value: float, digits: int = 3) -> str:
+        return f"{value:.{digits}f}".replace(".", ",")
 
     return {
         "target_mapping": {"0": "olid-br", "1": "twitter"},
@@ -581,28 +617,16 @@ def check_source_shortcut(
             "cv5_accuracy": round(float(accuracy_score(y_train, oof_preds_lr)), 4),
             "cv5_f1_macro": round(lr_cv_f1, 4),
             "cv5_roc_auc": round(float(roc_auc_score(y_train, oof_probs_lr)), 4),
-            "test_accuracy": round(float(accuracy_score(y_test, test_preds_lr)), 4),
-            "test_f1_macro": round(lr_test_f1, 4),
-            "test_roc_auc": round(float(roc_auc_score(y_test, test_probs_lr)), 4),
-            "test_report": classification_report(
-                y_test, test_preds_lr, target_names=["olid-br", "twitter"], output_dict=True
-            ),
         },
         "linear_svc_word_char_tfidf_uncased": {
             "cv5_accuracy": round(float(accuracy_score(y_train, oof_preds_svm)), 4),
             "cv5_f1_macro": round(svm_cv_f1, 4),
             "cv5_roc_auc": round(float(roc_auc_score(y_train, oof_scores_svm)), 4),
-            "test_accuracy": round(float(accuracy_score(y_test, test_preds_svm)), 4),
-            "test_f1_macro": round(svm_test_f1, 4),
-            "test_roc_auc": round(float(roc_auc_score(y_test, test_scores_svm)), 4),
         },
         "logistic_regression_word_tfidf_cased": {
             "cv5_accuracy": round(float(accuracy_score(y_train, oof_preds_cased)), 4),
             "cv5_f1_macro": round(cased_cv_f1, 4),
             "cv5_roc_auc": round(float(roc_auc_score(y_train, oof_probs_cased)), 4),
-            "test_accuracy": round(float(accuracy_score(y_test, test_preds_cased)), 4),
-            "test_f1_macro": round(cased_test_f1, 4),
-            "test_roc_auc": round(float(roc_auc_score(y_test, test_probs_cased)), 4),
             "top_features_twitter_cased": top_cased_tw,
             "top_features_olid_br_cased": top_cased_ol,
         },
@@ -610,11 +634,12 @@ def check_source_shortcut(
         "top_features_predicting_olid_br": top_olid_features,
         "shortcut_warning": shortcut_detected,
         "interpretation": (
-            "ATALHO FORTE DETECTADO: A fonte (`twitter` vs. `olid-br`) é altamente previsível "
-            "a partir do texto (F1-macro = 0,836 uncased; e ainda maior em modelos cased devido à "
-            "padronização `USER` em maiúsculas no Twitter vs. `user`/`url`/`risada` no OLID-BR). "
-            "Além disso, 70,3% dos exemplos do Twitter são misóginos contra 36,7% no OLID-BR "
-            "(V de Cramér = 0,3265). Portanto, as métricas separadas por `source` são indispensáveis na Fase 5."
+            "ATALHO FORTE DETECTADO: a fonte (`twitter` vs. `olid-br`) é altamente previsível a partir "
+            f"do texto (F1-macro na CV de 5 folds no treino: {_pt(max(lr_cv_f1, svm_cv_f1))} uncased e "
+            f"{_pt(cased_cv_f1)} cased, pela padronização `USER` em maiúsculas no Twitter vs. `user` no "
+            f"OLID-BR). Além disso, no treino, {_pt(100 * rate_twitter, 1)}% dos exemplos do Twitter são "
+            f"misóginos contra {_pt(100 * rate_olid, 1)}% no OLID-BR (V de Cramér = {_pt(cramers_v)}). "
+            "Portanto, as métricas separadas por `source` são indispensáveis na Fase 5."
             if shortcut_detected
             else "Previsibilidade moderada/baixa da fonte a partir do texto."
         ),
@@ -631,19 +656,21 @@ def create_and_save_splits(
     Cria e congela em `data/splits/`:
     1. `train.csv` (572 exemplos) e `val.csv` (144 exemplos), obtidos por divisão
        estratificada (por `label_misoginia` + `source`) do treino original de 716 exemplos,
-       garantindo também que os 4 grupos de quase-duplicatas internas do treino fiquem
+       garantindo também que os grupos de quase-duplicatas internas do treino fiquem
        integralmente no `train.csv` (sem vazamento entre treino e validação).
     2. `test.csv` (180 exemplos originais), isolado até a Fase 5.
-    3. `cv_5x3_folds.json` e `cv_5x3_folds.csv` com os índices da Validação Cruzada
-       Estratificada Repetida 5 x 3 (15 execuções).
+    3. `cv_5x3_folds.json` e `cv_5x3_folds.csv` com os índices da Validação Cruzada 5 x 3
+       (15 execuções), estratificada por `label_misoginia` + `source` e agrupada: textos
+       quase-duplicados ficam sempre no mesmo fold.
     """
     ensure_directories()
 
     if len(df_test) != EXPECTED_TEST_SIZE:
         raise ValueError(f"Tamanho do teste inesperado: {len(df_test)} != {EXPECTED_TEST_SIZE}")
 
-    # Identifica índices envolvidos em quase-duplicatas internas longas (>= 30 chars) no treino
-    # para que nunca sejam divididos entre train.csv (572) e val.csv (144)
+    # Identifica índices envolvidos em quase-duplicatas internas longas no treino para que nunca
+    # sejam divididos entre train.csv (572) e val.csv (144). Este cálculo define o split congelado:
+    # a similaridade aqui é a do texto normalizado (com marcadores), como na primeira geração.
     texts_norm = df_train_clean[TEXT_COL].map(_normalize_text_for_dedup).tolist()
     vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), lowercase=True)
     sim_mat = cosine_similarity(vec.fit_transform(texts_norm))
@@ -652,7 +679,7 @@ def create_and_save_splits(
     must_stay_in_train_indices: set[int] = set()
     for i, j in near_pairs:
         i_int, j_int = int(i), int(j)
-        if len(texts_norm[i_int]) >= 30 and len(texts_norm[j_int]) >= 30:
+        if len(texts_norm[i_int]) >= NEAR_DUPLICATE_MIN_CHARS and len(texts_norm[j_int]) >= NEAR_DUPLICATE_MIN_CHARS:
             must_stay_in_train_indices.add(i_int)
             must_stay_in_train_indices.add(j_int)
 
@@ -688,81 +715,73 @@ def create_and_save_splits(
         f"Esperado val={EXPECTED_VAL_SIZE}, obtido {len(df_val_split)}"
     )
 
-    df_train_split.to_csv(TRAIN_SPLIT_FILE, index=False, encoding="utf-8")
-    df_val_split.to_csv(VAL_SPLIT_FILE, index=False, encoding="utf-8")
-    df_test_split.to_csv(TEST_SPLIT_FILE, index=False, encoding="utf-8")
+    df_train_split.to_csv(TRAIN_SPLIT_FILE, index=False, encoding="utf-8", lineterminator=CSV_LINE_TERMINATOR)
+    df_val_split.to_csv(VAL_SPLIT_FILE, index=False, encoding="utf-8", lineterminator=CSV_LINE_TERMINATOR)
+    df_test_split.to_csv(TEST_SPLIT_FILE, index=False, encoding="utf-8", lineterminator=CSV_LINE_TERMINATOR)
 
-    # Validação Cruzada Estratificada 5 x 3
-    rskf = RepeatedStratifiedKFold(
-        n_splits=CV_N_SPLITS,
-        n_repeats=CV_N_REPEATS,
-        random_state=random_state,
-    )
+    # Validação Cruzada 5 x 3, estratificada por classe x fonte e agrupada por quase-duplicatas
+    df_full_train = df_train_clean[EXPECTED_COLUMNS].copy().reset_index(drop=True)
+    groups_716 = near_duplicate_groups(df_full_train[TEXT_COL].tolist())
+    train_positions = np.sort(train_idx)
+
+    def _make_folds(df: pd.DataFrame, strat_key: np.ndarray, groups: np.ndarray) -> list[dict[str, Any]]:
+        # Um representante por grupo entra no StratifiedKFold; os demais membros do grupo seguem
+        # o fold do representante. (O StratifiedGroupKFold do scikit-learn usa uma heurística
+        # gulosa que, com quase todos os grupos unitários, estratifica mal.)
+        representatives = pd.Series(np.arange(len(df))).groupby(groups).first().to_numpy()
+        position_of_group = {groups[i]: k for k, i in enumerate(representatives)}
+        unit_of_row = np.array([position_of_group[g] for g in groups])
+        folds = []
+        for repeat_idx in range(CV_N_REPEATS):
+            splitter = StratifiedKFold(n_splits=CV_N_SPLITS, shuffle=True, random_state=random_state + repeat_idx)
+            for fold_idx, (_, va_units) in enumerate(splitter.split(representatives, strat_key[representatives])):
+                in_val = np.isin(unit_of_row, va_units)
+                tr_idx, va_idx = np.flatnonzero(~in_val), np.flatnonzero(in_val)
+                folds.append(
+                    {
+                        "fold_id": repeat_idx * CV_N_SPLITS + fold_idx,
+                        "fold_name": f"repeat_{repeat_idx + 1}_fold_{fold_idx + 1}",
+                        "repeat": repeat_idx + 1,
+                        "fold": fold_idx + 1,
+                        "n_train": int(len(tr_idx)),
+                        "n_val": int(len(va_idx)),
+                        "train_indices": [int(x) for x in tr_idx],
+                        "val_indices": [int(x) for x in va_idx],
+                        "train_ids": df.loc[tr_idx, ID_COL].astype(str).tolist(),
+                        "val_ids": df.loc[va_idx, ID_COL].astype(str).tolist(),
+                    }
+                )
+        return folds
 
     # 1) CV 5x3 sobre os 716 exemplos de treino originais (em sua ordem original)
-    df_full_train = df_train_clean[EXPECTED_COLUMNS].copy().reset_index(drop=True)
-    y_full = df_full_train[LABEL_COL].to_numpy(dtype=int)
-    full_folds_list = []
-    cv_rows_csv = []
-
-    for fold_global_idx, (tr_idx, va_idx) in enumerate(rskf.split(df_full_train, y_full)):
-        repeat_idx = fold_global_idx // CV_N_SPLITS
-        fold_idx = fold_global_idx % CV_N_SPLITS
-        fold_name = f"repeat_{repeat_idx + 1}_fold_{fold_idx + 1}"
-
-        full_folds_list.append(
-            {
-                "fold_id": fold_global_idx,
-                "fold_name": fold_name,
-                "repeat": repeat_idx + 1,
-                "fold": fold_idx + 1,
-                "n_train": int(len(tr_idx)),
-                "n_val": int(len(va_idx)),
-                "train_indices": [int(x) for x in tr_idx],
-                "val_indices": [int(x) for x in va_idx],
-                "train_ids": df_full_train.loc[tr_idx, ID_COL].astype(str).tolist(),
-                "val_ids": df_full_train.loc[va_idx, ID_COL].astype(str).tolist(),
-            }
-        )
-        for idx_val in va_idx:
-            cv_rows_csv.append(
-                {
-                    "repeat": repeat_idx + 1,
-                    "fold": fold_idx + 1,
-                    "fold_name": fold_name,
-                    "row_index_in_716": int(idx_val),
-                    "id": str(df_full_train.loc[idx_val, ID_COL]),
-                    "label_misoginia": int(df_full_train.loc[idx_val, LABEL_COL]),
-                    "source": str(df_full_train.loc[idx_val, SOURCE_COL]),
-                }
-            )
+    full_folds_list = _make_folds(df_full_train, strat_key_all.to_numpy(), groups_716)
+    cv_rows_csv = [
+        {
+            "repeat": fold["repeat"],
+            "fold": fold["fold"],
+            "fold_name": fold["fold_name"],
+            "row_index_in_716": idx_val,
+            "id": str(df_full_train.loc[idx_val, ID_COL]),
+            "label_misoginia": int(df_full_train.loc[idx_val, LABEL_COL]),
+            "source": str(df_full_train.loc[idx_val, SOURCE_COL]),
+        }
+        for fold in full_folds_list
+        for idx_val in fold["val_indices"]
+    ]
 
     # 2) CV 5x3 restrita aos 572 exemplos de train.csv
-    y_572 = df_train_split[LABEL_COL].to_numpy(dtype=int)
-    train572_folds_list = []
-    for fold_global_idx, (tr_idx, va_idx) in enumerate(rskf.split(df_train_split, y_572)):
-        repeat_idx = fold_global_idx // CV_N_SPLITS
-        fold_idx = fold_global_idx % CV_N_SPLITS
-        train572_folds_list.append(
-            {
-                "fold_id": fold_global_idx,
-                "fold_name": f"repeat_{repeat_idx + 1}_fold_{fold_idx + 1}",
-                "repeat": repeat_idx + 1,
-                "fold": fold_idx + 1,
-                "n_train": int(len(tr_idx)),
-                "n_val": int(len(va_idx)),
-                "train_indices": [int(x) for x in tr_idx],
-                "val_indices": [int(x) for x in va_idx],
-                "train_ids": df_train_split.loc[tr_idx, ID_COL].astype(str).tolist(),
-                "val_ids": df_train_split.loc[va_idx, ID_COL].astype(str).tolist(),
-            }
-        )
+    train572_folds_list = _make_folds(
+        df_train_split, strat_key_all.to_numpy()[train_positions], groups_716[train_positions]
+    )
 
     cv_payload = {
         "n_splits": CV_N_SPLITS,
         "n_repeats": CV_N_REPEATS,
         "total_runs": CV_N_SPLITS * CV_N_REPEATS,
         "random_state": random_state,
+        "stratified_by": [LABEL_COL, SOURCE_COL],
+        "grouped_by": "quase-duplicatas (similaridade de conteúdo >= limiar)",
+        "n_near_duplicate_groups": int((np.bincount(groups_716) > 1).sum()),
         "full_train_716_order_ids": df_full_train[ID_COL].astype(str).tolist(),
         "folds_on_716": full_folds_list,
         "folds_on_572": train572_folds_list,
@@ -771,7 +790,7 @@ def create_and_save_splits(
     with open(CV_FOLDS_JSON_FILE, "w", encoding="utf-8") as f:
         json.dump(cv_payload, f, indent=2, ensure_ascii=False)
 
-    pd.DataFrame(cv_rows_csv).to_csv(CV_FOLDS_CSV_FILE, index=False, encoding="utf-8")
+    pd.DataFrame(cv_rows_csv).to_csv(CV_FOLDS_CSV_FILE, index=False, encoding="utf-8", lineterminator=CSV_LINE_TERMINATOR)
 
     splits_summary = {
         "random_state": random_state,
@@ -916,12 +935,14 @@ def run_phase0_pipeline(force_download: bool = False) -> dict[str, Any]:
 
     inspection = inspect_dataset(df_train_orig, df_test_orig)
     df_train_clean, dedup_report, df_duplicates = check_and_remove_duplicates(df_train_orig, df_test_orig)
-    shortcut_report = check_source_shortcut(df_train_clean, df_test_orig)
+    shortcut_report = check_source_shortcut(df_train_clean)
     splits_summary = create_and_save_splits(df_train_clean, df_test_orig)
     figures_info = generate_phase0_figures(df_train_orig, df_test_orig, shortcut_report)
 
     if len(df_duplicates) > 0:
-        df_duplicates.to_csv(METRICS_DIR / "phase0_duplicates.csv", index=False, encoding="utf-8")
+        df_duplicates.to_csv(
+            METRICS_DIR / "phase0_duplicates.csv", index=False, encoding="utf-8", lineterminator=CSV_LINE_TERMINATOR
+        )
 
     full_report = {
         "phase": "Fase 0 — Preparação dos Dados",

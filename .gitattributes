@@ -1,0 +1,3 @@
+# Os checksums SHA-256 registrados na Fase 0 foram calculados com quebras de linha CRLF.
+# Forçar CRLF no checkout mantém esses checksums válidos em qualquer sistema operacional.
+data/**/*.csv text eol=crlf

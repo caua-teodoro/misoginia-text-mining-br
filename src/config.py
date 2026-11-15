@@ -83,6 +83,12 @@ CV_N_REPEATS = 3
 
 # Limiar de similaridade de caracteres (TF-IDF char 3-5) para alerta de quase-duplicatas
 NEAR_DUPLICATE_THRESHOLD = 0.90
+# Comprimento mínimo do conteúdo para um par contar como quase-duplicata não trivial
+NEAR_DUPLICATE_MIN_CHARS = 25
+
+# Quebra de linha fixa nos CSVs versionados: os checksums SHA-256 registrados na Fase 0
+# passam a valer em qualquer sistema operacional (ver também `.gitattributes`)
+CSV_LINE_TERMINATOR = "\r\n"
 
 # =============================================================================
 # 4. Hiperparâmetros Base para Fases Posteriores
@@ -92,6 +98,81 @@ ENCODER_MAX_EPOCHS = 10
 LLM_TEMPERATURE = 0.0
 BOOTSTRAP_N_ITERATIONS = 2000
 BOOTSTRAP_CI_LEVEL = 0.95
+
+
+# =============================================================================
+# 5. Família A — Clássicos (Fase 1)
+# =============================================================================
+# Representações: parâmetros fixos (não entram na busca). O texto entra como publicado,
+# sem lematização; `lowercase=True` neutraliza o marcador `USER` (twitter) vs. `user`
+# (olid-br), que a Fase 0 identificou como atalho de fonte.
+CLASSIC_REPRESENTATIONS = ["bow", "tfidf_word", "tfidf_char", "tfidf_word_char"]
+CLASSIC_LOWERCASE = True
+CLASSIC_MIN_DF = 2
+CLASSIC_WORD_NGRAM_RANGE = (1, 2)
+CLASSIC_CHAR_NGRAM_RANGE = (3, 5)
+CLASSIC_CHAR_ANALYZER = "char_wb"
+
+CLASSIC_CLASSIFIERS = ["mnb", "bnb", "logreg", "linear_svc", "rf", "lgbm", "nbsvm"]
+
+# Células da grade 7 x 4 que não geram combinação própria (28 - 2 = 26)
+CLASSIC_EXCLUDED_COMBINATIONS = {
+    ("bnb", "tfidf_word"): "igual ao BoW (o BernoulliNB binariza as features)",
+    ("nbsvm", "tfidf_word"): "não se aplica (o NB-SVM de palavras usa BoW binário)",
+}
+
+# Hiperparâmetros fixos por classificador
+CLASSIC_FIXED_PARAMS = {
+    "mnb": {},
+    "bnb": {},
+    "logreg": {"max_iter": 5000},
+    "linear_svc": {"max_iter": 20000},
+    "rf": {"n_estimators": 500},
+    "lgbm": {
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 1.0,
+    },
+    "nbsvm": {"alpha": 1.0, "max_iter": 20000},
+}
+
+# Grades pequenas, escolhidas na validação fixa. Em cada lista os valores vão do modelo
+# mais simples/regularizado para o menos: em caso de empate, vence o primeiro.
+CLASSIC_PARAM_GRIDS = {
+    "mnb": {"alpha": [3.0, 1.0, 0.3, 0.1, 0.03, 0.01]},
+    "bnb": {"alpha": [3.0, 1.0, 0.3, 0.1, 0.03, 0.01]},
+    "logreg": {"C": [0.01, 0.1, 1.0, 10.0, 100.0]},
+    "linear_svc": {"C": [0.01, 0.1, 1.0, 10.0]},
+    "rf": {"max_features": ["log2", "sqrt"], "min_samples_leaf": [3, 1]},
+    "lgbm": {"n_estimators": [100, 300], "num_leaves": [4, 15], "min_child_samples": [20, 5]},
+    "nbsvm": {"beta": [0.25, 1.0], "C": [0.01, 0.1, 1.0, 10.0]},
+}
+
+CLASSIFIER_LABELS = {
+    "mnb": "MultinomialNB",
+    "bnb": "BernoulliNB",
+    "logreg": "Regressão Logística",
+    "linear_svc": "LinearSVC",
+    "rf": "Random Forest",
+    "lgbm": "LightGBM",
+    "nbsvm": "NB-SVM",
+}
+REPRESENTATION_LABELS = {
+    "bow": "BoW",
+    "tfidf_word": "TF-IDF palavras",
+    "tfidf_char": "TF-IDF caracteres (3–5)",
+    "tfidf_word_char": "TF-IDF palavras + caracteres",
+}
+
+# Arquivos de saída da Fase 1
+PHASE1_VAL_GRID_FILE = METRICS_DIR / "phase1_val_grid.csv"
+PHASE1_RESULTS_FILE = METRICS_DIR / "phase1_results.csv"
+PHASE1_CV_FOLDS_FILE = METRICS_DIR / "phase1_cv_folds.csv"
+PHASE1_REPORT_FILE = METRICS_DIR / "phase1_report.json"
+PHASE1_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase1_val_predictions.csv"
+PHASE1_CV_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase1_cv_oof_predictions.csv"
 
 
 def ensure_directories() -> None:

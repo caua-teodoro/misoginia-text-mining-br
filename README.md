@@ -95,6 +95,18 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### 2. Execução por Fase
+Cada fase pode ser executada pelo notebook correspondente em `notebooks/` ou pela linha de comando, a partir da raiz do repositório. Os resultados são determinísticos (`SEED = 42`).
+
+```bash
+# Fase 0 — dados, duplicatas, atalho de fonte e splits congelados (data/splits/)
+python -m src.data
+
+# Fase 1 — Família A: 26 combinações, validação fixa + CV 5 x 3 (~10 min em CPU)
+python -m src.features
+```
+
+A Fase 1 grava em `outputs/metrics/` as tabelas `phase1_results.csv` (uma linha por combinação), `phase1_val_grid.csv` (todas as configurações avaliadas na validação), `phase1_cv_folds.csv` (métricas por fold) e `phase1_report.json` (melhor clássico e ambiente); em `outputs/predictions/`, as predições de validação e fora-do-fold; e em `outputs/figures/`, o mapa de calor e o ranking da grade. O conjunto de teste não é lido antes da Fase 5.
 
 
 ---
