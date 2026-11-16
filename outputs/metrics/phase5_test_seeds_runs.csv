@@ -1,0 +1,4 @@
+family,model_key,model,seed,best_epoch,val_f1_macro,f1_macro,precision_pos,recall_pos,f1_pos,pr_auc,roc_auc,f1_macro_twitter,f1_macro_olid,f1_macro_unanimous,f1_macro_majority,latency_ms_per_1k
+C,bertimbau_large,BERTimbau Large,42,3,0.776224,0.805405,0.789474,0.833333,0.810811,0.888644,0.872778,0.817308,0.767474,0.797151,0.756250,9513.418889
+C,bertimbau_large,BERTimbau Large,100,7,0.784462,0.822200,0.815217,0.833333,0.824176,0.906112,0.894259,0.830598,0.783484,0.820558,0.660131,10016.751667
+C,bertimbau_large,BERTimbau Large,2024,4,0.784212,0.821429,0.871795,0.755556,0.809524,0.915291,0.897469,0.840671,0.772287,0.814774,0.720430,11215.942222

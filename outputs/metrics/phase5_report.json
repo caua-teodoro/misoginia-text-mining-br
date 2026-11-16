@@ -1,0 +1,237 @@
+{
+  "phase": "Fase 5 — Avaliação Final no Conjunto de Teste e Escolha do Modelo",
+  "environment": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "protocol": {
+    "test_size": 180,
+    "test_used_once": true,
+    "phase4_executed": false,
+    "bootstrap_resamples": 10000,
+    "multiple_testing_correction": "Holm (1979)"
+  },
+  "selected_models_for_own_corpus": {
+    "best_overall_model": {
+      "family": "C",
+      "model_key": "bertimbau_large",
+      "model": "BERTimbau Large",
+      "test_f1_macro": 0.85,
+      "test_f1_macro_ci95": [
+        0.7944,
+        0.8998
+      ],
+      "test_roc_auc": 0.8979,
+      "latency_ms_per_1k": 10248.7,
+      "cost_usd_per_1k": 0.0
+    },
+    "best_low_cost_model": {
+      "family": "C",
+      "model_key": "bertabaporu",
+      "model": "BERTabaporu",
+      "test_f1_macro": 0.8269,
+      "test_f1_macro_ci95": [
+        0.7684,
+        0.8778
+      ],
+      "test_roc_auc": 0.9035,
+      "latency_ms_per_1k": 4374.1,
+      "cost_usd_per_1k": 0.0
+    },
+    "best_ultra_light_cpu_model": {
+      "family": "A",
+      "model_key": "nbsvm_tfidf_char",
+      "model": "NB-SVM + TF-IDF caracteres (3–5)",
+      "test_f1_macro": 0.6963,
+      "test_f1_macro_ci95": [
+        0.6267,
+        0.7607
+      ],
+      "latency_ms_per_1k": 143.3,
+      "cost_usd_per_1k": 0.0
+    }
+  },
+  "reference_baselines_dissertation": {
+    "RandomForest_Dissertacao_F1_Macro": 0.676,
+    "BERTimbau_Dissertacao_F1_Macro": 0.833
+  },
+  "test_ranking": [
+    {
+      "rank_test": 1,
+      "family": "C",
+      "model": "BERTimbau Large",
+      "val_f1_macro": 0.7816,
+      "test_f1_macro": 0.85,
+      "test_f1_macro_ci95": [
+        0.7944,
+        0.8998
+      ],
+      "test_f1_twitter": 0.851,
+      "test_f1_olid": 0.8228,
+      "test_f1_unanimous": 0.8436,
+      "test_f1_majority": 0.7562,
+      "latency_ms_per_1k": 10248.7,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": 2,
+      "family": "C",
+      "model": "BERTabaporu",
+      "val_f1_macro": 0.7449,
+      "test_f1_macro": 0.8269,
+      "test_f1_macro_ci95": [
+        0.7684,
+        0.8778
+      ],
+      "test_f1_twitter": 0.8407,
+      "test_f1_olid": 0.7815,
+      "test_f1_unanimous": 0.837,
+      "test_f1_majority": 0.6848,
+      "latency_ms_per_1k": 4374.1,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": 3,
+      "family": "D",
+      "model": "Sabiá S5 (Maritaca) · few_shot",
+      "val_f1_macro": 0.8037,
+      "test_f1_macro": 0.8109,
+      "test_f1_macro_ci95": [
+        0.7494,
+        0.8666
+      ],
+      "test_f1_twitter": 0.8304,
+      "test_f1_olid": 0.7744,
+      "test_f1_unanimous": 0.7989,
+      "test_f1_majority": 0.7271,
+      "latency_ms_per_1k": 11276249.4,
+      "cost_usd_per_1k": 5.1805
+    },
+    {
+      "rank_test": 4,
+      "family": "C",
+      "model": "BERTimbau Base",
+      "val_f1_macro": 0.7608,
+      "test_f1_macro": 0.7714,
+      "test_f1_macro_ci95": [
+        0.7067,
+        0.8301
+      ],
+      "test_f1_twitter": 0.8111,
+      "test_f1_olid": 0.7013,
+      "test_f1_unanimous": 0.7763,
+      "test_f1_majority": 0.6154,
+      "latency_ms_per_1k": 3944.0,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": 5,
+      "family": "D",
+      "model": "GPT-6.1 Sol (OpenAI) · zero_shot",
+      "val_f1_macro": 0.7387,
+      "test_f1_macro": 0.7371,
+      "test_f1_macro_ci95": [
+        0.6699,
+        0.7996
+      ],
+      "test_f1_twitter": 0.6833,
+      "test_f1_olid": 0.7631,
+      "test_f1_unanimous": 0.7387,
+      "test_f1_majority": 0.6154,
+      "latency_ms_per_1k": 2189930.6,
+      "cost_usd_per_1k": 2.1343
+    },
+    {
+      "rank_test": 6,
+      "family": "B",
+      "model": "multilingual-E5 + Regressão Logística",
+      "val_f1_macro": 0.7842,
+      "test_f1_macro": 0.7075,
+      "test_f1_macro_ci95": [
+        0.638,
+        0.7714
+      ],
+      "test_f1_twitter": 0.7738,
+      "test_f1_olid": 0.5938,
+      "test_f1_unanimous": 0.6887,
+      "test_f1_majority": 0.6923,
+      "latency_ms_per_1k": 5762.7,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": 7,
+      "family": "A",
+      "model": "NB-SVM + TF-IDF caracteres (3–5)",
+      "val_f1_macro": 0.679,
+      "test_f1_macro": 0.6963,
+      "test_f1_macro_ci95": [
+        0.6267,
+        0.7607
+      ],
+      "test_f1_twitter": 0.7333,
+      "test_f1_olid": 0.6084,
+      "test_f1_unanimous": 0.7036,
+      "test_f1_majority": 0.5763,
+      "latency_ms_per_1k": 143.3,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": 8,
+      "family": "A",
+      "model": "Regressão Logística + TF-IDF palavras + caracteres",
+      "val_f1_macro": 0.662,
+      "test_f1_macro": 0.6902,
+      "test_f1_macro_ci95": [
+        0.6192,
+        0.7547
+      ],
+      "test_f1_twitter": 0.7212,
+      "test_f1_olid": 0.6084,
+      "test_f1_unanimous": 0.7105,
+      "test_f1_majority": 0.5385,
+      "latency_ms_per_1k": 192.6,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": 9,
+      "family": "B",
+      "model": "SetFit (multilingual-E5)",
+      "val_f1_macro": 0.729,
+      "test_f1_macro": 0.6885,
+      "test_f1_macro_ci95": [
+        0.6215,
+        0.7553
+      ],
+      "test_f1_twitter": 0.7248,
+      "test_f1_olid": 0.6142,
+      "test_f1_unanimous": 0.657,
+      "test_f1_majority": 0.6533,
+      "latency_ms_per_1k": 3447.7,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": null,
+      "family": "Ref",
+      "model": "Atalho de Fonte (Twitter → 1, OLID-BR → 0)",
+      "val_f1_macro": 0.669,
+      "test_f1_macro": 0.6311,
+      "test_f1_macro_ci95": [
+        0.5591,
+        0.6994
+      ],
+      "test_f1_twitter": 0.3968,
+      "test_f1_olid": 0.381,
+      "test_f1_unanimous": 0.6444,
+      "test_f1_majority": 0.2909,
+      "latency_ms_per_1k": 1.0,
+      "cost_usd_per_1k": 0.0
+    }
+  ],
+  "figures": {
+    "ranking_ci_figure": "C:\\Users\\Cauã Teodoro\\projetos-conta2\\misoginia-text-mining-br\\outputs\\figures\\phase5_test_ranking_ci.png",
+    "subgroups_figure": "C:\\Users\\Cauã Teodoro\\projetos-conta2\\misoginia-text-mining-br\\outputs\\figures\\phase5_subgroups_comparison.png",
+    "confusion_matrices_figure": "C:\\Users\\Cauã Teodoro\\projetos-conta2\\misoginia-text-mining-br\\outputs\\figures\\phase5_confusion_matrices.png",
+    "cost_pareto_figure": "C:\\Users\\Cauã Teodoro\\projetos-conta2\\misoginia-text-mining-br\\outputs\\figures\\phase5_cost_vs_f1_pareto.png"
+  }
+}

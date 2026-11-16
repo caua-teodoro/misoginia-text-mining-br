@@ -1040,6 +1040,7 @@ def fine_tune_single_encoder(
     patience: int = ENCODER_PATIENCE,
     max_length: int = ENCODER_MAX_LENGTH,
     save_dir: Path | None = None,
+    stop_at_epoch: int | None = None,
 ) -> dict[str, Any]:
     """
     Ajusta um encoder Transformer para classificação binária no treino (572) com
@@ -1190,9 +1191,11 @@ def fine_tune_single_encoder(
             if save_dir is not None:
                 best_state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
             epochs_no_improve = 0
+            if stop_at_epoch is not None and epoch >= stop_at_epoch:
+                break
         else:
             epochs_no_improve += 1
-            if epochs_no_improve >= patience:
+            if (stop_at_epoch is not None and epoch >= stop_at_epoch) or epochs_no_improve >= patience:
                 break
 
     if device.type == "cuda":

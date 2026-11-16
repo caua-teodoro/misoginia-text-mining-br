@@ -347,6 +347,19 @@ PHASE3_RESULTS_FILE = METRICS_DIR / "phase3_results.csv"
 PHASE3_REPORT_FILE = METRICS_DIR / "phase3_report.json"
 PHASE3_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase3_val_predictions.csv"
 
+# =============================================================================
+# 8. Avaliação Final e Escolha do Modelo (Fase 5)
+# =============================================================================
+PHASE5_TEST_RESULTS_FILE = METRICS_DIR / "phase5_test_results.csv"
+PHASE5_TEST_SEEDS_FILE = METRICS_DIR / "phase5_test_seeds_runs.csv"
+PHASE5_SUBGROUPS_FILE = METRICS_DIR / "phase5_test_subgroups.csv"
+PHASE5_PAIRWISE_STATS_FILE = METRICS_DIR / "phase5_pairwise_tests.csv"
+PHASE5_ERROR_ANALYSIS_FILE = METRICS_DIR / "phase5_error_analysis.csv"
+PHASE5_ERROR_SUMMARY_FILE = METRICS_DIR / "phase5_error_summary.csv"
+PHASE5_EXPLAINABILITY_FILE = METRICS_DIR / "phase5_explainability_terms.csv"
+PHASE5_REPORT_FILE = METRICS_DIR / "phase5_report.json"
+PHASE5_TEST_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase5_test_predictions.csv"
+
 
 def ensure_directories() -> None:
     """Garante que toda a árvore de diretórios do projeto exista."""

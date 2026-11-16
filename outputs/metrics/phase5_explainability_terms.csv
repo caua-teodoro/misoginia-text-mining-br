@@ -1,0 +1,81 @@
+model,feature_type,direction,rank,term,weight
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),1,vagabunda,6.400866
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),2,piranha,5.030006
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),3,putinha,3.746723
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),4,velha,3.523425
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),5,cadela,3.423745
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),6,feia,3.333601
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),7,safada,3.232501
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),8,arrombada,3.179918
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),9,vaca,3.011975
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),10,boca,2.899270
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),11,retardada,2.693612
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),12,escrota,2.651059
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),13,uma,2.573130
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),14,nojenta,2.558933
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),15,feminazi,2.453958
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),16,múmia,2.355991
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),17,vagaba,2.331554
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),18,vadia,2.291840
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),19,quer,2.287245
+Regressão Logística + TF-IDF palavras,word_ngram,Misógino (+1),20,user vc,2.221428
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),1,ele,-3.635852
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),2,minha,-3.303500
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),3,corno,-2.740891
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),4,no,-2.700195
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),5,não,-2.473518
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),6,dos,-2.376909
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),7,nem,-2.345737
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),8,que era,-2.183805
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),9,escroto,-2.139893
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),10,el,-2.111996
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),11,user que,-2.107248
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),12,puta merda,-2.104602
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),13,pq,-1.970884
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),14,que,-1.961426
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),15,pode,-1.947671
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),16,falando,-1.945244
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),17,covarde,-1.914863
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),18,matou,-1.894253
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),19,fez,-1.882078
+Regressão Logística + TF-IDF palavras,word_ngram,Não misógino (0),20,pessoa,-1.835708
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),1,'anha',3.491290
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),2,' pir',3.128971
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),3,'gab',2.892312
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),4,'pir',2.796448
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),5,"'ta, '",2.734156
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),6,'bunda',2.654840
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),7,'velha',2.531647
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),8,'ranha',2.517774
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),9,"'ta,'",2.369100
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),10,'adia',2.346161
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),11,'elha',2.331427
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),12,'pira',2.155314
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),13,' pira',2.141372
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),14,'unda',2.120431
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),15,'vad',2.080102
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),16,'rra',2.054188
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),17,'elha ',1.942880
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),18,'eta ',1.640768
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),19,'vagab',1.626691
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Misógino (+1),20,'agab',1.626691
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),1,'oto',-2.057258
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),2,'abu',-1.874762
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),3,'aga',-1.717444
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),4,'ole',-1.410432
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),5,' minh',-1.376563
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),6,' man',-1.368340
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),7,'to ',-1.330381
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),8,'pen',-1.285974
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),9,' no ',-1.268077
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),10,'undo ',-1.244693
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),11,'no ',-1.196067
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),12,'bund',-1.126446
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),13,'bun',-1.126446
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),14,' ele ',-1.113451
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),15,' o ',-1.083184
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),16,'ooo',-1.027366
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),17,'ito',-1.014189
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),18,'cor',-1.002638
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),19,'tou',-0.977238
+NB-SVM + TF-IDF caracteres (3–5),char_ngram,Não misógino (0),20,'ez ',-0.950707

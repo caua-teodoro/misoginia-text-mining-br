@@ -1,0 +1,9 @@
+comparison_group,model_a_key,model_a,family_a,model_b_key,model_b,family_b,f1_a,f1_b,diff_f1_macro,ci_low,ci_high,p_bootstrap,mcnemar_a_right_b_wrong,mcnemar_a_wrong_b_right,mcnemar_chi2_cc,p_mcnemar,p_bootstrap_holm,p_mcnemar_holm,significant_005_holm
+leader_vs_all,bertimbau_large,BERTimbau Large,C,bertabaporu,BERTabaporu,C,0.849958,0.826875,0.023084,-0.033574,0.082212,0.406200,16,12,0.321429,0.570750,0.448800,0.592540,False
+leader_vs_all,bertimbau_large,BERTimbau Large,C,sabia_few_shot,Sabiá S5 (Maritaca) · few_shot,D,0.849958,0.810901,0.039057,-0.022559,0.102088,0.224400,20,13,1.090909,0.296270,0.448800,0.592540,False
+leader_vs_all,bertimbau_large,BERTimbau Large,C,bertimbau_base,BERTimbau Base,C,0.849958,0.771429,0.078530,0.020656,0.139770,0.007000,22,9,4.645161,0.031141,0.021000,0.093424,True
+leader_vs_all,bertimbau_large,BERTimbau Large,C,gpt_zero_shot,GPT-6.1 Sol (OpenAI) · zero_shot,D,0.849958,0.737143,0.112815,0.032808,0.193450,0.005000,37,18,5.890909,0.015219,0.020000,0.060877,True
+leader_vs_all,bertimbau_large,BERTimbau Large,C,e5_base,multilingual-E5 + Regressão Logística,B,0.849958,0.707500,0.142458,0.076639,0.211946,0.000000,33,8,14.048780,0.000178,0.000000,0.000891,True
+leader_vs_all,bertimbau_large,BERTimbau Large,C,nbsvm_tfidf_char,NB-SVM + TF-IDF caracteres (3–5),A,0.849958,0.696250,0.153708,0.088424,0.221524,0.000000,34,7,16.487805,0.000049,0.000000,0.000343,True
+leader_vs_all,bertimbau_large,BERTimbau Large,C,logreg_tfidf_word_char,Regressão Logística + TF-IDF palavras + caracteres,A,0.849958,0.690228,0.159730,0.093470,0.227485,0.000000,35,7,17.357143,0.000031,0.000000,0.000248,True
+leader_vs_all,bertimbau_large,BERTimbau Large,C,setfit_e5,SetFit (multilingual-E5),B,0.849958,0.688543,0.161415,0.089446,0.233676,0.000000,39,10,16.000000,0.000063,0.000000,0.000380,True
