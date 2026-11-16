@@ -314,6 +314,9 @@ LLM_MODELS = {
         "model": "S5-free",
         "api_key_env": "MARITACA_API_KEY",
         "base_url": "https://chat.maritaca.ai/api",
+        # ATENÇÃO: os preços abaixo são os do Sabiá-4 (R$ 5 / R$ 20), não os do modelo chamado.
+        # O `S5-free` é uma oferta gratuita e temporária; o S5 pago custa R$ 0,50 / R$ 2,50.
+        # Os custos do Sabiá nas Fases 3 e 5 estão, portanto, superestimados em cerca de 8 vezes.
         "price_in": 5.00,
         "price_out": 20.00,
         "currency": "BRL",

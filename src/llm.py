@@ -4,7 +4,8 @@ Módulo de LLMs (Fase 3 — Família D) do projeto MISO-BR:
 - Prompt fixo, escrito a partir do guia de anotação do MISO-BR
   (https://fasp-school.github.io/nlp-misoginia/), igual para todos os modelos.
 - Duas configurações: zero-shot e few-shot com exemplos fixos tirados do treino (572).
-- Chamadas de API com temperatura 0 (quando o provedor aceita o parâmetro), cache em disco
+- Chamadas de API com temperatura 0 quando o provedor aceita o parâmetro (nas execuções das
+  Fases 3 e 5, os dois modelos o recusaram e nenhuma chamada o enviou), cache em disco
   (uma resposta por linha em `outputs/llm_responses/`) e registro de tokens, custo e latência.
 - Estimativa de custo antes de qualquer chamada paga.
 - Avaliação na validação (144) com as mesmas métricas das outras fases.

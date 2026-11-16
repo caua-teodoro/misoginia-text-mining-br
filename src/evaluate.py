@@ -682,9 +682,13 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
     2. Avalia no conjunto de teste (180) os campeões e representantes de cada família:
        - Família A: `NB-SVM + TF-IDF caracteres (3–5)` e `Regressão Logística + TF-IDF palavras + caracteres`
        - Família B: `multilingual-E5 + Regressão Logística` e `SetFit (multilingual-E5)`
-       - Família C: `BERTimbau Large` (3 seeds `42, 100, 2024` + ensemble das 3 seeds),
-         `Albertina PT-BR 100M` (`seed=42`), `BERTimbau Base` (`seed=42`) e `BERTabaporu` (`seed=42`)
-       - Família D: `Sabiá S5 (Maritaca) · few_shot`, `Sabiá S5 (Maritaca) · zero_shot` e
+       - Família C: `BERTimbau Large` (3 seeds `42, 100, 2024`), `BERTimbau Base` (`seed=42`) e
+         `BERTabaporu` (`seed=42`). ATENÇÃO: a linha `bertimbau_large` do ranking é o ensemble das
+         3 seeds (média de probabilidades), não um modelo único; as seeds individuais ficam em
+         `phase5_test_seeds_runs.csv`. Os demais encoders entram com uma seed só, então a
+         comparação com o líder não é entre iguais. A latência registrada é a média de um modelo
+         (o ensemble custa três inferências).
+       - Família D: a melhor configuração de cada LLM na validação: `Sabiá S5 (Maritaca) · few_shot` e
          `GPT-6.1 Sol (OpenAI) · zero_shot`
        - Referência: Regra de atalho pela fonte (`source`: `twitter -> 1`, `olid-br -> 0`)
     3. Calcula IC 95% por bootstrap (10.000 reamostragens), bootstrap pareado e teste de McNemar
