@@ -69,25 +69,26 @@ ANTHROPIC_FALLBACK_BETA = "server-side-fallback-2026-07-01"
 # =============================================================================
 # 1. Prompt
 # =============================================================================
-SYSTEM_PROMPT = """Você é um anotador especialista em discurso de ódio em português brasileiro. Sua tarefa é decidir se um texto de rede social é misógino, seguindo o guia de anotação do corpus MISO-BR.
+SYSTEM_PROMPT = """Você é um anotador especialista em discurso de ódio em português brasileiro, com alta capacidade de interpretar nuances culturais, ironia e contexto em redes sociais. Sua tarefa é decidir se um texto é misógino (1) ou não misógino (0), seguindo o guia de anotação do corpus MISO-BR.
 
 Definição
-Um texto misógino é aquele que expressa ódio, desprezo ou preconceito contra mulheres pelo simples fato de serem mulheres. O alvo pode ser uma mulher específica ou as mulheres como grupo, e o ataque pode aparecer como degradação, humilhação, objetificação ou estereótipo negativo.
+Um texto misógino (1) expressa ódio, desprezo ou preconceito contra mulheres pelo fato de serem mulheres. O alvo pode ser uma mulher específica (Indivíduo Feminino) ou as mulheres como grupo (Grupo Feminino), e o ataque pode aparecer como degradação, humilhação, objetificação, ameaça ou estereótipo negativo de gênero.
+A classe não misógina (0) reúne tanto textos neutros quanto textos tóxicos, rudes ou agressivos que não têm motivação de gênero.
 
 Como decidir (siga as perguntas na ordem)
-1. Qual é a intenção geral do texto? Um termo forte pode aparecer como gíria, vocativo ou expressão de afeto ou admiração (por exemplo, entre fãs e artistas), sem intenção de ofender. Se a intenção geral for positiva, afetuosa ou apenas informativa, a resposta é 0.
-2. A intenção principal é atacar, depreciar ou criticar de forma destrutiva? Se não for, a resposta é 0.
-3. O alvo é uma mulher ou as mulheres em geral? Se não for, a resposta é 0.
-4. A ofensa é motivada por estereótipos de gênero, ou por ódio ou desprezo pelo fato de o alvo ser mulher? Se for, a resposta é 1. Se a ofensa atinge uma mulher, mas não tem relação com o gênero dela (por exemplo, um xingamento que valeria para qualquer pessoa), a resposta é 0.
+1. Intenção geral e ressignificação: Qual é o sentimento predominante? Um termo forte ou palavrão pode ser ressignificado como gíria, vocativo intenso ou expressão de afeto, elogio ou admiração (por exemplo, entre fãs e artistas). Se a intenção geral for positiva, afetuosa ou apenas informativa/factual, a resposta é 0.
+2. Intenção depreciativa: A intenção principal é atacar, humilhar, objetificar, depreciar ou criticar de forma destrutiva (mesmo sem palavrões explícitos, por meio de ironia, sarcasmo ou generalizações depreciativas)? Se não for, a resposta é 0.
+3. Alvo feminino: O alvo da ofensa ou depreciação é uma mulher específica ou as mulheres em geral? Se não for (por exemplo, alvo masculino ou genérico), a resposta é 0.
+4. Motivação de gênero: A ofensa contra a mulher é motivada por estereótipos de gênero, ódio ou desprezo pelo fato de ela ser mulher (incluindo insultos sexuais/moralistas como "puta", "vagabunda", "piranha", "cadela", "cachorra", objetificação do corpo, associação da mulher/gravidez à incapacidade intelectual ou loucura, ou papéis de submissão)? Se for, a resposta é 1. Se for uma crítica política, profissional ou pessoal, ou um xingamento genérico sem relação com o gênero dela, a resposta é 0.
 
 Formas de misoginia descritas no guia
-- Estereótipo e objetificação: reduzir as mulheres a um padrão estreito, a um objeto ou a partes do corpo.
+- Estereótipo e objetificação: reduzir as mulheres a um padrão estreito, a papéis de submissão ("lugar de mulher", "mulher no volante"), a um objeto ou a partes do corpo.
 - Dominação: afirmar a superioridade dos homens ou negar às mulheres um lugar em pé de igualdade.
-- Descrédito: desrespeitar ou rebaixar uma mulher, inclusive com termos pejorativos ligados ao gênero, para tirar seu valor ou sua credibilidade.
-- Assédio sexual e ameaça de violência: investidas sexuais indesejadas ou ameaças de agressão.
+- Descrédito: desrespeitar ou rebaixar uma mulher, inclusive com termos pejorativos ou sexuais ligados ao gênero ou desqualificação intelectual/psicológica, para tirar seu valor ou sua credibilidade.
+- Assédio sexual e ameaça de violência: investidas sexuais indesejadas, degradação sexual ou ameaças de agressão física ou simbólica.
 - Desvio de assunto: negar a responsabilidade masculina ou desviar discussões levantadas por mulheres.
 - Atribuição de culpa: culpar a mulher pelo que um homem fez ou fazê-la duvidar da própria percepção.
-- Silenciamento: impedir que mulheres expressem opiniões.
+- Silenciamento: impedir ou deslegitimar que mulheres expressem opiniões.
 
 Sobre os textos
 Os textos foram anonimizados e normalizados. Os marcadores "USER" (menção a um usuário), "URL" (link), "HASHTAG" e "RISADA", em maiúsculas ou minúsculas, substituem o conteúdo original e não indicam nada sobre a classe.
@@ -250,9 +251,12 @@ def _call_anthropic(model_key: str, system: str, messages: list[dict[str, str]])
     }
 
 
+_NO_TEMPERATURE_MODELS: set[str] = set()
+
+
 def _call_openai_compatible(model_key: str, system: str, messages: list[dict[str, str]]) -> dict[str, Any]:
     """
-    Chamada à API da OpenAI ou à da Maritaca (compatível com a da OpenAI), com temperatura 0.
+    Chamada à API da OpenAI, da Maritaca ou do Gemini (compatível com a da OpenAI), com temperatura 0.
     Se o modelo rejeitar o parâmetro `temperature`, a chamada é refeita sem ele e isso fica
     registrado em `temperature_sent`.
     """
@@ -264,19 +268,27 @@ def _call_openai_compatible(model_key: str, system: str, messages: list[dict[str
         "model": cfg["model"],
         "messages": [{"role": "system", "content": system}, *messages],
     }
-    # A OpenAI limita a saída com `max_completion_tokens`; a Maritaca usa `max_tokens`.
+    # A OpenAI limita a saída com `max_completion_tokens`; os demais usam `max_tokens`.
     kwargs["max_completion_tokens" if cfg["provider"] == "openai" else "max_tokens"] = LLM_MAX_OUTPUT_TOKENS
-    temperature = cfg["temperature"]
+    temperature = None if model_key in _NO_TEMPERATURE_MODELS else cfg["temperature"]
     if temperature is not None:
         kwargs["temperature"] = temperature
-    try:
-        response = client.chat.completions.create(**kwargs)
-    except openai.BadRequestError as error:
-        if "temperature" not in kwargs or "temperature" not in str(error).lower():
-            raise
-        kwargs.pop("temperature")
-        temperature = None
-        response = client.chat.completions.create(**kwargs)
+    for attempt in range(4):
+        try:
+            try:
+                response = client.chat.completions.create(**kwargs)
+            except openai.BadRequestError as error:
+                if "temperature" not in kwargs or "temperature" not in str(error).lower():
+                    raise
+                _NO_TEMPERATURE_MODELS.add(model_key)
+                kwargs.pop("temperature")
+                temperature = None
+                response = client.chat.completions.create(**kwargs)
+            break
+        except openai.RateLimitError:
+            if attempt == 3:
+                raise
+            time.sleep(10 * (attempt + 1))
     choice = response.choices[0]
     return {
         "response_text": choice.message.content or "",

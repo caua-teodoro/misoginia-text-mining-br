@@ -1,7 +1,5 @@
 model_key,model,setting,split,n_texts,est_input_tokens,est_output_tokens,est_cost_usd,est_cost_usd_per_1k
-sabia,Sabiá-4 (Maritaca),zero_shot,val,144,123217,2880,0.131067,0.910191
-sabia,Sabiá-4 (Maritaca),few_shot,val,144,206833,2880,0.212406,1.475041
-gpt,GPT-6.1 Sol (OpenAI),zero_shot,val,144,123217,28800,0.534435,3.711352
-gpt,GPT-6.1 Sol (OpenAI),few_shot,val,144,206833,28800,0.701667,4.872685
-gemini,Gemini 1.5 Pro (Google),zero_shot,val,144,123217,2880,0.168422,1.169595
-gemini,Gemini 1.5 Pro (Google),few_shot,val,144,206833,2880,0.272942,1.895428
+sabia,Sabiá S5 (Maritaca),zero_shot,val,144,168817,7200,0.192235,1.334964
+sabia,Sabiá S5 (Maritaca),few_shot,val,144,252433,7200,0.273573,1.899814
+gpt,GPT-6.1 Sol (OpenAI),zero_shot,val,144,168817,28800,0.625635,4.344685
+gpt,GPT-6.1 Sol (OpenAI),few_shot,val,144,252433,28800,0.792867,5.506019

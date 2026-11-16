@@ -1,0 +1,78 @@
+{
+  "phase": "Fase 3 — LLMs (Família D)",
+  "environment": {
+    "python": "3.14.7",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "openai": "3.51.0",
+    "anthropic": "não instalado"
+  },
+  "protocol": {
+    "evaluated_on": "validação (144)",
+    "test_set_used": false,
+    "settings": [
+      "zero_shot",
+      "few_shot"
+    ],
+    "few_shot_k": 8,
+    "few_shot_source": "treino (572), exemplos fixos, 2 por combinação classe x fonte",
+    "temperature": {
+      "sabia": 0.0,
+      "gpt": 0.0
+    },
+    "invalid_responses": "contam como erro (rótulo oposto ao correto)",
+    "scores": "os LLMs devolvem apenas o rótulo; PR-AUC e ROC-AUC não se aplicam",
+    "brl_per_usd": 5.14
+  },
+  "best_family_d": {
+    "model_key": "sabia",
+    "model": "Sabiá S5 (Maritaca)",
+    "setting": "few_shot",
+    "val_f1_macro": 0.8037,
+    "val_f1_macro_ci95": [
+      0.7348,
+      0.867
+    ],
+    "cost_usd_per_1k": 3.4685
+  },
+  "ranking_summary": [
+    {
+      "rank_val": 1,
+      "model": "Sabiá S5 (Maritaca)",
+      "setting": "few_shot",
+      "val_f1_macro": 0.8037,
+      "n_invalid": 0,
+      "cost_usd_per_1k": 3.4685,
+      "latency_ms_per_1k": 5521577.1
+    },
+    {
+      "rank_val": 2,
+      "model": "Sabiá S5 (Maritaca)",
+      "setting": "zero_shot",
+      "val_f1_macro": 0.7809,
+      "n_invalid": 2,
+      "cost_usd_per_1k": 3.6382,
+      "latency_ms_per_1k": 7109729.2
+    },
+    {
+      "rank_val": 3,
+      "model": "GPT-6.1 Sol (OpenAI)",
+      "setting": "zero_shot",
+      "val_f1_macro": 0.7387,
+      "n_invalid": 0,
+      "cost_usd_per_1k": 2.0541,
+      "latency_ms_per_1k": 1700616.0
+    },
+    {
+      "rank_val": 4,
+      "model": "GPT-6.1 Sol (OpenAI)",
+      "setting": "few_shot",
+      "val_f1_macro": 0.7241,
+      "n_invalid": 0,
+      "cost_usd_per_1k": 2.8475,
+      "latency_ms_per_1k": 1489387.5
+    }
+  ],
+  "estimated_cost_usd": 1.8843,
+  "actual_cost_usd": 1.7292
+}
