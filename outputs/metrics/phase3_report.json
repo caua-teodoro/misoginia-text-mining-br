@@ -16,11 +16,18 @@
     ],
     "few_shot_k": 8,
     "few_shot_source": "treino (572), exemplos fixos, 2 por combinação classe x fonte",
-    "temperature": {
+    "temperature_requested": {
       "sabia": 0.0,
       "gpt": 0.0
     },
-    "invalid_responses": "contam como erro (rótulo oposto ao correto)",
+    "temperature_sent": {
+      "gpt": null,
+      "sabia": null
+    },
+    "temperature_note": "os dois provedores recusaram o parâmetro `temperature`; nenhuma chamada o enviou, então a temperatura efetiva é a padrão de cada API e não foi controlada. Cada configuração foi executada uma única vez: a variação entre execuções não foi medida.",
+    "n_llms_planned": 3,
+    "n_llms_executed": 2,
+    "invalid_responses": "ficam sem rótulo nas predições (`y_pred` vazio, `valid = False`); nas métricas principais contam como erro (`y_pred_scored`), e `f1_macro_valid_only` mostra o F1-macro só nas válidas",
     "scores": "os LLMs devolvem apenas o rótulo; PR-AUC e ROC-AUC não se aplicam",
     "brl_per_usd": 5.14
   },
@@ -42,6 +49,7 @@
       "setting": "few_shot",
       "val_f1_macro": 0.8037,
       "n_invalid": 0,
+      "val_f1_macro_valid_only": 0.8037,
       "cost_usd_per_1k": 3.4685,
       "latency_ms_per_1k": 5521577.1
     },
@@ -51,6 +59,7 @@
       "setting": "zero_shot",
       "val_f1_macro": 0.7809,
       "n_invalid": 2,
+      "val_f1_macro_valid_only": 0.7921,
       "cost_usd_per_1k": 3.6382,
       "latency_ms_per_1k": 7109729.2
     },
@@ -60,6 +69,7 @@
       "setting": "zero_shot",
       "val_f1_macro": 0.7387,
       "n_invalid": 0,
+      "val_f1_macro_valid_only": 0.7387,
       "cost_usd_per_1k": 2.0541,
       "latency_ms_per_1k": 1700616.0
     },
@@ -69,6 +79,7 @@
       "setting": "few_shot",
       "val_f1_macro": 0.7241,
       "n_invalid": 0,
+      "val_f1_macro_valid_only": 0.7241,
       "cost_usd_per_1k": 2.8475,
       "latency_ms_per_1k": 1489387.5
     }

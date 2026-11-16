@@ -27,8 +27,15 @@ safetensors==0.8.0
 sentencepiece==0.2.3
 tokenizers==0.23.3
 
+# Fase 3 — Família D (LLMs via API compatível com OpenAI: OpenAI e Maritaca)
+openai==3.51.0
+python-dotenv==1.2.4
+
 # Notebooks
 jupyter==1.1.1
 ipykernel==7.4.0
 nbclient==0.11.0
+nbconvert==7.17.2
 nbformat==5.11.1
+
+# Testes automatizados: usam só a biblioteca padrão (`python -m unittest discover -s tests`)

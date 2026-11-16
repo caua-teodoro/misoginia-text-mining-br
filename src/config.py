@@ -174,6 +174,21 @@ PHASE1_REPORT_FILE = METRICS_DIR / "phase1_report.json"
 PHASE1_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase1_val_predictions.csv"
 PHASE1_CV_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase1_cv_oof_predictions.csv"
 
+# CV aninhada (src/nested_cv.py): os 15 folds externos são os da CV 5 x 3; dentro do treino de
+# cada fold externo, uma CV interna de NESTED_INNER_SPLITS folds escolhe os hiperparâmetros, sem
+# usar a validação fixa de 144 exemplos (Varma & Simon, 2006).
+NESTED_INNER_SPLITS = 3
+PHASE1_NESTED_CACHE_DIR = METRICS_DIR / "phase1_nested_cache"
+PHASE1_NESTED_INNER_FILE = METRICS_DIR / "phase1_nested_inner_scores.csv"
+PHASE1_NESTED_FOLDS_FILE = METRICS_DIR / "phase1_nested_cv_folds.csv"
+PHASE1_NESTED_RESULTS_FILE = METRICS_DIR / "phase1_nested_results.csv"
+PHASE1_NESTED_REPORT_FILE = METRICS_DIR / "phase1_nested_report.json"
+PHASE2_NESTED_RESULTS_FILE = METRICS_DIR / "phase2_family_b_nested_cv.csv"
+# SetFit: mesma CV aninhada, com o treino contrastivo refeito em cada fold interno (requer GPU)
+PHASE2_SETFIT_NESTED_CACHE_DIR = METRICS_DIR / "phase2_setfit_nested_cache"
+PHASE2_SETFIT_NESTED_FILE = METRICS_DIR / "phase2_setfit_nested_cv.csv"
+PHASE2_SETFIT_NESTED_INNER_FILE = METRICS_DIR / "phase2_setfit_nested_inner_scores.csv"
+
 # =============================================================================
 # 6. Famílias B e C — Embeddings Congelados, SetFit e Encoders (Fase 2)
 # =============================================================================
@@ -306,7 +321,11 @@ ENCODER_CHECKPOINTS_DIR = ROOT_DIR / "models" / "encoders"
 # `price_in` / `price_out`: preço por 1 milhão de tokens, na moeda `currency`.
 # `est_output_tokens`: tokens de saída por texto usados na estimativa prévia de custo
 #   (a resposta tem ~10 tokens; modelos com raciocínio cobram o raciocínio como saída).
-# `temperature`: 0.0 quando o provedor aceita o parâmetro; None quando o rejeita.
+# `temperature`: valor PEDIDO (0.0). Se o provedor rejeita o parâmetro, a chamada é refeita sem
+#   ele e o valor efetivamente enviado fica em `temperature_sent` de cada resposta salva. Nas
+#   execuções registradas, os dois provedores rejeitaram o parâmetro: nenhuma chamada o enviou,
+#   então a temperatura NÃO foi controlada (vale a padrão de cada API).
+# O plano previa 3 LLMs; só estes 2 foram executados (ver README, "Etapas omitidas").
 LLM_MODELS = {
     "sabia": {
         "label": "Sabiá S5 (Maritaca)",

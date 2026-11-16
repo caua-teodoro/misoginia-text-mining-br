@@ -1,0 +1,206 @@
+{
+ "inner": [
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 1,
+   "num_iterations": 1,
+   "C": 0.1,
+   "config_id": 0,
+   "f1_macro": 0.7224076637086487,
+   "roc_auc": 0.8187285223367697,
+   "body_time_s": 24.267500100002508
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 1,
+   "num_iterations": 1,
+   "C": 1.0,
+   "config_id": 1,
+   "f1_macro": 0.7597943722943723,
+   "roc_auc": 0.828393470790378,
+   "body_time_s": 24.267500100002508
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 1,
+   "num_iterations": 1,
+   "C": 10.0,
+   "config_id": 2,
+   "f1_macro": 0.7189320388349514,
+   "roc_auc": 0.8046606529209622,
+   "body_time_s": 24.267500100002508
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 1,
+   "num_iterations": 2,
+   "C": 0.1,
+   "config_id": 3,
+   "f1_macro": 0.7372004357298475,
+   "roc_auc": 0.8260309278350516,
+   "body_time_s": 46.44009639999422
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 1,
+   "num_iterations": 2,
+   "C": 1.0,
+   "config_id": 4,
+   "f1_macro": 0.7497839239412274,
+   "roc_auc": 0.8377362542955327,
+   "body_time_s": 46.44009639999422
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 1,
+   "num_iterations": 2,
+   "C": 10.0,
+   "config_id": 5,
+   "f1_macro": 0.7149034458679129,
+   "roc_auc": 0.8021907216494845,
+   "body_time_s": 46.44009639999422
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 2,
+   "num_iterations": 1,
+   "C": 0.1,
+   "config_id": 0,
+   "f1_macro": 0.696969696969697,
+   "roc_auc": 0.7653185595567867,
+   "body_time_s": 24.816445700002078
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 2,
+   "num_iterations": 1,
+   "C": 1.0,
+   "config_id": 1,
+   "f1_macro": 0.688429361572028,
+   "roc_auc": 0.7755124653739612,
+   "body_time_s": 24.816445700002078
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 2,
+   "num_iterations": 1,
+   "C": 10.0,
+   "config_id": 2,
+   "f1_macro": 0.6824866310160428,
+   "roc_auc": 0.7773961218836566,
+   "body_time_s": 24.816445700002078
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 2,
+   "num_iterations": 2,
+   "C": 0.1,
+   "config_id": 3,
+   "f1_macro": 0.6938888888888889,
+   "roc_auc": 0.7383933518005541,
+   "body_time_s": 47.991701300001296
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 2,
+   "num_iterations": 2,
+   "C": 1.0,
+   "config_id": 4,
+   "f1_macro": 0.6824866310160428,
+   "roc_auc": 0.7472576177285318,
+   "body_time_s": 47.991701300001296
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 2,
+   "num_iterations": 2,
+   "C": 10.0,
+   "config_id": 5,
+   "f1_macro": 0.6676753935422971,
+   "roc_auc": 0.7545706371191135,
+   "body_time_s": 47.991701300001296
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 3,
+   "num_iterations": 1,
+   "C": 0.1,
+   "config_id": 0,
+   "f1_macro": 0.6084001782531194,
+   "roc_auc": 0.6938504155124654,
+   "body_time_s": 23.396777699999802
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 3,
+   "num_iterations": 1,
+   "C": 1.0,
+   "config_id": 1,
+   "f1_macro": 0.636025431022516,
+   "roc_auc": 0.7295290858725761,
+   "body_time_s": 23.396777699999802
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 3,
+   "num_iterations": 1,
+   "C": 10.0,
+   "config_id": 2,
+   "f1_macro": 0.6733584738243124,
+   "roc_auc": 0.7473684210526316,
+   "body_time_s": 23.396777699999802
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 3,
+   "num_iterations": 2,
+   "C": 0.1,
+   "config_id": 3,
+   "f1_macro": 0.6544391281233386,
+   "roc_auc": 0.7037119113573407,
+   "body_time_s": 44.13497590000043
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 3,
+   "num_iterations": 2,
+   "C": 1.0,
+   "config_id": 4,
+   "f1_macro": 0.6622222222222223,
+   "roc_auc": 0.7287534626038782,
+   "body_time_s": 44.13497590000043
+  },
+  {
+   "outer_fold_id": 1,
+   "inner_fold": 3,
+   "num_iterations": 2,
+   "C": 10.0,
+   "config_id": 5,
+   "f1_macro": 0.6622222222222223,
+   "roc_auc": 0.7450415512465374,
+   "body_time_s": 44.13497590000043
+  }
+ ],
+ "outer": {
+  "model_key": "setfit_e5",
+  "model": "SetFit (multilingual-E5)",
+  "outer_fold_id": 1,
+  "repeat": 1,
+  "fold": 2,
+  "chosen_num_iterations": 2,
+  "chosen_C": 1.0,
+  "inner_f1_macro": 0.6981642590598308,
+  "reused_original_cv_run": false,
+  "n_train": 573,
+  "n_val": 143,
+  "f1_macro": 0.7685062545989698,
+  "precision_pos": 0.8095238095238095,
+  "recall_pos": 0.7083333333333334,
+  "f1_pos": 0.7555555555555555,
+  "pr_auc": 0.8611443531496427,
+  "roc_auc": 0.8421361502347419,
+  "f1_macro_twitter": 0.7186147186147187,
+  "f1_macro_olid": 0.7428404441846873,
+  "elapsed_s": 365.69091540000227
+ }
+}

@@ -1,30 +1,30 @@
 model,error_type,dissertation_category,linguistic_style,n_errors
-BERTimbau Large,FN (Falso Negativo),Estereótipo de gênero / ironia contextual,Sutil / implícito / ironia,7
-BERTimbau Large,FN (Falso Negativo),Estereótipo de gênero / submissão,Sutil / implícito / ironia,2
+BERTabaporu,FN (Falso Negativo),Estereótipo de gênero / ironia contextual,Sutil / implícito / ironia,10
+BERTabaporu,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Sutil / implícito / ironia,4
+BERTabaporu,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Explícito (xingamento/palavrão),3
+BERTabaporu,FN (Falso Negativo),Desqualificação intelectual / psicológica,Sutil / implícito / ironia,2
+BERTabaporu,FN (Falso Negativo),Estereótipo de gênero / submissão,Explícito (xingamento/palavrão),1
+BERTabaporu,FN (Falso Negativo),Estereótipo de gênero / submissão,Sutil / implícito / ironia,1
+BERTabaporu,FN (Falso Negativo),Violência simbólica / ameaça,Explícito (xingamento/palavrão),1
+BERTabaporu,FP (Falso Positivo),Menção ao feminino / ambiguidade contextual,Sutil / implícito / ironia,6
+BERTabaporu,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Explícito (xingamento/palavrão),2
+BERTabaporu,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Sutil / implícito / ironia,1
+BERTimbau Large,FN (Falso Negativo),Estereótipo de gênero / ironia contextual,Sutil / implícito / ironia,9
 BERTimbau Large,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Explícito (xingamento/palavrão),2
 BERTimbau Large,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Sutil / implícito / ironia,2
 BERTimbau Large,FN (Falso Negativo),Desqualificação intelectual / psicológica,Sutil / implícito / ironia,1
-BERTimbau Large,FN (Falso Negativo),Violência simbólica / ameaça,Explícito (xingamento/palavrão),1
-BERTimbau Large,FP (Falso Positivo),Menção ao feminino / ambiguidade contextual,Sutil / implícito / ironia,6
-BERTimbau Large,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Explícito (xingamento/palavrão),4
+BERTimbau Large,FN (Falso Negativo),Estereótipo de gênero / submissão,Sutil / implícito / ironia,1
+BERTimbau Large,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Explícito (xingamento/palavrão),10
+BERTimbau Large,FP (Falso Positivo),Menção ao feminino / ambiguidade contextual,Sutil / implícito / ironia,8
 BERTimbau Large,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Sutil / implícito / ironia,2
-Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Estereótipo de gênero / ironia contextual,Sutil / implícito / ironia,13
+Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Estereótipo de gênero / ironia contextual,Sutil / implícito / ironia,11
 Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Estereótipo de gênero / submissão,Sutil / implícito / ironia,2
-Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Explícito (xingamento/palavrão),2
 Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Desqualificação intelectual / psicológica,Explícito (xingamento/palavrão),1
 Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Desqualificação intelectual / psicológica,Sutil / implícito / ironia,1
+Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Explícito (xingamento/palavrão),1
 Sabiá S5 (Maritaca) · few_shot,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Sutil / implícito / ironia,1
-Sabiá S5 (Maritaca) · few_shot,FP (Falso Positivo),Menção ao feminino / ambiguidade contextual,Sutil / implícito / ironia,9
-Sabiá S5 (Maritaca) · few_shot,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Explícito (xingamento/palavrão),3
+Sabiá S5 (Maritaca) · few_shot,FP (Falso Positivo),Menção ao feminino / ambiguidade contextual,Sutil / implícito / ironia,8
+Sabiá S5 (Maritaca) · few_shot,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Explícito (xingamento/palavrão),2
 Sabiá S5 (Maritaca) · few_shot,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Sutil / implícito / ironia,2
-multilingual-E5 + Regressão Logística,FN (Falso Negativo),Estereótipo de gênero / ironia contextual,Sutil / implícito / ironia,12
-multilingual-E5 + Regressão Logística,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Explícito (xingamento/palavrão),10
-multilingual-E5 + Regressão Logística,FN (Falso Negativo),Estereótipo de gênero / submissão,Sutil / implícito / ironia,5
-multilingual-E5 + Regressão Logística,FN (Falso Negativo),Sexualização / assédio / insulto moralista,Sutil / implícito / ironia,5
-multilingual-E5 + Regressão Logística,FN (Falso Negativo),Desqualificação intelectual / psicológica,Sutil / implícito / ironia,3
-multilingual-E5 + Regressão Logística,FN (Falso Negativo),Violência simbólica / ameaça,Explícito (xingamento/palavrão),1
-multilingual-E5 + Regressão Logística,FP (Falso Positivo),Menção ao feminino / ambiguidade contextual,Sutil / implícito / ironia,10
-multilingual-E5 + Regressão Logística,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Explícito (xingamento/palavrão),3
-multilingual-E5 + Regressão Logística,FP (Falso Positivo),Crítica política / pública sem viés de gênero,Sutil / implícito / ironia,1
-multilingual-E5 + Regressão Logística,FP (Falso Positivo),Ressignificação afetuosa / elogio / gíria,Sutil / implícito / ironia,1
-multilingual-E5 + Regressão Logística,FP (Falso Positivo),Toxicidade / xingamento sem motivação de gênero,Sutil / implícito / ironia,1
+Sabiá S5 (Maritaca) · few_shot,Resposta inválida (sem rótulo),Resposta inválida (sem rótulo),Sutil / implícito / ironia,3
+Sabiá S5 (Maritaca) · few_shot,Resposta inválida (sem rótulo),Resposta inválida (sem rótulo),Explícito (xingamento/palavrão),2

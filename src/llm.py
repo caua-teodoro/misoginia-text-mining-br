@@ -472,18 +472,27 @@ def evaluate_run(df_run: pd.DataFrame, df_split: pd.DataFrame) -> tuple[dict[str
     """
     Avalia uma execução completa (um modelo, uma configuração, um split).
 
-    Respostas que não puderam ser interpretadas (ou recusas) contam como erro: recebem o
-    rótulo oposto ao correto. A quantidade fica em `n_invalid`.
+    Respostas que não puderam ser interpretadas (vazias, recusas ou fora do formato) não têm
+    rótulo. Nas predições salvas elas ficam com `y_pred` vazio e `valid = False`; elas NÃO
+    recebem um rótulo inventado. Só para calcular as métricas principais é usada a coluna
+    `y_pred_scored`, em que cada inválida conta como erro (rótulo oposto ao correto), o cenário
+    mais conservador. As métricas sobre as respostas válidas (`f1_macro_valid_only`) e a
+    cobertura (`coverage`) ficam ao lado, para que as duas leituras sejam visíveis.
     Retorna (métricas, predições por texto).
     """
     meta = df_split.set_index(df_split[ID_COL].astype(str))
     run = df_run.set_index(df_run["id"].astype(str)).loc[meta.index]
     y_true = meta[LABEL_COL].to_numpy(dtype=int)
     valid = run["label"].notna().to_numpy()
+    y_pred_raw = pd.array(run["label"].to_numpy(), dtype="Int64")
     y_pred = np.where(valid, run["label"].fillna(0).to_numpy(dtype=int), 1 - y_true)
 
     cfg = LLM_MODELS[run["model_key"].iloc[0]]
     metrics: dict[str, Any] = compute_metrics(y_true, y_pred)
+    metrics["coverage"] = float(valid.mean())
+    metrics["f1_macro_valid_only"] = (
+        compute_metrics(y_true[valid], y_pred[valid])["f1_macro"] if valid.any() else float("nan")
+    )
     ci = bootstrap_f1_macro_ci(y_true, y_pred, random_state=SEED)
     metrics.update(f1_macro_ci_low=ci["ci_low"], f1_macro_ci_high=ci["ci_high"])
     for column, keys in ((SOURCE_COL, SOURCE_KEYS), (CONFIDENCE_COL, CONFIDENCE_KEYS)):
@@ -511,7 +520,8 @@ def evaluate_run(df_run: pd.DataFrame, df_split: pd.DataFrame) -> tuple[dict[str
             "setting": run["setting"].to_numpy(),
             ID_COL: meta.index.to_numpy(),
             "y_true": y_true,
-            "y_pred": y_pred,
+            "y_pred": y_pred_raw,
+            "y_pred_scored": y_pred,
             "valid": valid,
             "score_kind": "label",
         }
@@ -564,8 +574,23 @@ def save_phase3_outputs(results: pd.DataFrame, predictions: pd.DataFrame, df_cos
             "settings": LLM_SETTINGS,
             "few_shot_k": LLM_FEW_SHOT_K,
             "few_shot_source": "treino (572), exemplos fixos, 2 por combinação classe x fonte",
-            "temperature": {k: v["temperature"] for k, v in LLM_MODELS.items()},
-            "invalid_responses": "contam como erro (rótulo oposto ao correto)",
+            "temperature_requested": {k: v["temperature"] for k, v in LLM_MODELS.items()},
+            "temperature_sent": {
+                str(k): (None if pd.isna(v) else float(v))
+                for k, v in results.groupby("model_key")["temperature_sent"].first().items()
+            },
+            "temperature_note": (
+                "os dois provedores recusaram o parâmetro `temperature`; nenhuma chamada o enviou, "
+                "então a temperatura efetiva é a padrão de cada API e não foi controlada. Cada "
+                "configuração foi executada uma única vez: a variação entre execuções não foi medida."
+            ),
+            "n_llms_planned": 3,
+            "n_llms_executed": int(results["model_key"].nunique()),
+            "invalid_responses": (
+                "ficam sem rótulo nas predições (`y_pred` vazio, `valid = False`); nas métricas "
+                "principais contam como erro (`y_pred_scored`), e `f1_macro_valid_only` mostra o "
+                "F1-macro só nas válidas"
+            ),
             "scores": "os LLMs devolvem apenas o rótulo; PR-AUC e ROC-AUC não se aplicam",
             "brl_per_usd": LLM_BRL_PER_USD,
         },
@@ -584,6 +609,7 @@ def save_phase3_outputs(results: pd.DataFrame, predictions: pd.DataFrame, df_cos
                 "setting": str(r["setting"]),
                 "val_f1_macro": round(float(r["f1_macro"]), 4),
                 "n_invalid": int(r["n_invalid"]),
+                "val_f1_macro_valid_only": round(float(r["f1_macro_valid_only"]), 4),
                 "cost_usd_per_1k": round(float(r["cost_usd_per_1k"]), 4),
                 "latency_ms_per_1k": round(float(r["latency_ms_per_1k"]), 1),
             }

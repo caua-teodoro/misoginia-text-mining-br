@@ -434,6 +434,20 @@ def extract_explainability_terms(
 # =============================================================================
 # 4. Gráficos da Fase 5
 # =============================================================================
+# Campeões de família fixados ANTES do teste (Fases 1–3, por validação/CV)
+FAMILY_CHAMPIONS = {
+    "A": "nbsvm_tfidf_char",  # Fase 1: líder na validação, na CV 5 x 3 e na CV aninhada
+    "B": "e5_base",           # Fase 2: líder da Família B na validação
+    "C": "bertimbau_large",   # Fase 2: líder da Família C na validação (média de 3 seeds)
+    "D": "sabia_few_shot",    # Fase 3: líder da Família D na validação
+}
+
+
+def _fig_label(r: pd.Series) -> str:
+    tag = f"{r['family']} · ensemble" if r.get("model_type") == "ensemble" else str(r["family"])
+    return f"[{tag}] {r['model']}"
+
+
 def generate_phase5_figures(
     results_df: pd.DataFrame,
     subgroups_df: pd.DataFrame,
@@ -466,7 +480,8 @@ def generate_phase5_figures(
     xerr_low = plot_df["f1_macro"] - plot_df["f1_macro_ci_low"]
     xerr_high = plot_df["f1_macro_ci_high"] - plot_df["f1_macro"]
 
-    ax.barh(y_pos, plot_df["f1_macro"], color=colors, alpha=0.88, height=0.62)
+    hatches = ["//" if t == "ensemble" else ("xx" if t == "reference" else "") for t in plot_df["model_type"]]
+    ax.barh(y_pos, plot_df["f1_macro"], color=colors, alpha=0.88, height=0.62, hatch=hatches)
     ax.errorbar(
         plot_df["f1_macro"],
         y_pos,
@@ -483,7 +498,7 @@ def generate_phase5_figures(
             f"{row['f1_macro']:.3f} [{row['f1_macro_ci_low']:.3f}, {row['f1_macro_ci_high']:.3f}]",
             va="center",
             fontsize=8.5,
-            fontweight="bold" if i == len(plot_df) - 1 else "normal",
+            fontweight="normal",
         )
     ax.axvline(
         REFERENCE_BASELINES["RandomForest_Dissertacao_F1_Macro"],
@@ -500,10 +515,15 @@ def generate_phase5_figures(
         label="Ref. Dissertação: BERTimbau (0,833)",
     )
     ax.set_yticks(y_pos)
-    ax.set_yticklabels([f"[{r['family']}] {r['model']}" for _, r in plot_df.iterrows()], fontsize=9)
+    ax.set_yticklabels([_fig_label(r) for _, r in plot_df.iterrows()], fontsize=9)
     ax.set_xlim(0.45, 1.03)
     ax.set_xlabel("F1-macro no Conjunto de Teste (n = 180) com IC 95% (Bootstrap)")
-    ax.set_title("Fase 5 — Desempenho Final no Conjunto de Teste (Avaliação Única)", fontsize=11, fontweight="bold")
+    ax.set_title(
+        "Fase 5 — Desempenho Final no Conjunto de Teste (Avaliação Única)\n"
+        "hachurado: ensemble (3 treinos e 3 inferências) e regra de referência, fora do ranking",
+        fontsize=10.5,
+        fontweight="bold",
+    )
     ax.grid(axis="x", linestyle="--", alpha=0.35)
     ax.legend(loc="lower right", fontsize=8.5)
     fig.tight_layout()
@@ -520,7 +540,7 @@ def generate_phase5_figures(
     axes[0].barh(y_idx - bar_h / 2, main_models["f1_macro_twitter"], height=bar_h, color="#1d91c0", label="Twitter/X (n=71)")
     axes[0].barh(y_idx + bar_h / 2, main_models["f1_macro_olid"], height=bar_h, color="#41ab5d", label="OLID-BR (n=109)")
     axes[0].set_yticks(y_idx)
-    axes[0].set_yticklabels([f"[{r['family']}] {r['model']}" for _, r in main_models.iterrows()], fontsize=8.5)
+    axes[0].set_yticklabels([_fig_label(r) for _, r in main_models.iterrows()], fontsize=8.5)
     axes[0].set_xlabel("F1-macro no Teste")
     axes[0].set_title("Por Origem (source: Twitter vs. OLID-BR)", fontsize=10, fontweight="bold")
     axes[0].set_xlim(0.35, 0.95)
@@ -543,15 +563,8 @@ def generate_phase5_figures(
 
     # Figura 3: Matrizes de confusão dos 3 principais representantes (Melhor Geral, Melhor Encoder, Melhor Baixo Custo)
     fig3_path = FIGURES_DIR / "phase5_confusion_matrices.png"
-    top_keys: list[str] = []
-    for fam in ("C", "D", "B", "A"):
-        sub = results_df[results_df["family"] == fam]
-        if not sub.empty:
-            k = str(sub.iloc[0]["model_key"])
-            if k not in top_keys:
-                top_keys.append(k)
-        if len(top_keys) == 4:
-            break
+    available = set(results_df["model_key"])
+    top_keys = [FAMILY_CHAMPIONS[f] for f in ("C", "D", "B", "A") if FAMILY_CHAMPIONS[f] in available]
 
     fig, axes = plt.subplots(1, len(top_keys), figsize=(3.4 * len(top_keys), 3.6), dpi=160)
     if len(top_keys) == 1:
@@ -562,8 +575,11 @@ def generate_phase5_figures(
     for ax, mkey in zip(axes, top_keys):
         row_info = results_df[results_df["model_key"] == mkey].iloc[0]
         sub_p = preds_df[preds_df["model_key"] == mkey].set_index(ID_COL).loc[test_ids]
-        y_pred = sub_p["y_pred"].to_numpy(dtype=int)
-        cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
+        ok = sub_p["valid"].to_numpy(dtype=bool)
+        y_pred = sub_p["y_pred_scored"].to_numpy(dtype=int)
+        # Respostas inválidas (LLMs) ficam fora da matriz: não são predição 0 nem 1
+        cm = confusion_matrix(y_true[ok], y_pred[ok], labels=[0, 1])
+        n_inv = int((~ok).sum())
         ax.imshow(cm, cmap="Blues")
         for r_i in range(2):
             for c_i in range(2):
@@ -581,7 +597,8 @@ def generate_phase5_figures(
         ax.set_yticks([0, 1])
         ax.set_xticklabels(["Pred 0", "Pred 1"], fontsize=8.5)
         ax.set_yticklabels(["Real 0", "Real 1"], fontsize=8.5)
-        ax.set_title(f"[{row_info['family']}] {row_info['model']}\nF1={row_info['f1_macro']:.3f}", fontsize=8.5, fontweight="bold")
+        inv_txt = f" | {n_inv} inválidas fora da matriz" if n_inv else ""
+        ax.set_title(f"[{row_info['family']}] {row_info['model']}\nF1={row_info['f1_macro']:.3f}{inv_txt}", fontsize=8.5, fontweight="bold")
     fig.suptitle("Matrizes de Confusão no Teste (n = 180) — Campeões por Família", fontsize=10.5, fontweight="bold")
     fig.tight_layout()
     fig.savefig(fig3_path, bbox_inches="tight")
@@ -595,9 +612,10 @@ def generate_phase5_figures(
         lat = max(float(r["latency_ms_per_1k"]), 10.0)
         f1 = float(r["f1_macro"])
         c = family_colors.get(str(r["family"]), "#333333")
-        ax.scatter(lat, f1, s=110, color=c, edgecolors="#1f1f1f", linewidth=1.0, zorder=4)
+        marker = "D" if r["model_type"] == "ensemble" else "o"
+        ax.scatter(lat, f1, s=110, marker=marker, color=c, edgecolors="#1f1f1f", linewidth=1.0, zorder=4)
         ax.annotate(
-            f"[{r['family']}] {r['model']} ({f1:.3f})",
+            f"{_fig_label(r)} ({f1:.3f})",
             (lat, f1),
             xytext=(6, 5),
             textcoords="offset points",
@@ -606,7 +624,12 @@ def generate_phase5_figures(
     ax.set_xscale("log")
     ax.set_xlabel("Latência de Inferência por 1.000 textos (ms, escala log)")
     ax.set_ylabel("F1-macro no Conjunto de Teste (n = 180)")
-    ax.set_title("Fase 5 — Relação Desempenho vs. Latência de Inferência (RQ1)", fontsize=10.5, fontweight="bold")
+    ax.set_title(
+        "Fase 5 — Desempenho vs. Latência de Inferência (RQ1)\n"
+        "losango = ensemble (latência = soma das 3 inferências)",
+        fontsize=10.5,
+        fontweight="bold",
+    )
     ax.grid(True, which="both", linestyle="--", alpha=0.35)
     fig.tight_layout()
     fig.savefig(fig4_path, bbox_inches="tight")
@@ -708,6 +731,7 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         PHASE1_REPORT_FILE,
         PHASE2_REPORT_FILE,
         PHASE2_SEEDS_FILE,
+        PHASE2_VAL_PREDICTIONS_FILE,
         PHASE5_ERROR_ANALYSIS_FILE,
         PHASE5_ERROR_SUMMARY_FILE,
         PHASE5_EXPLAINABILITY_FILE,
@@ -745,6 +769,10 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
     p2_report = json.loads(PHASE2_REPORT_FILE.read_text(encoding="utf-8"))
     p2_seeds_df = pd.read_csv(PHASE2_SEEDS_FILE)
 
+    def p2_seed_row(model_key: str, seed: int = SEED) -> pd.Series:
+        """Linha da Fase 2 de `model_key` na `seed` (val, época, tempo de treino)."""
+        return p2_seeds_df[(p2_seeds_df["model_key"] == model_key) & (p2_seeds_df["seed"] == seed)].iloc[0]
+
     phase5_cache_path = METRICS_DIR / "phase5_runs_cache.json"
     phase5_cache: dict[str, Any] = (
         json.loads(phase5_cache_path.read_text(encoding="utf-8")) if phase5_cache_path.exists() else {}
@@ -781,15 +809,31 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         cost_usd_per_1k: float = 0.0,
         f1_std_seeds: float | None = None,
         notes: str = "",
+        model_type: str = "individual",
+        n_inference_passes: int = 1,
+        valid_mask: np.ndarray | None = None,
     ) -> None:
+        """
+        `y_pred_arr` é a predição usada nas métricas. Para os LLMs, as respostas inválidas
+        (`valid_mask == False`) entram nela como erro (cenário conservador), mas ficam sem rótulo
+        (`y_pred` vazio) no arquivo de predições.
+        """
         m = compute_metrics(y_test, y_pred_arr, y_score_arr)
         ci = bootstrap_f1_macro_ci(y_test, y_pred_arr, random_state=SEED)
         sub = subgroup_metrics_dict(y_pred_arr)
+        valid_arr = np.ones(len(y_test), dtype=bool) if valid_mask is None else np.asarray(valid_mask, dtype=bool)
+        f1_valid_only = (
+            compute_metrics(y_test[valid_arr], y_pred_arr[valid_arr])["f1_macro"] if valid_arr.any() else float("nan")
+        )
         results_rows.append(
             {
                 "family": family,
+                "model_type": model_type,
                 "model_key": model_key,
                 "model": model_name,
+                "n_inference_passes": n_inference_passes,
+                "n_invalid": int((~valid_arr).sum()),
+                "f1_macro_valid_only": f1_valid_only,
                 "val_f1_macro": val_f1,
                 "f1_macro": m["f1_macro"],
                 "f1_macro_std_seeds": f1_std_seeds,
@@ -811,11 +855,15 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
             pd.DataFrame(
                 {
                     "family": family,
+                    "model_type": model_type,
                     "model_key": model_key,
                     "model": model_name,
                     ID_COL: test_ids,
                     "y_true": y_test,
-                    "y_pred": y_pred_arr,
+                    # Sem rótulo inventado para respostas inválidas: `y_pred` fica vazio
+                    "y_pred": pd.Series(y_pred_arr, dtype="Int64").mask(~valid_arr).to_numpy(),
+                    "y_pred_scored": y_pred_arr,
+                    "valid": valid_arr,
                     "y_score": np.full(len(y_test), np.nan) if y_score_arr is None else y_score_arr,
                     "score_kind": score_kind,
                 }
@@ -940,7 +988,8 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         y_pred_arr=np.asarray(sf_cached["y_pred"], dtype=int),
         y_score_arr=np.asarray(sf_cached["y_prob"], dtype=float),
         score_kind="proba",
-        val_f1=0.7290,
+        # mesma seed avaliada no teste (42); a média ± desvio das 3 seeds na validação é 0,729 ± 0,021
+        val_f1=float(p2_seed_row("setfit_e5")["val_f1_macro"]),
         train_time_s=float(sf_cached["train_time_s"]),
         latency_ms_per_1k=float(sf_cached["latency_ms_per_1k"]),
         cost_usd_per_1k=0.0,
@@ -1005,52 +1054,74 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
             }
         )
 
-    # Predição representativa do BERTimbau Large: média de probabilidades das 3 seeds
-    # (e registro da média ± desvio padrão das 3 seeds em `f1_macro_std_seeds`)
-    bl_prob_mean = np.mean(np.vstack(bl_probs_seeds), axis=0)
-    bl_pred_mean = (bl_prob_mean >= 0.5).astype(int)
     bl_f1_mean_3seeds = float(np.mean(bl_f1_seeds))
     bl_f1_std_3seeds = float(np.std(bl_f1_seeds, ddof=1))
+    seed_pos = {int(s): i for i, s in enumerate(TRANSFORMER_SEEDS)}
+    bl_rows_p2 = {int(s): p2_seed_row("bertimbau_large", int(s)) for s in TRANSFORMER_SEEDS}
 
+    # (a) Modelo INDIVIDUAL: BERTimbau Large na seed 42, a mesma seed dos demais encoders. É esta
+    #     linha que entra no ranking e nos testes, para que a comparação seja entre iguais.
+    i42 = seed_pos[SEED]
     register_model_result(
         family="C",
         model_key="bertimbau_large",
         model_name="BERTimbau Large",
-        y_pred_arr=bl_pred_mean,
-        y_score_arr=bl_prob_mean,
+        y_pred_arr=(bl_probs_seeds[i42] >= 0.5).astype(int),
+        y_score_arr=bl_probs_seeds[i42],
         score_kind="proba",
-        val_f1=float(p2_report["best_family_c"]["val_f1_macro_mean"]),
-        train_time_s=float(p2_report["best_family_c"]["train_time_s_mean"]),
-        latency_ms_per_1k=float(np.mean(bl_lat_seeds)),
+        val_f1=float(bl_rows_p2[SEED]["val_f1_macro"]),
+        train_time_s=float(bl_rows_p2[SEED]["train_time_s"]),
+        latency_ms_per_1k=float(bl_lat_seeds[i42]),
         cost_usd_per_1k=0.0,
         f1_std_seeds=bl_f1_std_3seeds,
         notes=(
-            f"Melhor encoder da Família C (lr=2e-5; 3 seeds no teste: "
-            f"{bl_f1_mean_3seeds:.3f} ± {bl_f1_std_3seeds:.3f})"
+            f"Líder da Família C na validação (lr=2e-5, seed=42). Nas 3 seeds o F1-macro de teste é "
+            f"{bl_f1_mean_3seeds:.3f} ± {bl_f1_std_3seeds:.3f}"
         ),
     )
 
+    # (b) ENSEMBLE das 3 seeds (média de probabilidades). Fica fora do ranking de modelos
+    #     individuais: custa 3 treinos e 3 inferências por texto, e os outros modelos não tiveram
+    #     ensemble. Treino e latência são a SOMA das 3 execuções.
+    bl_prob_mean = np.mean(np.vstack(bl_probs_seeds), axis=0)
+    bl_pred_mean = (bl_prob_mean >= 0.5).astype(int)
+    val_p2 = pd.read_csv(PHASE2_VAL_PREDICTIONS_FILE, dtype={ID_COL: str})
+    val_p2 = val_p2[val_p2["model_key"] == "bertimbau_large"]
+    val_ids = df_val[ID_COL].astype(str).to_numpy()
+    val_prob_ens = np.mean(
+        [val_p2[val_p2["seed"] == s].set_index(ID_COL).loc[val_ids, "y_prob"].to_numpy(dtype=float) for s in TRANSFORMER_SEEDS],
+        axis=0,
+    )
+    val_f1_ens = compute_metrics(df_val[LABEL_COL].to_numpy(dtype=int), (val_prob_ens >= 0.5).astype(int))["f1_macro"]
+    register_model_result(
+        family="C",
+        model_key="bertimbau_large_ens3",
+        model_name="Ensemble BERTimbau Large (3 seeds)",
+        y_pred_arr=bl_pred_mean,
+        y_score_arr=bl_prob_mean,
+        score_kind="proba",
+        val_f1=float(val_f1_ens),
+        train_time_s=float(sum(float(r["train_time_s"]) for r in bl_rows_p2.values())),
+        latency_ms_per_1k=float(np.sum(bl_lat_seeds)),
+        cost_usd_per_1k=0.0,
+        notes="Média de probabilidades das seeds 42, 100 e 2024; treino e latência somam as 3 execuções",
+        model_type="ensemble",
+        n_inference_passes=len(TRANSFORMER_SEEDS),
+    )
+
     # 2. Encoders adicionais da Família C para contraste (BERTimbau Base e BERTabaporu, seed 42)
-    for mkey, mlabel, lr_val, val_f1_mean, tr_time_mean, note in (
-        (
-            "bertimbau_base",
-            "BERTimbau Base",
-            5e-5,
-            0.7608,
-            53.90,
-            "Encoder 110M de referência (lr=5e-5, seed=42)",
-        ),
+    for mkey, mlabel, lr_val, note in (
+        ("bertimbau_base", "BERTimbau Base", 5e-5, "Encoder 110M de referência (lr=5e-5, seed=42)"),
         (
             "bertabaporu",
             "BERTabaporu",
             2e-5,
-            0.7449,
-            73.53,
             "Encoder pré-treinado em Twitter PT-BR — hipótese RQ1 (lr=2e-5, seed=42)",
         ),
     ):
         cache_key = f"encoder_test__{mkey}__seed_{SEED}"
-        row_s2 = p2_seeds_df[(p2_seeds_df["model_key"] == mkey) & (p2_seeds_df["seed"] == SEED)].iloc[0]
+        row_s2 = p2_seed_row(mkey)
+        val_f1_mean, tr_time_mean = float(row_s2["val_f1_macro"]), float(row_s2["train_time_s"])
         target_epoch = int(row_s2["best_epoch"])
         if cache_key not in phase5_cache:
             out_enc = _ensure_encoder_checkpoint_and_predict_test(
@@ -1112,14 +1183,18 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
                 family="D",
                 model_key=full_key,
                 model_name=full_label,
-                y_pred_arr=pred_llm["y_pred"].to_numpy(dtype=int),
+                y_pred_arr=pred_llm["y_pred_scored"].to_numpy(dtype=int),
                 y_score_arr=None,
                 score_kind="label",
                 val_f1=val_f1,
                 train_time_s=0.0,
                 latency_ms_per_1k=float(m_llm["latency_ms_per_1k"]),
                 cost_usd_per_1k=float(m_llm["cost_usd_per_1k"]),
-                notes=f"{note} (inválidas no teste: {m_llm['n_invalid']})",
+                notes=(
+                    f"{note}. Inválidas no teste: {m_llm['n_invalid']} (contam como erro no F1-macro; "
+                    f"só nas válidas: {m_llm['f1_macro_valid_only']:.3f}). Temperatura não enviada"
+                ),
+                valid_mask=pred_llm["valid"].to_numpy(dtype=bool),
             )
 
     # -------------------------------------------------------------------------
@@ -1138,91 +1213,123 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         latency_ms_per_1k=1.0,
         cost_usd_per_1k=0.0,
         notes="Baseline espúrio que prevê misoginia apenas pela origem do texto",
+        model_type="reference",
     )
 
     # -------------------------------------------------------------------------
     # 5.6 Consolidação do Ranking no Teste e Testes Estatísticos Pareados + Holm
     # -------------------------------------------------------------------------
     results_df = pd.DataFrame(results_rows)
-    # Ordena os modelos reais (Famílias A-D) por F1-macro no teste e mantém a referência ao final
-    is_ref = results_df["family"] == "Ref"
-    real_df = results_df[~is_ref].sort_values("f1_macro", ascending=False).reset_index(drop=True)
+    # Ranking só entre modelos INDIVIDUAIS (um treino, uma inferência por texto). O ensemble e a
+    # referência de atalho aparecem depois, sem posição no ranking.
+    is_indiv = results_df["model_type"] == "individual"
+    real_df = results_df[is_indiv].sort_values("f1_macro", ascending=False).reset_index(drop=True)
     real_df.insert(0, "rank_test", np.arange(1, len(real_df) + 1))
-    ref_df = results_df[is_ref].copy()
-    ref_df.insert(0, "rank_test", np.nan)
-    results_df = pd.concat([real_df, ref_df], ignore_index=True)
+    others_df = results_df[~is_indiv].copy()
+    others_df.insert(0, "rank_test", np.nan)
+    results_df = pd.concat([real_df, others_df], ignore_index=True)
 
     preds_df = pd.concat(pred_frames, ignore_index=True)
     subgroups_df = pd.DataFrame(subgroup_rows)
     seeds_df = pd.DataFrame(seed_run_rows)
 
-    # Comparações pareadas no teste:
-    # (a) Líder no teste vs. todos os demais modelos avaliados (com correção de Holm)
-    # (b) Comparações entre os 4 campeões de família (A, B, C, D)
+    # Comparações pareadas no teste (bootstrap pareado + McNemar, Holm dentro de cada grupo):
+    # (a) CONFIRMATÓRIA: todos os pares entre os campeões de família, definidos ANTES do teste
+    #     (Fases 1–3, por validação/CV). Como o conjunto de comparações não depende do resultado
+    #     no teste, os p-valores corrigidos têm a interpretação usual.
+    # (b) EXPLORATÓRIA (post hoc): o líder no teste contra os demais modelos individuais. O líder
+    #     é escolhido olhando o próprio teste, o que favorece encontrar diferenças a seu favor e
+    #     torna o F1 dele uma estimativa otimista (viés de seleção). Só descritiva.
+    # (c) EXPLORATÓRIA: o ensemble das 3 seeds contra o mesmo modelo em uma seed.
     pred_map = {
-        mkey: grp.set_index(ID_COL).loc[test_ids, "y_pred"].to_numpy(dtype=int)
+        mkey: grp.set_index(ID_COL).loc[test_ids, "y_pred_scored"].to_numpy(dtype=int)
         for mkey, grp in preds_df.groupby("model_key", sort=False)
     }
     name_map = dict(zip(results_df["model_key"], results_df["model"]))
     fam_map = dict(zip(results_df["model_key"], results_df["family"]))
+    f1_map = dict(zip(results_df["model_key"], results_df["f1_macro"]))
 
+    family_champions = {f: k for f, k in FAMILY_CHAMPIONS.items() if k in pred_map}
     leader_key = str(real_df.iloc[0]["model_key"])
-    pairwise_rows: list[dict[str, Any]] = []
 
-    for _, row_b in real_df.iloc[1:].iterrows():
-        b_key = str(row_b["model_key"])
-        boot = paired_bootstrap_f1_macro(y_test, pred_map[leader_key], pred_map[b_key], random_state=SEED)
-        mcn = mcnemar_test(y_test, pred_map[leader_key], pred_map[b_key])
+    def pair_row(group: str, analysis: str, a_key: str, b_key: str) -> dict[str, Any]:
+        boot = paired_bootstrap_f1_macro(y_test, pred_map[a_key], pred_map[b_key], random_state=SEED)
+        mcn = mcnemar_test(y_test, pred_map[a_key], pred_map[b_key])
+        return {
+            "comparison_group": group,
+            "analysis": analysis,
+            "model_a_key": a_key,
+            "model_a": name_map[a_key],
+            "family_a": fam_map[a_key],
+            "model_b_key": b_key,
+            "model_b": name_map[b_key],
+            "family_b": fam_map[b_key],
+            "f1_a": float(f1_map[a_key]),
+            "f1_b": float(f1_map[b_key]),
+            "diff_f1_macro": boot["diff"],
+            "ci_low": boot["ci_low"],
+            "ci_high": boot["ci_high"],
+            "p_bootstrap": boot["p_value"],
+            "mcnemar_a_right_b_wrong": mcn["n_a_right_b_wrong"],
+            "mcnemar_a_wrong_b_right": mcn["n_a_wrong_b_right"],
+            "mcnemar_chi2_cc": mcn["chi2_cc"],
+            "p_mcnemar": float(mcn["p_value"]),
+        }
+
+    pairwise_rows: list[dict[str, Any]] = []
+    champ_keys = sorted(family_champions.values(), key=lambda k: -f1_map[k])
+    for i, a_key in enumerate(champ_keys):
+        for b_key in champ_keys[i + 1:]:
+            pairwise_rows.append(pair_row("family_champions", "confirmatória (pré-especificada)", a_key, b_key))
+    for b_key in real_df["model_key"].iloc[1:]:
+        pairwise_rows.append(pair_row("test_leader_vs_all", "exploratória (líder escolhido no teste)", leader_key, str(b_key)))
+    if "bertimbau_large_ens3" in pred_map:
         pairwise_rows.append(
-            {
-                "comparison_group": "leader_vs_all",
-                "model_a_key": leader_key,
-                "model_a": name_map[leader_key],
-                "family_a": fam_map[leader_key],
-                "model_b_key": b_key,
-                "model_b": name_map[b_key],
-                "family_b": fam_map[b_key],
-                "f1_a": float(real_df.iloc[0]["f1_macro"]),
-                "f1_b": float(row_b["f1_macro"]),
-                "diff_f1_macro": boot["diff"],
-                "ci_low": boot["ci_low"],
-                "ci_high": boot["ci_high"],
-                "p_bootstrap": boot["p_value"],
-                "mcnemar_a_right_b_wrong": mcn["n_a_right_b_wrong"],
-                "mcnemar_a_wrong_b_right": mcn["n_a_wrong_b_right"],
-                "mcnemar_chi2_cc": mcn["chi2_cc"],
-                "p_mcnemar": float(mcn["p_value"]),
-            }
+            pair_row("ensemble_vs_single_seed", "exploratória", "bertimbau_large_ens3", "bertimbau_large")
         )
 
     pairwise_df = pd.DataFrame(pairwise_rows)
     if not pairwise_df.empty:
-        pairwise_df["p_bootstrap_holm"] = holm_correction(pairwise_df["p_bootstrap"].to_numpy())
-        pairwise_df["p_mcnemar_holm"] = holm_correction(pairwise_df["p_mcnemar"].to_numpy())
-        pairwise_df["significant_005_holm"] = pairwise_df["p_bootstrap_holm"] < 0.05
+        for col in ("p_bootstrap", "p_mcnemar"):
+            pairwise_df[f"{col}_holm"] = pairwise_df.groupby("comparison_group")[col].transform(
+                lambda s: pd.Series(holm_correction(s.to_numpy()), index=s.index)
+            )
+        # Significativo só quando os dois testes concordam após Holm (critério conservador)
+        pairwise_df["significant_005_holm"] = (pairwise_df["p_bootstrap_holm"] < 0.05) & (
+            pairwise_df["p_mcnemar_holm"] < 0.05
+        )
 
     # -------------------------------------------------------------------------
-    # 5.7 Análise Qualitativa e Quantitativa de Erros dos 3 Melhores Modelos (RQ2)
+    # 5.7 Análise Qualitativa e Quantitativa de Erros (RQ2)
     # -------------------------------------------------------------------------
-    # Seleciona os 3 melhores representantes de famílias distintas no teste
+    # Modelos analisados: os campeões das Famílias C e D (definidos antes do teste) e o líder no
+    # teste entre os modelos individuais, se for outro. O ensemble não entra (não é um modelo único).
     top3_keys: list[str] = []
-    for _, r in real_df.iterrows():
-        if str(r["family"]) not in [fam_map[k] for k in top3_keys]:
-            top3_keys.append(str(r["model_key"]))
-        if len(top3_keys) == 3:
-            break
+    for k in [family_champions.get("C"), family_champions.get("D"), leader_key]:
+        if k and k not in top3_keys:
+            top3_keys.append(k)
 
     error_rows: list[dict[str, Any]] = []
     for mkey in top3_keys:
         y_p = pred_map[mkey]
         sub_p = preds_df[preds_df["model_key"] == mkey].set_index(ID_COL).loc[test_ids]
         y_sc = sub_p["y_score"].to_numpy(dtype=float)
-        for idx_i, (sid, txt, yt, yp, sc, src, cnf) in enumerate(
-            zip(test_ids, texts_test, y_test, y_p, y_sc, sources_test, conf_test)
+        v_p = sub_p["valid"].to_numpy(dtype=bool)
+        for idx_i, (sid, txt, yt, yp, sc, src, cnf, ok) in enumerate(
+            zip(test_ids, texts_test, y_test, y_p, y_sc, sources_test, conf_test, v_p)
         ):
-            if int(yt) == int(yp):
+            if ok and int(yt) == int(yp):
                 continue
-            cat_info = classify_error_instance(txt, int(yt), int(yp))
+            if ok:
+                cat_info = classify_error_instance(txt, int(yt), int(yp))
+            else:
+                # Resposta sem rótulo (LLM): não é FN nem FP, é ausência de predição
+                cat_info = {
+                    "error_type": "Resposta inválida (sem rótulo)",
+                    "dissertation_category": "Resposta inválida (sem rótulo)",
+                    "linguistic_style": classify_error_instance(txt, 1, 0)["linguistic_style"],
+                }
+                yp = None
             error_rows.append(
                 {
                     "family": fam_map[mkey],
@@ -1232,7 +1339,7 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
                     "source": str(src),
                     "confidence_label": str(cnf),
                     "y_true": int(yt),
-                    "y_pred": int(yp),
+                    "y_pred": None if yp is None else int(yp),
                     "y_score": None if np.isnan(sc) else round(float(sc), 4),
                     **cat_info,
                     "text": str(txt),
@@ -1265,13 +1372,40 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
     explain_df.to_csv(PHASE5_EXPLAINABILITY_FILE, index=False, encoding="utf-8", float_format="%.6f")
     preds_df.to_csv(PHASE5_TEST_PREDICTIONS_FILE, index=False, encoding="utf-8", float_format="%.6f")
 
-    # Escolha do melhor modelo absoluto e dos melhores modelos de baixo custo (GPU leve 110M e CPU pura)
+    # -------------------------------------------------------------------------
+    # 5.8 Escolha do modelo — separando o que foi decidido ANTES do teste do que veio dele
+    # -------------------------------------------------------------------------
+    def model_card(r: pd.Series) -> dict[str, Any]:
+        return {
+            "family": str(r["family"]),
+            "model_type": str(r["model_type"]),
+            "model_key": str(r["model_key"]),
+            "model": str(r["model"]),
+            "val_f1_macro": round(float(r["val_f1_macro"]), 4),
+            "test_f1_macro": round(float(r["f1_macro"]), 4),
+            "test_f1_macro_ci95": [round(float(r["f1_macro_ci_low"]), 4), round(float(r["f1_macro_ci_high"]), 4)],
+            "test_roc_auc": None if pd.isna(r["roc_auc"]) else round(float(r["roc_auc"]), 4),
+            "train_time_s": round(float(r["train_time_s"]), 2),
+            "latency_ms_per_1k": round(float(r["latency_ms_per_1k"]), 1),
+            "n_inference_passes": int(r["n_inference_passes"]),
+            "cost_usd_per_1k": round(float(r["cost_usd_per_1k"]), 4),
+        }
+
+    by_key = real_df.set_index("model_key", drop=False)
+    # (1) Escolha a priori: entre os campeões de família, o de maior F1-macro na validação.
+    #     Usa só informação anterior ao teste; o F1 de teste dele é uma estimativa sem viés de seleção.
+    champ_rows = by_key.loc[list(family_champions.values())]
+    a_priori = champ_rows.sort_values("val_f1_macro", ascending=False).iloc[0]
+    # (2) Líder no teste entre os individuais: descritivo. O F1 dele é otimista (foi escolhido
+    #     por ser o maior entre 9 estimativas ruidosas de n = 180).
     best_overall = real_df.iloc[0]
-    low_cost_gpu_candidates = real_df[
-        (real_df["cost_usd_per_1k"] == 0.0) & (real_df["model_key"] != best_overall["model_key"]) & (real_df["latency_ms_per_1k"] < 6000.0)
-    ].sort_values("f1_macro", ascending=False)
-    best_low_cost = low_cost_gpu_candidates.iloc[0]
+    post_hoc = pairwise_df[pairwise_df["comparison_group"] == "test_leader_vs_all"]
+    indistinguishable = [best_overall["model_key"]] + post_hoc.loc[~post_hoc["significant_005_holm"], "model_b_key"].tolist()
+    top_tier = real_df[real_df["model_key"].isin(indistinguishable)]
+    # (3) Baixo custo: sem custo de API e latência < 6 s por 1.000 textos (pode coincidir com o líder)
+    best_low_cost = real_df[(real_df["cost_usd_per_1k"] == 0.0) & (real_df["latency_ms_per_1k"] < 6000.0)].iloc[0]
     best_cpu_instant = real_df[real_df["family"] == "A"].iloc[0]
+    ens = results_df[results_df["model_type"] == "ensemble"]
 
     report = {
         "phase": "Fase 5 — Avaliação Final no Conjunto de Teste e Escolha do Modelo",
@@ -1285,56 +1419,42 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
             "test_used_once": True,
             "phase4_executed": False,
             "bootstrap_resamples": 10000,
-            "multiple_testing_correction": "Holm (1979)",
+            "multiple_testing_correction": "Holm (1979), dentro de cada grupo de comparações",
+            "ranking": "só modelos individuais (1 treino, 1 inferência por texto); ensemble e atalho de fonte ficam fora",
+            "family_champions_pre_specified": family_champions,
+            "confirmatory_tests": "todos os pares entre os campeões de família (definidos por validação/CV, antes do teste)",
+            "exploratory_tests": "líder no teste vs. demais (post hoc) e ensemble vs. seed única",
+            "significance_rule": "bootstrap pareado E McNemar significativos após Holm",
+            "llm_invalid_responses": "sem rótulo nas predições; contam como erro no F1-macro (ver f1_macro_valid_only)",
+            "llm_temperature": "não enviada (os dois provedores recusaram o parâmetro); 1 execução por configuração",
+        },
+        "model_selection": {
+            "a_priori_validation_choice": {
+                **model_card(a_priori),
+                "rule": "maior F1-macro na validação entre os campeões de família; nenhuma informação do teste",
+                "test_estimate_unbiased_by_selection": True,
+            },
+            "test_leader_individual": {
+                **model_card(best_overall),
+                "selected_on_test": True,
+                "note": (
+                    "escolhido por ser o maior F1-macro no próprio teste: o valor é uma estimativa otimista "
+                    "(viés de seleção) e não deve ser lido como desempenho esperado em dados novos"
+                ),
+            },
+            "top_tier_indistinguishable_from_test_leader": [model_card(r) for _, r in top_tier.iterrows()],
         },
         "selected_models_for_own_corpus": {
-            "best_overall_model": {
-                "family": str(best_overall["family"]),
-                "model_key": str(best_overall["model_key"]),
-                "model": str(best_overall["model"]),
-                "test_f1_macro": round(float(best_overall["f1_macro"]), 4),
-                "test_f1_macro_ci95": [
-                    round(float(best_overall["f1_macro_ci_low"]), 4),
-                    round(float(best_overall["f1_macro_ci_high"]), 4),
-                ],
-                "test_roc_auc": None
-                if pd.isna(best_overall["roc_auc"])
-                else round(float(best_overall["roc_auc"]), 4),
-                "latency_ms_per_1k": round(float(best_overall["latency_ms_per_1k"]), 1),
-                "cost_usd_per_1k": round(float(best_overall["cost_usd_per_1k"]), 4),
-            },
-            "best_low_cost_model": {
-                "family": str(best_low_cost["family"]),
-                "model_key": str(best_low_cost["model_key"]),
-                "model": str(best_low_cost["model"]),
-                "test_f1_macro": round(float(best_low_cost["f1_macro"]), 4),
-                "test_f1_macro_ci95": [
-                    round(float(best_low_cost["f1_macro_ci_low"]), 4),
-                    round(float(best_low_cost["f1_macro_ci_high"]), 4),
-                ],
-                "test_roc_auc": None
-                if pd.isna(best_low_cost["roc_auc"])
-                else round(float(best_low_cost["roc_auc"]), 4),
-                "latency_ms_per_1k": round(float(best_low_cost["latency_ms_per_1k"]), 1),
-                "cost_usd_per_1k": 0.0,
-            },
-            "best_ultra_light_cpu_model": {
-                "family": str(best_cpu_instant["family"]),
-                "model_key": str(best_cpu_instant["model_key"]),
-                "model": str(best_cpu_instant["model"]),
-                "test_f1_macro": round(float(best_cpu_instant["f1_macro"]), 4),
-                "test_f1_macro_ci95": [
-                    round(float(best_cpu_instant["f1_macro_ci_low"]), 4),
-                    round(float(best_cpu_instant["f1_macro_ci_high"]), 4),
-                ],
-                "latency_ms_per_1k": round(float(best_cpu_instant["latency_ms_per_1k"]), 1),
-                "cost_usd_per_1k": 0.0,
-            },
+            "best_overall_model": {**model_card(best_overall), "selected_on_test": True},
+            "best_low_cost_model": {**model_card(best_low_cost), "selected_on_test": True},
+            "best_ultra_light_cpu_model": {**model_card(best_cpu_instant), "selected_on_test": False},
         },
+        "ensemble_supplementary": [model_card(r) for _, r in ens.iterrows()],
         "reference_baselines_dissertation": REFERENCE_BASELINES,
         "test_ranking": [
             {
                 "rank_test": None if pd.isna(r["rank_test"]) else int(r["rank_test"]),
+                "model_type": str(r["model_type"]),
                 "family": str(r["family"]),
                 "model": str(r["model"]),
                 "val_f1_macro": round(float(r["val_f1_macro"]), 4),
@@ -1343,11 +1463,15 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
                     round(float(r["f1_macro_ci_low"]), 4),
                     round(float(r["f1_macro_ci_high"]), 4),
                 ],
+                "n_invalid": int(r["n_invalid"]),
+                "test_f1_macro_valid_only": round(float(r["f1_macro_valid_only"]), 4),
                 "test_f1_twitter": round(float(r["f1_macro_twitter"]), 4),
                 "test_f1_olid": round(float(r["f1_macro_olid"]), 4),
                 "test_f1_unanimous": round(float(r["f1_macro_unanimous"]), 4),
                 "test_f1_majority": round(float(r["f1_macro_majority"]), 4),
+                "train_time_s": round(float(r["train_time_s"]), 2),
                 "latency_ms_per_1k": round(float(r["latency_ms_per_1k"]), 1),
+                "n_inference_passes": int(r["n_inference_passes"]),
                 "cost_usd_per_1k": round(float(r["cost_usd_per_1k"]), 4),
             }
             for _, r in results_df.iterrows()

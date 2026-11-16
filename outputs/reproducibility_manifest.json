@@ -1,0 +1,346 @@
+{
+  "generated_utc": "2026-11-16T21:33:50+00:00",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": {
+        "pinned": "2.5.4",
+        "installed": "2.5.4",
+        "matches": true
+      },
+      "pandas": {
+        "pinned": "3.1.1",
+        "installed": "3.1.1",
+        "matches": true
+      },
+      "scikit-learn": {
+        "pinned": "1.9.1",
+        "installed": "1.9.1",
+        "matches": true
+      },
+      "scipy": {
+        "pinned": "1.18.1",
+        "installed": "1.18.1",
+        "matches": true
+      },
+      "lightgbm": {
+        "pinned": "4.7.0",
+        "installed": "4.7.0",
+        "matches": true
+      },
+      "datasets": {
+        "pinned": "5.2.0",
+        "installed": "5.2.0",
+        "matches": true
+      },
+      "huggingface_hub": {
+        "pinned": "2.4.0",
+        "installed": "2.4.0",
+        "matches": true
+      },
+      "pyarrow": {
+        "pinned": "26.0.1",
+        "installed": "26.0.1",
+        "matches": true
+      },
+      "matplotlib": {
+        "pinned": "3.11.2",
+        "installed": "3.11.2",
+        "matches": true
+      },
+      "seaborn": {
+        "pinned": "0.13.2",
+        "installed": "0.13.2",
+        "matches": true
+      },
+      "tqdm": {
+        "pinned": "4.70.1",
+        "installed": "4.70.1",
+        "matches": true
+      },
+      "torch": {
+        "pinned": "2.11.0",
+        "installed": "2.11.0+cu128",
+        "matches": true
+      },
+      "transformers": {
+        "pinned": "5.23.0",
+        "installed": "5.23.0",
+        "matches": true
+      },
+      "accelerate": {
+        "pinned": "1.15.0",
+        "installed": "1.15.0",
+        "matches": true
+      },
+      "safetensors": {
+        "pinned": "0.8.0",
+        "installed": "0.8.0",
+        "matches": true
+      },
+      "sentencepiece": {
+        "pinned": "0.2.3",
+        "installed": "0.2.3",
+        "matches": true
+      },
+      "tokenizers": {
+        "pinned": "0.23.3",
+        "installed": "0.23.3",
+        "matches": true
+      },
+      "openai": {
+        "pinned": "3.51.0",
+        "installed": "3.51.0",
+        "matches": true
+      },
+      "python-dotenv": {
+        "pinned": "1.2.4",
+        "installed": "1.2.4",
+        "matches": true
+      },
+      "jupyter": {
+        "pinned": "1.1.1",
+        "installed": "1.1.1",
+        "matches": true
+      },
+      "ipykernel": {
+        "pinned": "7.4.0",
+        "installed": "7.4.0",
+        "matches": true
+      },
+      "nbclient": {
+        "pinned": "0.11.0",
+        "installed": "0.11.0",
+        "matches": true
+      },
+      "nbconvert": {
+        "pinned": "7.17.2",
+        "installed": "7.17.2",
+        "matches": true
+      },
+      "nbformat": {
+        "pinned": "5.11.1",
+        "installed": "5.11.1",
+        "matches": true
+      }
+    },
+    "torch_cuda": "12.8",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "cudnn_deterministic_note": "o fine-tuning em GPU não é bit a bit determinístico mesmo com seed fixa; por isso os checkpoints e as predições são guardados e verificados por hash"
+  },
+  "data": {
+    "raw/metadata.json": {
+      "path": "data/raw/miso_br/metadata.json",
+      "bytes": 597,
+      "sha256": "0a9dadffd56809d96a7319c51cc152032c2d5ab7b14f90e53b8cc3cfa2cb7d70",
+      "lines": 20
+    },
+    "raw/test_original.csv": {
+      "path": "data/raw/miso_br/test_original.csv",
+      "bytes": 35357,
+      "sha256": "79b710a24858419c2fc509474f7521ce149eeb84c88d6ba8585aca061a2f512e",
+      "lines": 181
+    },
+    "raw/train_original.csv": {
+      "path": "data/raw/miso_br/train_original.csv",
+      "bytes": 138267,
+      "sha256": "e2cd24768080688a7ba6223bd9c1b7877b26ab9c372c973d1d362fc40b59cb50",
+      "lines": 717
+    },
+    "cv_5x3_folds.csv": {
+      "path": "data/splits/cv_5x3_folds.csv",
+      "bytes": 134958,
+      "sha256": "bfb73b8195fafc8327510c1a81c695af676b45af8fdef81528e0176af5cd8d7f",
+      "lines": 2149
+    },
+    "cv_5x3_folds.json": {
+      "path": "data/splits/cv_5x3_folds.json",
+      "bytes": 1073505,
+      "sha256": "1a876f86b2912e6d602e666d8e8d4d7450d811f39dcffdca97b922bb55f97f93",
+      "lines": 39854
+    },
+    "test.csv": {
+      "path": "data/splits/test.csv",
+      "bytes": 34407,
+      "sha256": "62e33499b28f14d041b3b3c172337610180327615e6805484a915ec20f103a9c",
+      "lines": 181
+    },
+    "train.csv": {
+      "path": "data/splits/train.csv",
+      "bytes": 106874,
+      "sha256": "4ff3ca372084a34b796ad847428edd125a381a017c1f4252ced9ff6878d21004",
+      "lines": 573
+    },
+    "val.csv": {
+      "path": "data/splits/val.csv",
+      "bytes": 27651,
+      "sha256": "cfefacde5a049c8c702140b5b8eb0a1e94f339ab116c6f04625045bed8dcb551",
+      "lines": 145
+    }
+  },
+  "encoder_checkpoints": {
+    "bertabaporu/seed_42": {
+      "training_run": {
+        "hf_id": "pablocosta/bertabaporu-base-uncased",
+        "seed": 42,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "val_f1_macro": 0.7420479302832244,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders/bertabaporu/seed_42/model.safetensors",
+        "bytes": 540803072,
+        "sha256": "10895f780b27d8efa76e34d325b1d8df1f8c417231a7bce02cabbf5008044b9c"
+      }
+    },
+    "bertimbau_base/seed_42": {
+      "training_run": {
+        "hf_id": "neuralmind/bert-base-portuguese-cased",
+        "seed": 42,
+        "learning_rate": 5e-05,
+        "best_epoch": 2,
+        "val_f1_macro": 0.7207498383968973,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders/bertimbau_base/seed_42/model.safetensors",
+        "bytes": 435722224,
+        "sha256": "055e4aef1dc5949559b0bbbdf5ae83fddfa3eb2034556602b62d005a07e88bdb"
+      }
+    },
+    "bertimbau_large/seed_100": {
+      "training_run": {
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "seed": 100,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "val_f1_macro": 0.7699346405228757,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders/bertimbau_large/seed_100/model.safetensors",
+        "bytes": 1337640872,
+        "sha256": "79f62d771ee258e042be0aff969ba8104172be1f63a12cec75d0ebe9c8effcb8"
+      }
+    },
+    "bertimbau_large/seed_2024": {
+      "training_run": {
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "seed": 2024,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "val_f1_macro": 0.7559912854030502,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders/bertimbau_large/seed_2024/model.safetensors",
+        "bytes": 1337640872,
+        "sha256": "1c09e8a42dd117d1744a37ff217f6fe95f7ce77f90991026ab7fe8f71336f693"
+      }
+    },
+    "bertimbau_large/seed_42": {
+      "training_run": {
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "seed": 42,
+        "learning_rate": 2e-05,
+        "best_epoch": 3,
+        "val_f1_macro": 0.7427454009946406,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders/bertimbau_large/seed_42/model.safetensors",
+        "bytes": 1337640872,
+        "sha256": "cd836836f658e1a00d7f2cf1db06f368e0c4a37f9a5b196a05f95554fae11225"
+      }
+    }
+  },
+  "llm_responses": {
+    "phase3_gpt__few_shot__val.jsonl": {
+      "path": "outputs/llm_responses/phase3_gpt__few_shot__val.jsonl",
+      "bytes": 63931,
+      "sha256": "bd2f846fe20570e0a16802843db1013a4dfd010363c204f2acd9e2a626d20e25",
+      "lines": 144,
+      "n_responses": 144,
+      "n_invalid": 0,
+      "served_model": {
+        "gpt-6.1-sol": 144
+      },
+      "temperature_sent": {
+        "None": 144
+      }
+    },
+    "phase3_gpt__zero_shot__test.jsonl": {
+      "path": "outputs/llm_responses/phase3_gpt__zero_shot__test.jsonl",
+      "bytes": 79999,
+      "sha256": "1eb159ab848597befbe62be047470b3a889c34db7b71104e821c8763472dd99e",
+      "lines": 180,
+      "n_responses": 180,
+      "n_invalid": 0,
+      "served_model": {
+        "gpt-6.1-sol": 180
+      },
+      "temperature_sent": {
+        "None": 180
+      }
+    },
+    "phase3_gpt__zero_shot__val.jsonl": {
+      "path": "outputs/llm_responses/phase3_gpt__zero_shot__val.jsonl",
+      "bytes": 63930,
+      "sha256": "0f2669052229e0efba51448cc9e7fa7d53a4358c6ee2089070f9c2abc09789c0",
+      "lines": 144,
+      "n_responses": 144,
+      "n_invalid": 0,
+      "served_model": {
+        "gpt-6.1-sol": 144
+      },
+      "temperature_sent": {
+        "None": 144
+      }
+    },
+    "phase3_sabia__few_shot__test.jsonl": {
+      "path": "outputs/llm_responses/phase3_sabia__few_shot__test.jsonl",
+      "bytes": 79090,
+      "sha256": "cc29cda5420f4ce8e2644b2f22433b85682ce2f1ffa2be994d9f24e4d68b7bde",
+      "lines": 180,
+      "n_responses": 180,
+      "n_invalid": 5,
+      "served_model": {
+        "S5-free": 180
+      },
+      "temperature_sent": {
+        "None": 180
+      }
+    },
+    "phase3_sabia__few_shot__val.jsonl": {
+      "path": "outputs/llm_responses/phase3_sabia__few_shot__val.jsonl",
+      "bytes": 63213,
+      "sha256": "1a1895f413b5db2dc283d55af2edd2de9b173b778e2310957c4784bed3c4fcaf",
+      "lines": 144,
+      "n_responses": 144,
+      "n_invalid": 0,
+      "served_model": {
+        "S5-free": 144
+      },
+      "temperature_sent": {
+        "None": 144
+      }
+    },
+    "phase3_sabia__zero_shot__val.jsonl": {
+      "path": "outputs/llm_responses/phase3_sabia__zero_shot__val.jsonl",
+      "bytes": 63205,
+      "sha256": "0837740009f2f6a13d94abc534ad50bdb20ece92aafbb00a44ba2937eede085b",
+      "lines": 144,
+      "n_responses": 144,
+      "n_invalid": 2,
+      "served_model": {
+        "S5-free": 144
+      },
+      "temperature_sent": {
+        "None": 144
+      }
+    }
+  }
+}

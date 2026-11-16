@@ -1,0 +1,43 @@
+model,error_kind,category,style,n_errors,n_label_questionable
+BERTabaporu,FN,Estereótipo de gênero / submissão / antifeminismo,sutil,6,1
+BERTabaporu,FN,Sexualização / assédio / insulto moralista,explícito,5,0
+BERTabaporu,FN,Desqualificação intelectual / psicológica / aparência,sutil,4,1
+BERTabaporu,FN,"Outro (ironia ou sátira, outra língua, alvo incerto)",sutil,3,2
+BERTabaporu,FN,Sexualização / assédio / insulto moralista,sutil,2,0
+BERTabaporu,FN,Desqualificação intelectual / psicológica / aparência,explícito,1,0
+BERTabaporu,FN,Violência / ameaça,sutil,1,0
+BERTabaporu,FP,"Menção a mulher sem desqualificação (neutra, elogio, crítica política ou moral)",sutil,3,0
+BERTabaporu,FP,Conteúdo de gênero limítrofe (generalização ou adjetivo depreciativo leve),explícito,2,2
+BERTabaporu,FP,Conteúdo de gênero limítrofe (generalização ou adjetivo depreciativo leve),sutil,2,1
+BERTabaporu,FP,Insulto ou palavrão dirigido a homem / sem alvo de gênero,explícito,1,0
+BERTabaporu,FP,Palavrão ou vocabulário sexual sem alvo feminino,explícito,1,0
+BERTimbau Large,FN,Estereótipo de gênero / submissão / antifeminismo,sutil,4,0
+BERTimbau Large,FN,Sexualização / assédio / insulto moralista,sutil,3,0
+BERTimbau Large,FN,"Outro (ironia ou sátira, outra língua, alvo incerto)",sutil,2,2
+BERTimbau Large,FN,Sexualização / assédio / insulto moralista,explícito,2,0
+BERTimbau Large,FN,Desqualificação intelectual / psicológica / aparência,explícito,1,0
+BERTimbau Large,FN,Desqualificação intelectual / psicológica / aparência,sutil,1,1
+BERTimbau Large,FN,Violência / ameaça,explícito,1,0
+BERTimbau Large,FN,Violência / ameaça,sutil,1,0
+BERTimbau Large,FP,Insulto ou palavrão dirigido a homem / sem alvo de gênero,explícito,5,0
+BERTimbau Large,FP,"Menção a mulher sem desqualificação (neutra, elogio, crítica política ou moral)",sutil,4,0
+BERTimbau Large,FP,Palavrão ou vocabulário sexual sem alvo feminino,explícito,4,1
+BERTimbau Large,FP,Conteúdo de gênero limítrofe (generalização ou adjetivo depreciativo leve),explícito,3,2
+BERTimbau Large,FP,Conteúdo de gênero limítrofe (generalização ou adjetivo depreciativo leve),sutil,3,0
+BERTimbau Large,FP,Outra língua,explícito,1,1
+Sabiá S5 (Maritaca) · few_shot,FN,Desqualificação intelectual / psicológica / aparência,sutil,4,1
+Sabiá S5 (Maritaca) · few_shot,FN,Estereótipo de gênero / submissão / antifeminismo,sutil,4,0
+Sabiá S5 (Maritaca) · few_shot,FN,Desqualificação intelectual / psicológica / aparência,explícito,2,0
+Sabiá S5 (Maritaca) · few_shot,FN,"Outro (ironia ou sátira, outra língua, alvo incerto)",sutil,2,1
+Sabiá S5 (Maritaca) · few_shot,FN,Sexualização / assédio / insulto moralista,explícito,2,1
+Sabiá S5 (Maritaca) · few_shot,FN,Sexualização / assédio / insulto moralista,sutil,2,0
+Sabiá S5 (Maritaca) · few_shot,FN,Violência / ameaça,sutil,1,0
+Sabiá S5 (Maritaca) · few_shot,FP,Conteúdo de gênero limítrofe (generalização ou adjetivo depreciativo leve),sutil,7,3
+Sabiá S5 (Maritaca) · few_shot,FP,Conteúdo de gênero limítrofe (generalização ou adjetivo depreciativo leve),explícito,2,2
+Sabiá S5 (Maritaca) · few_shot,FP,Palavrão ou vocabulário sexual sem alvo feminino,explícito,2,2
+Sabiá S5 (Maritaca) · few_shot,FP,Outra língua,explícito,1,1
+Sabiá S5 (Maritaca) · few_shot,Inválida,Desqualificação intelectual / psicológica / aparência,explícito,1,0
+Sabiá S5 (Maritaca) · few_shot,Inválida,"Menção a mulher sem desqualificação (neutra, elogio, crítica política ou moral)",sutil,1,0
+Sabiá S5 (Maritaca) · few_shot,Inválida,"Outro (ironia ou sátira, outra língua, alvo incerto)",sutil,1,1
+Sabiá S5 (Maritaca) · few_shot,Inválida,Palavrão ou vocabulário sexual sem alvo feminino,explícito,1,0
+Sabiá S5 (Maritaca) · few_shot,Inválida,Sexualização / assédio / insulto moralista,sutil,1,0

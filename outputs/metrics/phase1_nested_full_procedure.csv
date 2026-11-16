@@ -1,0 +1,16 @@
+outer_fold_id,repeat,fold,selected_classifier,selected_representation,selected_model,selected_params,inner_f1_macro,f1_macro,precision_pos,recall_pos,f1_pos,pr_auc,roc_auc
+0,1,1,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.734347,0.719368,0.833333,0.563380,0.672269,0.814002,0.768975
+1,1,2,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.718249,0.768097,0.819672,0.694444,0.751880,0.857057,0.825509
+2,1,3,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.747768,0.746025,0.769231,0.704225,0.735294,0.828478,0.797858
+3,1,4,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.729508,0.723494,0.742424,0.680556,0.710145,0.773862,0.777207
+4,1,5,nbsvm,tfidf_word_char,NB-SVM + TF-IDF palavras + caracteres,"{""beta"": 1.0, ""C"": 1.0}",0.713015,0.748141,0.764706,0.722222,0.742857,0.848623,0.799687
+5,2,1,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.744482,0.677549,0.692308,0.633803,0.661765,0.783115,0.755477
+6,2,2,rf,tfidf_word_char,Random Forest + TF-IDF palavras + caracteres,"{""max_features"": ""sqrt"", ""min_samples_leaf"": 3}",0.712243,0.677322,0.750000,0.549296,0.634146,0.788470,0.772863
+7,2,3,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.706270,0.751144,0.772727,0.708333,0.739130,0.837104,0.831621
+8,2,4,logreg,tfidf_char,Regressão Logística + TF-IDF caracteres (3–5),"{""C"": 100.0}",0.736173,0.643077,0.656716,0.611111,0.633094,0.754424,0.721831
+9,2,5,rf,tfidf_char,Random Forest + TF-IDF caracteres (3–5),"{""max_features"": ""log2"", ""min_samples_leaf"": 1}",0.726850,0.691084,0.725806,0.625000,0.671642,0.807269,0.779930
+10,3,1,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.727451,0.706920,0.741935,0.638889,0.686567,0.821549,0.786458
+11,3,2,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.700110,0.706279,0.714286,0.694444,0.704225,0.816277,0.798709
+12,3,3,nbsvm,tfidf_char,NB-SVM + TF-IDF caracteres (3–5),"{""beta"": 1.0, ""C"": 10.0}",0.746124,0.709525,0.750000,0.633803,0.687023,0.817198,0.783773
+13,3,4,nbsvm,bow,NB-SVM + BoW,"{""beta"": 1.0, ""C"": 0.01}",0.724525,0.704596,0.840909,0.521127,0.643478,0.828593,0.796726
+14,3,5,logreg,tfidf_char,Regressão Logística + TF-IDF caracteres (3–5),"{""C"": 10.0}",0.718352,0.739320,0.739726,0.750000,0.744828,0.861014,0.820635

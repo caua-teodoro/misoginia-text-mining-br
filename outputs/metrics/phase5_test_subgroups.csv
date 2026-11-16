@@ -19,11 +19,16 @@ B,setfit_e5,SetFit (multilingual-E5),source,twitter,76,0.657895,0.724795,0.81632
 B,setfit_e5,SetFit (multilingual-E5),confidence_label,majority,26,0.653846,0.653333,0.900000,0.529412,0.666667,0.883167,0.738562
 B,setfit_e5,SetFit (multilingual-E5),confidence_label,olid-br,19,0.000000,0.486486,0.000000,0.000000,0.000000,,
 B,setfit_e5,SetFit (multilingual-E5),confidence_label,unanimous,135,0.540741,0.656982,0.684932,0.684932,0.684932,0.806179,0.752099
-C,bertimbau_large,BERTimbau Large,source,olid-br,104,0.384615,0.822757,0.828571,0.725000,0.773333,0.807463,0.858984
-C,bertimbau_large,BERTimbau Large,source,twitter,76,0.657895,0.850980,0.884615,0.920000,0.901961,0.966953,0.928462
-C,bertimbau_large,BERTimbau Large,confidence_label,majority,26,0.653846,0.756250,0.866667,0.764706,0.812500,0.838365,0.738562
-C,bertimbau_large,BERTimbau Large,confidence_label,olid-br,19,0.000000,0.500000,0.000000,0.000000,0.000000,,
-C,bertimbau_large,BERTimbau Large,confidence_label,unanimous,135,0.540741,0.843586,0.861111,0.849315,0.855172,0.929018,0.902342
+C,bertimbau_large,BERTimbau Large,source,olid-br,104,0.384615,0.767474,0.707317,0.725000,0.716049,0.769904,0.832812
+C,bertimbau_large,BERTimbau Large,source,twitter,76,0.657895,0.817308,0.851852,0.920000,0.884615,0.951865,0.896923
+C,bertimbau_large,BERTimbau Large,confidence_label,majority,26,0.653846,0.756250,0.866667,0.764706,0.812500,0.833355,0.718954
+C,bertimbau_large,BERTimbau Large,confidence_label,olid-br,19,0.000000,0.472222,0.000000,0.000000,0.000000,,
+C,bertimbau_large,BERTimbau Large,confidence_label,unanimous,135,0.540741,0.797151,0.794872,0.849315,0.821192,0.910173,0.882125
+C,bertimbau_large_ens3,Ensemble BERTimbau Large (3 seeds),source,olid-br,104,0.384615,0.822757,0.828571,0.725000,0.773333,0.807463,0.858984
+C,bertimbau_large_ens3,Ensemble BERTimbau Large (3 seeds),source,twitter,76,0.657895,0.850980,0.884615,0.920000,0.901961,0.966953,0.928462
+C,bertimbau_large_ens3,Ensemble BERTimbau Large (3 seeds),confidence_label,majority,26,0.653846,0.756250,0.866667,0.764706,0.812500,0.838365,0.738562
+C,bertimbau_large_ens3,Ensemble BERTimbau Large (3 seeds),confidence_label,olid-br,19,0.000000,0.500000,0.000000,0.000000,0.000000,,
+C,bertimbau_large_ens3,Ensemble BERTimbau Large (3 seeds),confidence_label,unanimous,135,0.540741,0.843586,0.861111,0.849315,0.855172,0.929018,0.902342
 C,bertimbau_base,BERTimbau Base,source,olid-br,104,0.384615,0.701281,0.818182,0.450000,0.580645,0.748793,0.822656
 C,bertimbau_base,BERTimbau Base,source,twitter,76,0.657895,0.811080,0.973684,0.740000,0.840909,0.965932,0.918462
 C,bertimbau_base,BERTimbau Base,confidence_label,majority,26,0.653846,0.615385,0.888889,0.470588,0.615385,0.875529,0.771242

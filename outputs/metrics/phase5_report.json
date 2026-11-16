@@ -10,48 +10,222 @@
     "test_used_once": true,
     "phase4_executed": false,
     "bootstrap_resamples": 10000,
-    "multiple_testing_correction": "Holm (1979)"
-  },
-  "selected_models_for_own_corpus": {
-    "best_overall_model": {
-      "family": "C",
-      "model_key": "bertimbau_large",
-      "model": "BERTimbau Large",
-      "test_f1_macro": 0.85,
-      "test_f1_macro_ci95": [
-        0.7944,
-        0.8998
-      ],
-      "test_roc_auc": 0.8979,
-      "latency_ms_per_1k": 10248.7,
-      "cost_usd_per_1k": 0.0
+    "multiple_testing_correction": "Holm (1979), dentro de cada grupo de comparações",
+    "ranking": "só modelos individuais (1 treino, 1 inferência por texto); ensemble e atalho de fonte ficam fora",
+    "family_champions_pre_specified": {
+      "A": "nbsvm_tfidf_char",
+      "B": "e5_base",
+      "C": "bertimbau_large",
+      "D": "sabia_few_shot"
     },
-    "best_low_cost_model": {
+    "confirmatory_tests": "todos os pares entre os campeões de família (definidos por validação/CV, antes do teste)",
+    "exploratory_tests": "líder no teste vs. demais (post hoc) e ensemble vs. seed única",
+    "significance_rule": "bootstrap pareado E McNemar significativos após Holm",
+    "llm_invalid_responses": "sem rótulo nas predições; contam como erro no F1-macro (ver f1_macro_valid_only)",
+    "llm_temperature": "não enviada (os dois provedores recusaram o parâmetro); 1 execução por configuração"
+  },
+  "model_selection": {
+    "a_priori_validation_choice": {
+      "family": "D",
+      "model_type": "individual",
+      "model_key": "sabia_few_shot",
+      "model": "Sabiá S5 (Maritaca) · few_shot",
+      "val_f1_macro": 0.8037,
+      "test_f1_macro": 0.8109,
+      "test_f1_macro_ci95": [
+        0.7494,
+        0.8666
+      ],
+      "test_roc_auc": null,
+      "train_time_s": 0.0,
+      "latency_ms_per_1k": 11276249.4,
+      "n_inference_passes": 1,
+      "cost_usd_per_1k": 5.1805,
+      "rule": "maior F1-macro na validação entre os campeões de família; nenhuma informação do teste",
+      "test_estimate_unbiased_by_selection": true
+    },
+    "test_leader_individual": {
       "family": "C",
+      "model_type": "individual",
       "model_key": "bertabaporu",
       "model": "BERTabaporu",
+      "val_f1_macro": 0.742,
       "test_f1_macro": 0.8269,
       "test_f1_macro_ci95": [
         0.7684,
         0.8778
       ],
       "test_roc_auc": 0.9035,
+      "train_time_s": 62.53,
       "latency_ms_per_1k": 4374.1,
-      "cost_usd_per_1k": 0.0
+      "n_inference_passes": 1,
+      "cost_usd_per_1k": 0.0,
+      "selected_on_test": true,
+      "note": "escolhido por ser o maior F1-macro no próprio teste: o valor é uma estimativa otimista (viés de seleção) e não deve ser lido como desempenho esperado em dados novos"
+    },
+    "top_tier_indistinguishable_from_test_leader": [
+      {
+        "family": "C",
+        "model_type": "individual",
+        "model_key": "bertabaporu",
+        "model": "BERTabaporu",
+        "val_f1_macro": 0.742,
+        "test_f1_macro": 0.8269,
+        "test_f1_macro_ci95": [
+          0.7684,
+          0.8778
+        ],
+        "test_roc_auc": 0.9035,
+        "train_time_s": 62.53,
+        "latency_ms_per_1k": 4374.1,
+        "n_inference_passes": 1,
+        "cost_usd_per_1k": 0.0
+      },
+      {
+        "family": "D",
+        "model_type": "individual",
+        "model_key": "sabia_few_shot",
+        "model": "Sabiá S5 (Maritaca) · few_shot",
+        "val_f1_macro": 0.8037,
+        "test_f1_macro": 0.8109,
+        "test_f1_macro_ci95": [
+          0.7494,
+          0.8666
+        ],
+        "test_roc_auc": null,
+        "train_time_s": 0.0,
+        "latency_ms_per_1k": 11276249.4,
+        "n_inference_passes": 1,
+        "cost_usd_per_1k": 5.1805
+      },
+      {
+        "family": "C",
+        "model_type": "individual",
+        "model_key": "bertimbau_large",
+        "model": "BERTimbau Large",
+        "val_f1_macro": 0.7762,
+        "test_f1_macro": 0.8054,
+        "test_f1_macro_ci95": [
+          0.7443,
+          0.8609
+        ],
+        "test_roc_auc": 0.8728,
+        "train_time_s": 212.33,
+        "latency_ms_per_1k": 9513.4,
+        "n_inference_passes": 1,
+        "cost_usd_per_1k": 0.0
+      },
+      {
+        "family": "C",
+        "model_type": "individual",
+        "model_key": "bertimbau_base",
+        "model": "BERTimbau Base",
+        "val_f1_macro": 0.7639,
+        "test_f1_macro": 0.7714,
+        "test_f1_macro_ci95": [
+          0.7067,
+          0.8301
+        ],
+        "test_roc_auc": 0.8768,
+        "train_time_s": 56.51,
+        "latency_ms_per_1k": 3944.0,
+        "n_inference_passes": 1,
+        "cost_usd_per_1k": 0.0
+      },
+      {
+        "family": "D",
+        "model_type": "individual",
+        "model_key": "gpt_zero_shot",
+        "model": "GPT-6.1 Sol (OpenAI) · zero_shot",
+        "val_f1_macro": 0.7387,
+        "test_f1_macro": 0.7371,
+        "test_f1_macro_ci95": [
+          0.6699,
+          0.7996
+        ],
+        "test_roc_auc": null,
+        "train_time_s": 0.0,
+        "latency_ms_per_1k": 2189930.6,
+        "n_inference_passes": 1,
+        "cost_usd_per_1k": 2.1343
+      }
+    ]
+  },
+  "selected_models_for_own_corpus": {
+    "best_overall_model": {
+      "family": "C",
+      "model_type": "individual",
+      "model_key": "bertabaporu",
+      "model": "BERTabaporu",
+      "val_f1_macro": 0.742,
+      "test_f1_macro": 0.8269,
+      "test_f1_macro_ci95": [
+        0.7684,
+        0.8778
+      ],
+      "test_roc_auc": 0.9035,
+      "train_time_s": 62.53,
+      "latency_ms_per_1k": 4374.1,
+      "n_inference_passes": 1,
+      "cost_usd_per_1k": 0.0,
+      "selected_on_test": true
+    },
+    "best_low_cost_model": {
+      "family": "C",
+      "model_type": "individual",
+      "model_key": "bertabaporu",
+      "model": "BERTabaporu",
+      "val_f1_macro": 0.742,
+      "test_f1_macro": 0.8269,
+      "test_f1_macro_ci95": [
+        0.7684,
+        0.8778
+      ],
+      "test_roc_auc": 0.9035,
+      "train_time_s": 62.53,
+      "latency_ms_per_1k": 4374.1,
+      "n_inference_passes": 1,
+      "cost_usd_per_1k": 0.0,
+      "selected_on_test": true
     },
     "best_ultra_light_cpu_model": {
       "family": "A",
+      "model_type": "individual",
       "model_key": "nbsvm_tfidf_char",
       "model": "NB-SVM + TF-IDF caracteres (3–5)",
+      "val_f1_macro": 0.679,
       "test_f1_macro": 0.6963,
       "test_f1_macro_ci95": [
         0.6267,
         0.7607
       ],
-      "latency_ms_per_1k": 143.3,
-      "cost_usd_per_1k": 0.0
+      "test_roc_auc": 0.753,
+      "train_time_s": 0.13,
+      "latency_ms_per_1k": 120.1,
+      "n_inference_passes": 1,
+      "cost_usd_per_1k": 0.0,
+      "selected_on_test": false
     }
   },
+  "ensemble_supplementary": [
+    {
+      "family": "C",
+      "model_type": "ensemble",
+      "model_key": "bertimbau_large_ens3",
+      "model": "Ensemble BERTimbau Large (3 seeds)",
+      "val_f1_macro": 0.8046,
+      "test_f1_macro": 0.85,
+      "test_f1_macro_ci95": [
+        0.7944,
+        0.8998
+      ],
+      "test_roc_auc": 0.8979,
+      "train_time_s": 859.11,
+      "latency_ms_per_1k": 30746.1,
+      "n_inference_passes": 3,
+      "cost_usd_per_1k": 0.0
+    }
+  ],
   "reference_baselines_dissertation": {
     "RandomForest_Dissertacao_F1_Macro": 0.676,
     "BERTimbau_Dissertacao_F1_Macro": 0.833
@@ -59,40 +233,29 @@
   "test_ranking": [
     {
       "rank_test": 1,
-      "family": "C",
-      "model": "BERTimbau Large",
-      "val_f1_macro": 0.7816,
-      "test_f1_macro": 0.85,
-      "test_f1_macro_ci95": [
-        0.7944,
-        0.8998
-      ],
-      "test_f1_twitter": 0.851,
-      "test_f1_olid": 0.8228,
-      "test_f1_unanimous": 0.8436,
-      "test_f1_majority": 0.7562,
-      "latency_ms_per_1k": 10248.7,
-      "cost_usd_per_1k": 0.0
-    },
-    {
-      "rank_test": 2,
+      "model_type": "individual",
       "family": "C",
       "model": "BERTabaporu",
-      "val_f1_macro": 0.7449,
+      "val_f1_macro": 0.742,
       "test_f1_macro": 0.8269,
       "test_f1_macro_ci95": [
         0.7684,
         0.8778
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.8269,
       "test_f1_twitter": 0.8407,
       "test_f1_olid": 0.7815,
       "test_f1_unanimous": 0.837,
       "test_f1_majority": 0.6848,
+      "train_time_s": 62.53,
       "latency_ms_per_1k": 4374.1,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
     {
-      "rank_test": 3,
+      "rank_test": 2,
+      "model_type": "individual",
       "family": "D",
       "model": "Sabiá S5 (Maritaca) · few_shot",
       "val_f1_macro": 0.8037,
@@ -101,32 +264,64 @@
         0.7494,
         0.8666
       ],
+      "n_invalid": 5,
+      "test_f1_macro_valid_only": 0.8341,
       "test_f1_twitter": 0.8304,
       "test_f1_olid": 0.7744,
       "test_f1_unanimous": 0.7989,
       "test_f1_majority": 0.7271,
+      "train_time_s": 0.0,
       "latency_ms_per_1k": 11276249.4,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 5.1805
     },
     {
+      "rank_test": 3,
+      "model_type": "individual",
+      "family": "C",
+      "model": "BERTimbau Large",
+      "val_f1_macro": 0.7762,
+      "test_f1_macro": 0.8054,
+      "test_f1_macro_ci95": [
+        0.7443,
+        0.8609
+      ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.8054,
+      "test_f1_twitter": 0.8173,
+      "test_f1_olid": 0.7675,
+      "test_f1_unanimous": 0.7972,
+      "test_f1_majority": 0.7562,
+      "train_time_s": 212.33,
+      "latency_ms_per_1k": 9513.4,
+      "n_inference_passes": 1,
+      "cost_usd_per_1k": 0.0
+    },
+    {
       "rank_test": 4,
+      "model_type": "individual",
       "family": "C",
       "model": "BERTimbau Base",
-      "val_f1_macro": 0.7608,
+      "val_f1_macro": 0.7639,
       "test_f1_macro": 0.7714,
       "test_f1_macro_ci95": [
         0.7067,
         0.8301
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.7714,
       "test_f1_twitter": 0.8111,
       "test_f1_olid": 0.7013,
       "test_f1_unanimous": 0.7763,
       "test_f1_majority": 0.6154,
+      "train_time_s": 56.51,
       "latency_ms_per_1k": 3944.0,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
     {
       "rank_test": 5,
+      "model_type": "individual",
       "family": "D",
       "model": "GPT-6.1 Sol (OpenAI) · zero_shot",
       "val_f1_macro": 0.7387,
@@ -135,15 +330,20 @@
         0.6699,
         0.7996
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.7371,
       "test_f1_twitter": 0.6833,
       "test_f1_olid": 0.7631,
       "test_f1_unanimous": 0.7387,
       "test_f1_majority": 0.6154,
+      "train_time_s": 0.0,
       "latency_ms_per_1k": 2189930.6,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 2.1343
     },
     {
       "rank_test": 6,
+      "model_type": "individual",
       "family": "B",
       "model": "multilingual-E5 + Regressão Logística",
       "val_f1_macro": 0.7842,
@@ -152,15 +352,20 @@
         0.638,
         0.7714
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.7075,
       "test_f1_twitter": 0.7738,
       "test_f1_olid": 0.5938,
       "test_f1_unanimous": 0.6887,
       "test_f1_majority": 0.6923,
-      "latency_ms_per_1k": 5762.7,
+      "train_time_s": 3.21,
+      "latency_ms_per_1k": 5762.1,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
     {
       "rank_test": 7,
+      "model_type": "individual",
       "family": "A",
       "model": "NB-SVM + TF-IDF caracteres (3–5)",
       "val_f1_macro": 0.679,
@@ -169,15 +374,20 @@
         0.6267,
         0.7607
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.6963,
       "test_f1_twitter": 0.7333,
       "test_f1_olid": 0.6084,
       "test_f1_unanimous": 0.7036,
       "test_f1_majority": 0.5763,
-      "latency_ms_per_1k": 143.3,
+      "train_time_s": 0.13,
+      "latency_ms_per_1k": 120.1,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
     {
       "rank_test": 8,
+      "model_type": "individual",
       "family": "A",
       "model": "Regressão Logística + TF-IDF palavras + caracteres",
       "val_f1_macro": 0.662,
@@ -186,32 +396,64 @@
         0.6192,
         0.7547
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.6902,
       "test_f1_twitter": 0.7212,
       "test_f1_olid": 0.6084,
       "test_f1_unanimous": 0.7105,
       "test_f1_majority": 0.5385,
-      "latency_ms_per_1k": 192.6,
+      "train_time_s": 0.16,
+      "latency_ms_per_1k": 172.7,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
     {
       "rank_test": 9,
+      "model_type": "individual",
       "family": "B",
       "model": "SetFit (multilingual-E5)",
-      "val_f1_macro": 0.729,
+      "val_f1_macro": 0.7498,
       "test_f1_macro": 0.6885,
       "test_f1_macro_ci95": [
         0.6215,
         0.7553
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.6885,
       "test_f1_twitter": 0.7248,
       "test_f1_olid": 0.6142,
       "test_f1_unanimous": 0.657,
       "test_f1_majority": 0.6533,
+      "train_time_s": 56.83,
       "latency_ms_per_1k": 3447.7,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
     {
       "rank_test": null,
+      "model_type": "ensemble",
+      "family": "C",
+      "model": "Ensemble BERTimbau Large (3 seeds)",
+      "val_f1_macro": 0.8046,
+      "test_f1_macro": 0.85,
+      "test_f1_macro_ci95": [
+        0.7944,
+        0.8998
+      ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.85,
+      "test_f1_twitter": 0.851,
+      "test_f1_olid": 0.8228,
+      "test_f1_unanimous": 0.8436,
+      "test_f1_majority": 0.7562,
+      "train_time_s": 859.11,
+      "latency_ms_per_1k": 30746.1,
+      "n_inference_passes": 3,
+      "cost_usd_per_1k": 0.0
+    },
+    {
+      "rank_test": null,
+      "model_type": "reference",
       "family": "Ref",
       "model": "Atalho de Fonte (Twitter → 1, OLID-BR → 0)",
       "val_f1_macro": 0.669,
@@ -220,11 +462,15 @@
         0.5591,
         0.6994
       ],
+      "n_invalid": 0,
+      "test_f1_macro_valid_only": 0.6311,
       "test_f1_twitter": 0.3968,
       "test_f1_olid": 0.381,
       "test_f1_unanimous": 0.6444,
       "test_f1_majority": 0.2909,
+      "train_time_s": 0.0,
       "latency_ms_per_1k": 1.0,
+      "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     }
   ],

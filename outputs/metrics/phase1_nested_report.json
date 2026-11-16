@@ -1,0 +1,78 @@
+{
+  "phase": "Fase 1 — CV aninhada da Família A",
+  "protocol": {
+    "outer": "os mesmos 15 folds da CV 5 x 3 da Fase 0 (716 exemplos)",
+    "inner": "CV 3-fold no treino de cada fold externo, estratificada por classe x fonte e agrupada por quase-duplicatas",
+    "selection_inside_inner": "configuração de maior F1-macro médio interno por combinação (desempate: ROC-AUC e ordem da grade)",
+    "validation_split_used_for_selection": false,
+    "test_set_used": false,
+    "reference": "Varma & Simon (2006); Cawley & Talbot (2010)"
+  },
+  "original_cv_best_classic": {
+    "model": "NB-SVM + TF-IDF caracteres (3–5)",
+    "original_cv_f1_macro_mean": 0.7288,
+    "nested_cv_f1_macro_mean": 0.7244,
+    "nested_f1_macro_std": 0.028,
+    "optimism_gap": 0.0044,
+    "rank_nested": 1
+  },
+  "nested_best_combination": {
+    "model": "NB-SVM + TF-IDF caracteres (3–5)",
+    "nested_cv_f1_macro_mean": 0.7244,
+    "nested_f1_macro_std": 0.028,
+    "n_tied_with_best": 26
+  },
+  "full_procedure_estimate": {
+    "description": "combinação e hiperparâmetros escolhidos dentro de cada fold externo; estima o desempenho de 'rodar a Fase 1 e ficar com o vencedor'",
+    "f1_macro_mean": 0.7141,
+    "f1_macro_std": 0.0335,
+    "selection_counts": {
+      "NB-SVM + TF-IDF caracteres (3–5)": 9,
+      "Regressão Logística + TF-IDF caracteres (3–5)": 2,
+      "NB-SVM + TF-IDF palavras + caracteres": 1,
+      "Random Forest + TF-IDF palavras + caracteres": 1,
+      "Random Forest + TF-IDF caracteres (3–5)": 1,
+      "NB-SVM + BoW": 1
+    },
+    "naive_estimate_max_original_cv_mean": 0.7288,
+    "selection_optimism": 0.0147
+  },
+  "optimism_gap_across_26": {
+    "mean": -0.0022,
+    "median": -0.0002,
+    "min": -0.0469,
+    "max": 0.0125,
+    "n_significant_holm": 0
+  },
+  "spearman_rank_original_vs_nested": 0.8619,
+  "family_b_e5_logreg": {
+    "original_cv_f1_macro_mean": 0.7405,
+    "original_cv_f1_macro_std": 0.0326,
+    "nested_cv_f1_macro_mean": 0.7408,
+    "nested_cv_f1_macro_std": 0.0299,
+    "optimism_gap": -0.0002,
+    "gap_p_value_corrected_t": 0.9366,
+    "chosen_C_counts": {
+      "10.0": 13,
+      "100.0": 2
+    },
+    "val_selected_C": 10.0
+  },
+  "family_b_setfit": {
+    "n_outer_folds": 15,
+    "original_cv_f1_macro_mean": 0.7132,
+    "original_cv_f1_macro_std": 0.03,
+    "nested_cv_f1_macro_mean": 0.714,
+    "nested_cv_f1_macro_std": 0.0355,
+    "optimism_gap": -0.0008,
+    "gap_p_value_corrected_t": 0.9436,
+    "chosen_config_counts": {
+      "num_iterations=1, C=1.0": 4,
+      "num_iterations=2, C=10.0": 4,
+      "num_iterations=1, C=10.0": 4,
+      "num_iterations=2, C=1.0": 3
+    },
+    "val_selected_config": "num_iterations=2, C=10.0",
+    "n_outer_runs_reused_from_original_cv": 4
+  }
+}
