@@ -729,9 +729,11 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         LLM_MODELS,
         METRICS_DIR,
         PHASE1_REPORT_FILE,
+        PHASE1_RESULTS_FILE,
         PHASE2_REPORT_FILE,
         PHASE2_SEEDS_FILE,
         PHASE2_VAL_PREDICTIONS_FILE,
+        PHASE3_RESULTS_FILE,
         PHASE5_ERROR_ANALYSIS_FILE,
         PHASE5_ERROR_SUMMARY_FILE,
         PHASE5_EXPLAINABILITY_FILE,
@@ -885,26 +887,21 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
     # -------------------------------------------------------------------------
     # 5.1 Família A — Modelos Clássicos
     # -------------------------------------------------------------------------
-    classic_specs = [
-        (
-            "nbsvm_tfidf_char",
-            "nbsvm",
-            "tfidf_char",
-            {"beta": 1.0, "C": 10.0},
-            "NB-SVM + TF-IDF caracteres (3–5)",
-            float(p1_report["best_classic"]["val"]["f1_macro"]),
-            "Melhor modelo clássico (Fase 1: líder na validação e na CV 5x3)",
-        ),
-        (
-            "logreg_tfidf_word_char",
-            "logreg",
-            "tfidf_word_char",
-            {"C": 10.0},
-            "Regressão Logística + TF-IDF palavras + caracteres",
-            0.6620,
-            "Referência linear interpretável (palavras + caracteres)",
-        ),
-    ]
+    # Hiperparâmetros e F1 de validação lidos da Fase 1 (configuração escolhida na validação fixa),
+    # nunca digitados à mão: assim o teste avalia exatamente o que a Fase 1 selecionou.
+    p1_results = pd.read_csv(PHASE1_RESULTS_FILE)
+
+    def p1_spec(clf_name: str, rep_name: str) -> tuple[dict[str, Any], float, str]:
+        row = p1_results[(p1_results["classifier"] == clf_name) & (p1_results["representation"] == rep_name)].iloc[0]
+        return json.loads(row["params"]), float(row["val_f1_macro"]), str(row["model"])
+
+    classic_specs = []
+    for mkey, clf_name, rep_name, note in (
+        ("nbsvm_tfidf_char", "nbsvm", "tfidf_char", "Melhor modelo clássico (Fase 1: líder na validação, na CV 5x3 e na CV aninhada)"),
+        ("logreg_tfidf_word_char", "logreg", "tfidf_word_char", "Referência linear interpretável (palavras + caracteres)"),
+    ):
+        params, val_f1, label = p1_spec(clf_name, rep_name)
+        classic_specs.append((mkey, clf_name, rep_name, params, label, val_f1, f"{note}; {json.dumps(params)}"))
     for mkey, clf_name, rep_name, params, label, val_f1, note in classic_specs:
         if verbose:
             print(f"[Fase 5 · Família A] Avaliando {label} no teste (180)...")
@@ -944,7 +941,8 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         print("[Fase 5 · Família B] Avaliando multilingual-E5 + Regressão Logística no teste (180)...")
     X_tr_e5, tr_emb_s = extract_frozen_embeddings("e5_base", texts_train, ids=df_train[ID_COL].astype(str).tolist())
     X_te_e5, te_emb_s = extract_frozen_embeddings("e5_base", texts_test, ids=test_ids.tolist())
-    clf_e5 = LogisticRegression(C=10.0, max_iter=5000, random_state=SEED)
+    e5_c = float(p2_report["best_family_b"]["params"]["C"])
+    clf_e5 = LogisticRegression(C=e5_c, max_iter=5000, random_state=SEED)
     t0 = time.perf_counter()
     clf_e5.fit(X_tr_e5, y_train)
     fit_e5_s = time.perf_counter() - t0
@@ -960,18 +958,20 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         y_pred_arr=y_pred_e5,
         y_score_arr=y_prob_e5,
         score_kind="proba",
-        val_f1=float(p2_report["best_family_b"]["val_f1_macro_mean"]),
+        val_f1=float(p2_seed_row("e5_base")["val_f1_macro"]),
         train_time_s=float(p2_report["best_family_b"]["train_time_s_mean"]),
         latency_ms_per_1k=(te_emb_s + pred_e5_s) / len(y_test) * 1e6,
         cost_usd_per_1k=0.0,
-        notes="Melhor modelo da Família B (embeddings congelados + LR C=10)",
+        notes=f"Melhor modelo da Família B (embeddings congelados + LR C={e5_c:g})",
     )
 
     if verbose:
         print("[Fase 5 · Família B] Avaliando SetFit (multilingual-E5) no teste (180)...")
+    sf_params = json.loads(p2_seed_row("setfit_e5")["params"])
     if "setfit_test_seed42" not in phase5_cache:
         sf_out = fit_and_eval_setfit_single(
-            texts_train, y_train, texts_test, y_test, num_iterations=2, head_C=10.0, seed=SEED
+            texts_train, y_train, texts_test, y_test,
+            num_iterations=int(sf_params["num_iterations"]), head_C=float(sf_params["C"]), seed=SEED,
         )
         phase5_cache["setfit_test_seed42"] = {
             "y_pred": sf_out["y_pred"].tolist(),
@@ -993,7 +993,7 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         train_time_s=float(sf_cached["train_time_s"]),
         latency_ms_per_1k=float(sf_cached["latency_ms_per_1k"]),
         cost_usd_per_1k=0.0,
-        notes="SetFit (num_iterations=2, C=10, seed=42)",
+        notes=f"SetFit (num_iterations={sf_params['num_iterations']}, C={sf_params['C']:g}, seed=42)",
     )
 
     # -------------------------------------------------------------------------
@@ -1014,7 +1014,7 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         if cache_key not in phase5_cache:
             out_enc = _ensure_encoder_checkpoint_and_predict_test(
                 model_key="bertimbau_large",
-                learning_rate=2e-5,
+                learning_rate=float(json.loads(row_s2["params"])["learning_rate"]),
                 seed=int(seed),
                 target_best_epoch=target_epoch,
                 df_train=df_train,
@@ -1110,17 +1110,14 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
     )
 
     # 2. Encoders adicionais da Família C para contraste (BERTimbau Base e BERTabaporu, seed 42)
-    for mkey, mlabel, lr_val, note in (
-        ("bertimbau_base", "BERTimbau Base", 5e-5, "Encoder 110M de referência (lr=5e-5, seed=42)"),
-        (
-            "bertabaporu",
-            "BERTabaporu",
-            2e-5,
-            "Encoder pré-treinado em Twitter PT-BR — hipótese RQ1 (lr=2e-5, seed=42)",
-        ),
+    for mkey, mlabel, note in (
+        ("bertimbau_base", "BERTimbau Base", "Encoder 110M de referência"),
+        ("bertabaporu", "BERTabaporu", "Encoder pré-treinado em Twitter PT-BR — hipótese RQ1"),
     ):
         cache_key = f"encoder_test__{mkey}__seed_{SEED}"
         row_s2 = p2_seed_row(mkey)
+        lr_val = float(json.loads(row_s2["params"])["learning_rate"])  # escolhido na validação (Fase 2)
+        note = f"{note} (lr={lr_val:g}, seed={SEED})"
         val_f1_mean, tr_time_mean = float(row_s2["val_f1_macro"]), float(row_s2["train_time_s"])
         target_epoch = int(row_s2["best_epoch"])
         if cache_key not in phase5_cache:
@@ -1160,9 +1157,11 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
     # -------------------------------------------------------------------------
     examples = select_few_shot_examples(df_train)
     llm_test_specs = [
-        ("sabia", "few_shot", 0.8037, "Melhor modelo da Família D na validação (8 exemplos fixos por classe x fonte)"),
-        ("gpt", "zero_shot", 0.7387, "Melhor configuração OpenAI na validação (zero-shot)"),
+        ("sabia", "few_shot", "Melhor modelo da Família D na validação (8 exemplos fixos por classe x fonte)"),
+        ("gpt", "zero_shot", "Melhor configuração OpenAI na validação (zero-shot)"),
     ]
+    p3_results = pd.read_csv(PHASE3_RESULTS_FILE).set_index(["model_key", "setting"])
+    llm_test_specs = [(k, st, float(p3_results.loc[(k, st), "f1_macro"]), note) for k, st, note in llm_test_specs]
     for llm_key, setting, val_f1, note in llm_test_specs:
         if not has_credentials(llm_key):
             continue
@@ -1208,7 +1207,7 @@ def run_phase5_pipeline(verbose: bool = True) -> dict[str, Any]:
         y_pred_arr=y_pred_source_shortcut,
         y_score_arr=y_pred_source_shortcut.astype(float),
         score_kind="rule",
-        val_f1=0.6690,
+        val_f1=compute_metrics(df_val[LABEL_COL].to_numpy(dtype=int), (df_val[SOURCE_COL].astype(str).to_numpy() == "twitter").astype(int))["f1_macro"],
         train_time_s=0.0,
         latency_ms_per_1k=1.0,
         cost_usd_per_1k=0.0,

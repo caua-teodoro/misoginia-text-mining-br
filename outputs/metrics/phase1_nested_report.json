@@ -39,12 +39,12 @@
   },
   "optimism_gap_across_26": {
     "mean": -0.0022,
-    "median": -0.0002,
+    "median": -0.0004,
     "min": -0.0469,
     "max": 0.0125,
     "n_significant_holm": 0
   },
-  "spearman_rank_original_vs_nested": 0.8619,
+  "spearman_rank_original_vs_nested": 0.8612,
   "family_b_e5_logreg": {
     "original_cv_f1_macro_mean": 0.7405,
     "original_cv_f1_macro_std": 0.0326,

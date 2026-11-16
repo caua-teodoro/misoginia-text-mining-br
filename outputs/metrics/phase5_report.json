@@ -200,8 +200,8 @@
         0.7607
       ],
       "test_roc_auc": 0.753,
-      "train_time_s": 0.13,
-      "latency_ms_per_1k": 120.1,
+      "train_time_s": 0.26,
+      "latency_ms_per_1k": 209.5,
       "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0,
       "selected_on_test": false
@@ -359,7 +359,7 @@
       "test_f1_unanimous": 0.6887,
       "test_f1_majority": 0.6923,
       "train_time_s": 3.21,
-      "latency_ms_per_1k": 5762.1,
+      "latency_ms_per_1k": 5765.4,
       "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
@@ -380,8 +380,8 @@
       "test_f1_olid": 0.6084,
       "test_f1_unanimous": 0.7036,
       "test_f1_majority": 0.5763,
-      "train_time_s": 0.13,
-      "latency_ms_per_1k": 120.1,
+      "train_time_s": 0.26,
+      "latency_ms_per_1k": 209.5,
       "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },
@@ -390,20 +390,20 @@
       "model_type": "individual",
       "family": "A",
       "model": "Regressão Logística + TF-IDF palavras + caracteres",
-      "val_f1_macro": 0.662,
-      "test_f1_macro": 0.6902,
+      "val_f1_macro": 0.656,
+      "test_f1_macro": 0.6926,
       "test_f1_macro_ci95": [
-        0.6192,
-        0.7547
+        0.6229,
+        0.7584
       ],
       "n_invalid": 0,
-      "test_f1_macro_valid_only": 0.6902,
-      "test_f1_twitter": 0.7212,
-      "test_f1_olid": 0.6084,
-      "test_f1_unanimous": 0.7105,
+      "test_f1_macro_valid_only": 0.6926,
+      "test_f1_twitter": 0.7246,
+      "test_f1_olid": 0.6018,
+      "test_f1_unanimous": 0.7088,
       "test_f1_majority": 0.5385,
-      "train_time_s": 0.16,
-      "latency_ms_per_1k": 172.7,
+      "train_time_s": 0.27,
+      "latency_ms_per_1k": 285.5,
       "n_inference_passes": 1,
       "cost_usd_per_1k": 0.0
     },

@@ -189,6 +189,23 @@ class TestPhase5Outputs(unittest.TestCase):
         post_hoc = self.pairwise[self.pairwise["comparison_group"] == "test_leader_vs_all"]
         self.assertTrue(post_hoc["analysis"].str.startswith("exploratória").all())
 
+    def test_val_scores_match_previous_phases(self):
+        """O teste avalia exatamente as configurações escolhidas na validação (nada digitado à mão)."""
+        from src.config import PHASE1_RESULTS_FILE, PHASE2_SEEDS_FILE, PHASE3_RESULTS_FILE
+
+        res = self.results.set_index("model_key")
+        p1 = pd.read_csv(PHASE1_RESULTS_FILE).set_index(["classifier", "representation"])
+        for key, combo in (("nbsvm_tfidf_char", ("nbsvm", "tfidf_char")), ("logreg_tfidf_word_char", ("logreg", "tfidf_word_char"))):
+            self.assertAlmostEqual(res.loc[key, "val_f1_macro"], p1.loc[combo, "val_f1_macro"], places=5)
+            self.assertIn(p1.loc[combo, "params"], res.loc[key, "notes"])
+        p2 = pd.read_csv(PHASE2_SEEDS_FILE)
+        p2 = p2[p2["seed"] == 42].set_index("model_key")
+        for key in ("e5_base", "setfit_e5", "bertimbau_large", "bertimbau_base", "bertabaporu"):
+            self.assertAlmostEqual(res.loc[key, "val_f1_macro"], p2.loc[key, "val_f1_macro"], places=5)
+        p3 = pd.read_csv(PHASE3_RESULTS_FILE).set_index(["model_key", "setting"])
+        for key, combo in (("sabia_few_shot", ("sabia", "few_shot")), ("gpt_zero_shot", ("gpt", "zero_shot"))):
+            self.assertAlmostEqual(res.loc[key, "val_f1_macro"], p3.loc[combo, "f1_macro"], places=5)
+
     def test_selection_flags(self):
         ms = self.report["model_selection"]
         self.assertTrue(ms["test_leader_individual"]["selected_on_test"])

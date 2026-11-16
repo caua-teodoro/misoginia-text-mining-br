@@ -1,12 +1,12 @@
 {
   "phase": "Fase 1 — Clássicos (Família A)",
   "environment": {
-    "python": "3.13.9",
-    "scikit-learn": "1.7.2",
+    "python": "3.14.7",
+    "scikit-learn": "1.9.1",
     "lightgbm": "4.7.0",
-    "numpy": "2.3.5",
-    "scipy": "1.16.3",
-    "pandas": "2.3.3"
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1"
   },
   "protocol": {
     "n_combinations": 26,
@@ -55,8 +55,8 @@
       "olid": 0.6793
     },
     "rank_val": 1,
-    "train_time_s": 0.254,
-    "latency_ms_per_1k": 209.15
+    "train_time_s": 0.1515,
+    "latency_ms_per_1k": 135.62
   },
   "best_on_validation": {
     "model": "NB-SVM + TF-IDF caracteres (3–5)",
@@ -70,8 +70,8 @@
       "NB-SVM + TF-IDF caracteres (3–5)",
       "NB-SVM + TF-IDF palavras + caracteres",
       "Regressão Logística + TF-IDF caracteres (3–5)",
-      "Random Forest + TF-IDF palavras + caracteres",
       "Random Forest + TF-IDF caracteres (3–5)",
+      "Random Forest + TF-IDF palavras + caracteres",
       "Regressão Logística + TF-IDF palavras + caracteres",
       "MultinomialNB + TF-IDF palavras + caracteres",
       "LinearSVC + TF-IDF palavras + caracteres",
