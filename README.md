@@ -78,7 +78,7 @@ HurtLex-PT e lematização no melhor clássico; `BGE-M3`; `Albertina 900M`, `XLM
 * **Escolha do modelo no teste.** O líder no teste (`BERTabaporu`, `0,827`) foi escolhido olhando o próprio teste e seu F1 é otimista; ele não se distingue estatisticamente do `Sabiá S5 · few_shot`, do `BERTimbau Large`, do `BERTimbau Base` nem do `GPT-6.1 Sol`. A escolha a priori, só pela validação, seria o `Sabiá S5 · few_shot` (`0,811` no teste). Ver `model_selection` em `phase5_report.json`.
 * **Tamanho do teste.** Com 180 exemplos, diferenças menores que cerca de 6 pontos de F1-macro não são distinguíveis.
 * **Ruído de rótulo.** Na leitura dos erros, 16 dos 66 textos têm rótulo que parece discutível; parte dos "erros" dos melhores modelos pode ser divergência de anotação.
-
+* **Maiúsculas e marcadores como pista da fonte.** Os clássicos recebem o texto em minúsculas, mas os encoders que diferenciam maiúsculas (`BERTimbau`, `Albertina`, `XLM-RoBERTa`, E5) recebem o texto original. No Twitter o marcador de usuário é sempre `USER` e nenhum texto tem outra maiúscula; no OLID-BR predomina `user` e 12,7% dos textos têm maiúsculas fora dos marcadores. Esses modelos podem usar a grafia para inferir a fonte, que está associada à classe; padronizar só os marcadores não bastaria, e o texto não foi posto em minúsculas para eles. O `BERTabaporu` (*uncased*) não vê maiúsculas, mas todos os modelos podem usar o vocabulário dos marcadores (`url`, `rt user`, `user user`), que prevê a fonte com F1-macro de `0,821` mesmo em minúsculas.
 ---
 
 ## Estrutura do Repositório
