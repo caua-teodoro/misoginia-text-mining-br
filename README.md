@@ -64,6 +64,11 @@ A lista acima descreve o **plano** do projeto. O que foi de fato executado, o qu
 | Fase 5 — Ensemble | Reportado à parte o *ensemble* das 3 seeds do `BERTimbau Large` (o que a Fase 4 faria); fora do ranking, com custo e latência somados | O ranking compara só modelos individuais (seed 42) |
 | Fase 5 — Erros (RQ2) | Triagem por palavras-chave + **pré-codificação por leitura feita por IA (Claude)** das 66 instâncias erradas | **Falta a revisão humana** (coluna `human_review` de `phase5_error_manual_coding.csv`) |
 
+### Complementar (código pronto, ainda não executada)
+| Etapa | O que faz | Onde |
+|---|---|---|
+| Fase 6 | Avalia, como candidatos extras no mesmo protocolo (572 → 144 → 180), a configuração dos modelos aplicados à base própria: `BERTabaporu` e `BERTimbau Large` com texto em minúsculas e sem `url`, **4 épocas fixas** (sem *early stopping*) e *ensemble* das 3 seeds. Inclui a ablação do *ensemble* do `BERTabaporu` com a receita original. Compara com as linhas da Fase 5 por bootstrap pareado + McNemar (Holm), tudo **exploratório**: o teste já foi usado na Fase 5 e não se reabre a escolha | `src/application_recipe.py` |
+
 ### Omitidas (núcleo do plano)
 * **Fase 4 completa — fora do escopo por decisão do projeto (não será executada).** TAPT do melhor encoder na base não rotulada própria e *ensemble* dos 2 melhores modelos. O único *ensemble* reportado é o das 3 seeds do `BERTimbau Large`, à parte e fora do ranking (Fase 5).
 * **Terceiro LLM** da Família D.
@@ -108,6 +113,7 @@ misoginia-text-mining-br/
 │   ├── llm.py                           # Prompt, exemplos, chamadas de API com cache e registro de custo
 │   ├── evaluate.py                      # Métricas, bootstrap, McNemar, Holm, resultados por subgrupo, Fase 5
 │   ├── error_coding.py                  # Codificação por leitura dos erros da Fase 5 (pré-codificação, a revisar)
+│   ├── application_recipe.py            # Fase 6 (complementar): receita dos modelos aplicados à base própria
 │   └── reproducibility.py               # Manifesto: versões, hashes dos dados, checkpoints e respostas dos LLMs
 │
 ├── tests/
@@ -169,6 +175,9 @@ python -m src.llm --run    # executa as chamadas dos modelos com chave configura
 python -m src.evaluate
 python -m src.error_coding     # tabela da codificação por leitura dos erros
 
+# Fase 6 (complementar)
+python -m src.application_recipe
+
 # Reprodutibilidade — manifesto (versões, hashes) e testes automatizados
 python -m src.reproducibility
 python -m unittest discover -s tests -v
@@ -191,6 +200,8 @@ saida = predict_with_saved_encoder(ENCODER_CHECKPOINTS_DIR / "bertimbau_large" /
 A Fase 3 precisa das chaves de API em um arquivo `.env` na raiz (copie `.env.example`); modelos sem chave são ignorados. Os modelos, preços e a quantidade de exemplos do few-shot ficam em `LLM_MODELS` e nas constantes `LLM_*` de `src/config.py`. Sem `--run`, o comando grava apenas o prompt e os exemplos (`outputs/llm_responses/phase3_prompts.json`) e a estimativa de custo (`outputs/metrics/phase3_cost_estimate.csv`). Com `--run`, cada resposta é gravada em `outputs/llm_responses/` assim que chega, então a execução pode ser interrompida e retomada sem repetir chamadas; ao final saem `phase3_results.csv` (métricas, respostas inválidas, custo por 1.000 textos e latência), `phase3_report.json` e as predições de validação.
 
 A Fase 5 avalia os finalistas das Famílias A–D uma única vez no conjunto de teste (`data/splits/test.csv`, 180 exemplos) e grava em `outputs/metrics/` as tabelas `phase5_test_results.csv`, `phase5_test_seeds_runs.csv`, `phase5_pairwise_tests.csv` (bootstrap pareado e McNemar com correção de Holm), `phase5_test_subgroups.csv`, `phase5_error_analysis.csv`, `phase5_error_summary.csv`, `phase5_explainability_terms.csv` e `phase5_report.json`; as predições de teste ficam em `outputs/predictions/phase5_test_predictions.csv` e os gráficos finais em `outputs/figures/phase5_*.png`. Na tabela de resultados, a coluna `model_type` separa modelos individuais (os únicos com `rank_test`), o *ensemble* (treino e latência somados, `n_inference_passes = 3`) e a regra de referência; nas predições, respostas inválidas dos LLMs têm `y_pred` vazio e `valid = False` (`y_pred_scored` é a versão usada nas métricas, em que contam como erro). Em `phase5_pairwise_tests.csv`, a coluna `analysis` indica se a comparação é confirmatória (campeões de família definidos antes do teste) ou exploratória (líder escolhido no teste). A codificação dos erros por leitura fica em `phase5_error_manual_coding.csv` e `phase5_error_manual_coding_summary.csv`.
+
+A Fase 6 (complementar, `python -m src.application_recipe`) não altera nenhum arquivo das fases anteriores. Ela grava em `outputs/metrics/` `phase6_app_recipe_results.csv` (*ensembles* da receita de aplicação lado a lado com `BERTabaporu`, `BERTimbau Large` e o *ensemble* da Fase 5, coluna `origem`), `phase6_app_recipe_seeds.csv` (validação e teste por seed), `phase6_app_recipe_pairwise.csv` (comparações exploratórias, Holm dentro do grupo), `phase6_app_recipe_report.json` (receita e ressalvas) e o cache `phase6_runs_cache.json`; as predições ficam em `outputs/predictions/phase6_app_recipe_test_predictions.csv` e os pesos em `models/encoders_aplicacao/` (fora do Git). Ressalvas: o teste já foi usado na Fase 5; as 4 épocas vêm da melhor época na validação da Fase 2, então o F1 de validação destes candidatos é levemente otimista; os modelos aplicados à base própria treinam com os 896 textos, e os daqui com 572.
 
 A CV aninhada (`python -m src.nested_cv`) grava `phase1_nested_results.csv` (CV original × aninhada por combinação, otimismo e estabilidade dos hiperparâmetros), `phase1_nested_cv_folds.csv`, `phase1_nested_inner_scores.csv`, `phase1_nested_full_procedure.csv` (combinação escolhida em cada fold externo), `phase1_nested_report.json` (inclui o resumo do SetFit em `family_b_setfit`), `phase2_family_b_nested_cv.csv` (E5), `phase2_setfit_nested_cv.csv` e `phase2_setfit_nested_inner_scores.csv` (SetFit; cache por fold em `outputs/metrics/phase2_setfit_nested_cache/`). Os folds externos concluídos ficam em `outputs/metrics/phase1_nested_cache/`.
 

@@ -382,6 +382,27 @@ PHASE5_EXPLAINABILITY_FILE = METRICS_DIR / "phase5_explainability_terms.csv"
 PHASE5_REPORT_FILE = METRICS_DIR / "phase5_report.json"
 PHASE5_TEST_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase5_test_predictions.csv"
 
+# =============================================================================
+# 9. Receita de Aplicação no Protocolo do MISO-BR (Fase 6, complementar)
+# =============================================================================
+# Configuração dos modelos aplicados à base própria:
+# receita da Fase 2 com texto em minúsculas e sem `url`, 4 épocas fixas (mediana da melhor época
+# na Fase 2) e ensemble das 3 seeds. Avaliada aqui como candidato extra (572 -> 144 -> 180)
+APP_RECIPE_EPOCHS = 4
+APP_RECIPE_LR = 2e-5
+APP_RECIPE_CANDIDATES = {
+    "bertabaporu_app": {"base": "bertabaporu", "label": "BERTabaporu · receita de aplicação"},
+    "bertimbau_large_app": {"base": "bertimbau_large", "label": "BERTimbau Large · receita de aplicação (minúsculas)"},
+}
+APP_RECIPE_CHECKPOINTS_DIR = ROOT_DIR / "models" / "encoders_aplicacao"
+
+PHASE6_RESULTS_FILE = METRICS_DIR / "phase6_app_recipe_results.csv"
+PHASE6_SEEDS_FILE = METRICS_DIR / "phase6_app_recipe_seeds.csv"
+PHASE6_PAIRWISE_FILE = METRICS_DIR / "phase6_app_recipe_pairwise.csv"
+PHASE6_REPORT_FILE = METRICS_DIR / "phase6_app_recipe_report.json"
+PHASE6_CACHE_FILE = METRICS_DIR / "phase6_runs_cache.json"
+PHASE6_TEST_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase6_app_recipe_test_predictions.csv"
+
 
 def ensure_directories() -> None:
     """Garante que toda a árvore de diretórios do projeto exista."""

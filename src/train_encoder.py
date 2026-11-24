@@ -1041,17 +1041,25 @@ def fine_tune_single_encoder(
     max_length: int = ENCODER_MAX_LENGTH,
     save_dir: Path | None = None,
     stop_at_epoch: int | None = None,
+    fixed_epochs: int | None = None,
 ) -> dict[str, Any]:
     """
     Ajusta um encoder Transformer para classificação binária no treino (572) com
     early stopping na validação (144) monitorando `val_f1_macro` (até `max_epochs` épocas).
     As métricas e predições retornadas são as da época de maior `val_f1_macro`.
 
+    Com `fixed_epochs`, não há early stopping: treina exatamente
+    `fixed_epochs` épocas (o escalonamento de LR continua planejado para `max_epochs`) e as
+    métricas, predições e pesos retornados são os do fim da última época. A validação é só medida.
+
     Se `save_dir` for informado, os pesos dessa melhor época são guardados (cópia em CPU a
     cada melhora) e gravados em `save_dir` ao final, com o tokenizer, para uso posterior com
     `predict_with_saved_encoder` (ensemble da Fase 4 e avaliação no teste da Fase 5).
     Sem `save_dir`, nenhum peso é guardado.
     """
+    if fixed_epochs is not None and not 1 <= fixed_epochs <= max_epochs:
+        raise ValueError(f"fixed_epochs={fixed_epochs} precisa estar entre 1 e max_epochs={max_epochs}")
+
     set_all_seeds(seed)
     device = get_device()
     use_amp, amp_dtype, use_scaler = get_amp_config(device)
@@ -1180,6 +1188,15 @@ def fine_tune_single_encoder(
             }
         )
 
+        if fixed_epochs is not None:
+            # Sem early stopping: o resultado é sempre o da época atual (a última, ao sair)
+            best_f1, best_loss, best_epoch, best_eval_out = cur_f1, cur_loss, epoch, eval_out
+            if epoch >= fixed_epochs:
+                if save_dir is not None:
+                    best_state = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
+                break
+            continue
+
         improved = (cur_f1 > best_f1 + 1e-6) or (
             math.isclose(cur_f1, best_f1, abs_tol=1e-6) and cur_loss < best_loss
         )
@@ -1217,6 +1234,7 @@ def fine_tune_single_encoder(
                     "seed": seed,
                     "learning_rate": learning_rate,
                     "best_epoch": best_epoch,
+                    "fixed_epochs": fixed_epochs,
                     "val_f1_macro": best_eval_out["metrics"]["f1_macro"],
                     "max_length": max_length,
                 },

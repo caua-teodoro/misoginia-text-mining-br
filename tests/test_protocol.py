@@ -246,6 +246,24 @@ class TestErrorCoding(unittest.TestCase):
         self.assertTrue(set(coding["style"]) <= {"explícito", "sutil"})
 
 
+class TestApplicationRecipe(unittest.TestCase):
+    def test_text_matches_application_format(self):
+        # Mesmo formato de `misobr_to_model_text`
+        from src.application_recipe import to_application_text
+
+        self.assertEqual(to_application_text("USER Que MULHER url burra URL"), "user que mulher burra")
+        self.assertEqual(to_application_text("urls e curl ficam"), "urls e curl ficam")
+
+    def test_fixed_epochs_out_of_range_is_rejected(self):
+        try:
+            from src.train_encoder import fine_tune_single_encoder
+        except ImportError as exc:  # torch/transformers ausentes
+            self.skipTest(str(exc))
+        with self.assertRaises(ValueError):  # recusa antes de carregar qualquer modelo
+            fine_tune_single_encoder("modelo-inexistente", [], np.array([]), [], np.array([]),
+                                     learning_rate=2e-5, max_epochs=10, fixed_epochs=11)
+
+
 @unittest.skipUnless((ROOT / "outputs" / "reproducibility_manifest.json").exists(), "manifesto ainda não gerado")
 class TestManifest(unittest.TestCase):
     def test_splits_unchanged_since_manifest(self):
