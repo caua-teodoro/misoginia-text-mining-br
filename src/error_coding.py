@@ -7,10 +7,13 @@ analisados na Fase 5 (`phase5_error_analysis.csv`), um registro por texto (o mes
 ter sido errado por mais de um modelo).
 
 IMPORTANTE — autoria e revisão: a codificação abaixo foi feita pelo assistente de IA Claude
-(Opus 5.5) a partir da leitura integral de cada texto, como PRÉ-CODIFICAÇÃO. Ela precisa ser
-revisada por uma pessoa (de preferência duas, com cálculo de concordância) antes de ser usada
-como análise qualitativa da dissertação. A coluna `human_review` fica vazia até essa revisão:
-preencha com `ok` ou com a categoria corrigida.
+(Opus 5.5) a partir da leitura integral de cada texto, como PRÉ-CODIFICAÇÃO, e depois revisada
+pela equipe antes de ser usada como análise qualitativa. A coluna `human_review` guarda essa revisão (`ok` ou a
+categoria corrigida) e é preservada quando o arquivo é regerado: o valor já gravado em
+`phase5_error_manual_coding.csv` é relido por `id`.
+
+Estado: os 66 textos foram revisados pela equipe, que confirmou a pré-codificação em todos
+(`human_review = ok`).
 
 Livro de códigos
 ----------------
@@ -45,7 +48,7 @@ from src.config import METRICS_DIR, PHASE5_ERROR_ANALYSIS_FILE
 
 PHASE5_ERROR_CODING_FILE = METRICS_DIR / "phase5_error_manual_coding.csv"
 PHASE5_ERROR_CODING_SUMMARY_FILE = METRICS_DIR / "phase5_error_manual_coding_summary.csv"
-CODER = "Claude Opus 5.5 (pré-codificação por leitura; requer revisão humana)"
+CODER = "Claude Opus 5.5 (pré-codificação por leitura; revisão humana em human_review)"
 
 SEX = "Sexualização / assédio / insulto moralista"
 DESQ = "Desqualificação intelectual / psicológica / aparência"
@@ -156,8 +159,18 @@ def build_manual_coding() -> pd.DataFrame:
     out = per_text.merge(codes, on="key", how="left").drop(columns="key")
     out.insert(1, "error_kind", out["y_true"].map({1: "FN", 0: "FP"}))
     out["coded_by"] = CODER
-    out["human_review"] = ""
+    out["human_review"] = _existing_human_review(out["id"])
     return out.sort_values(["error_kind", "category", "id"]).reset_index(drop=True)
+
+
+def _existing_human_review(ids: pd.Series) -> pd.Series:
+    """Relê a revisão humana já gravada, para que regerar o arquivo não a apague."""
+    if not PHASE5_ERROR_CODING_FILE.exists():
+        return pd.Series("", index=ids.index)
+    prev = pd.read_csv(PHASE5_ERROR_CODING_FILE, dtype=str, keep_default_na=False)
+    if "human_review" not in prev:
+        return pd.Series("", index=ids.index)
+    return ids.map(prev.set_index("id")["human_review"]).fillna("")
 
 
 def summarize_manual_coding(coding: pd.DataFrame) -> pd.DataFrame:
