@@ -64,10 +64,23 @@ A lista acima descreve o **plano** do projeto. O que foi de fato executado, o qu
 | Fase 5 — Ensemble | Reportado à parte o *ensemble* das 3 seeds do `BERTimbau Large` (o que a Fase 4 faria); fora do ranking, com custo e latência somados | O ranking compara só modelos individuais (seed 42) |
 | Fase 5 — Erros (RQ2) | Triagem por palavras-chave + **pré-codificação por leitura feita por IA (Claude)** das 66 instâncias erradas | **Falta a revisão humana** (coluna `human_review` de `phase5_error_manual_coding.csv`) |
 
-### Complementar (código pronto, ainda não executada)
+### Complementar (executada)
 | Etapa | O que faz | Onde |
 |---|---|---|
-| Fase 6 | Avalia, como candidatos extras no mesmo protocolo (572 → 144 → 180), a configuração dos modelos aplicados à base própria: `BERTabaporu` e `BERTimbau Large` com texto em minúsculas e sem `url`, **4 épocas fixas** (sem *early stopping*) e *ensemble* das 3 seeds. Inclui a ablação do *ensemble* do `BERTabaporu` com a receita original. Compara com as linhas da Fase 5 por bootstrap pareado + McNemar (Holm), tudo **exploratório**: o teste já foi usado na Fase 5 e não se reabre a escolha | `src/application_recipe.py` |
+| Fase 6 | Avalia, como candidatos extras no mesmo protocolo (572 → 144 → 180), a configuração dos modelos aplicados à base própria: `BERTabaporu` e `BERTimbau Large` com texto em minúsculas e sem `url`, **4 épocas fixas** (sem *early stopping*) e *ensemble* das 3 seeds. Inclui a ablação do *ensemble* do `BERTabaporu` com a receita original. Compara com as linhas da Fase 5 por bootstrap pareado + McNemar (Holm), tudo **exploratório**: o teste já foi usado na Fase 5 e não se reabre a escolha | `src/application_recipe.py`, `outputs/metrics/phase6_*` |
+
+Resultados da Fase 6 no teste (180), todos **exploratórios**. *Ensemble* = média das probabilidades das 3 seeds, limiar 0,5:
+
+| Modelo | Origem | F1-macro val. | F1-macro teste (IC 95%) | Média ± dp entre seeds (teste) |
+|---|---|---|---|---|
+| `BERTimbau Large` · receita de aplicação (minúsculas) | Fase 6 | 0,769 | 0,827 (0,769–0,878) | 0,807 ± 0,018 |
+| `BERTabaporu` · receita de aplicação | Fase 6 | 0,750 | 0,811 (0,751–0,866) | 0,805 ± 0,030 |
+| `BERTabaporu` · 3 seeds, receita original (ablação) | Fase 6 | 0,750 | 0,811 (0,750–0,866) | 0,816 ± 0,014 |
+| `Ensemble BERTimbau Large` (3 seeds, texto original) | Fase 5 | 0,805 | 0,850 (0,794–0,900) | — |
+| `BERTabaporu` (seed 42) | Fase 5 | 0,742 | 0,827 (0,768–0,878) | — |
+| `BERTimbau Large` (seed 42) | Fase 5 | 0,776 | 0,805 (0,744–0,861) | — |
+
+Nenhuma das 5 comparações pareadas é significativa (bootstrap pareado e McNemar, Holm: p = 1,0 em todas). As diferenças vão de −2,3 a +1,6 pontos, bem abaixo dos ~6 pontos que o teste de 180 consegue separar. Na prática, a receita de aplicação rende o mesmo que a receita original. O texto em minúsculas e sem `url`, que tira a pista de maiúsculas da fonte, não custou desempenho que se possa detectar. O *ensemble* do `BERTabaporu` não superou a seed 42, que foi a melhor das três nesse teste. Para a ablação, as seeds 100 e 2024 do `BERTabaporu` com a receita original foram treinadas agora, na GPU local, até a melhor época da Fase 2. Como o *fine-tuning* em GPU não é determinístico, esses pesos não são idênticos a um eventual treino anterior; os hashes estão no manifesto.
 
 ### Omitidas (núcleo do plano)
 * **Fase 4 completa — fora do escopo por decisão do projeto (não será executada).** TAPT do melhor encoder na base não rotulada própria e *ensemble* dos 2 melhores modelos. O único *ensemble* reportado é o das 3 seeds do `BERTimbau Large`, à parte e fora do ranking (Fase 5).
@@ -136,7 +149,7 @@ misoginia-text-mining-br/
 ### 1. Configuração do Ambiente
 ```bash
 # Clonar o repositório
-git clone https://github.com/seu-usuario/misoginia-text-mining-br.git
+git clone https://github.com/caua-teodoro/misoginia-text-mining-br.git
 cd misoginia-text-mining-br
 
 # Criar e ativar ambiente virtual
@@ -185,7 +198,7 @@ python -m unittest discover -s tests -v
 
 A Fase 1 grava em `outputs/metrics/` as tabelas `phase1_results.csv` (uma linha por combinação), `phase1_val_grid.csv` (todas as configurações avaliadas na validação), `phase1_cv_folds.csv` (métricas por fold) e `phase1_report.json` (melhor clássico e ambiente); em `outputs/predictions/`, as predições de validação e fora-do-fold; e em `outputs/figures/`, o mapa de calor e o ranking da grade. O conjunto de teste não é lido antes da Fase 5.
 
-A Fase 2 grava `phase2_results.csv` (média ± desvio entre seeds e tempo de treino), `phase2_seeds_runs.csv` (uma linha por execução), `phase2_lr_search.csv` (busca de hiperparâmetros na validação), `phase2_family_b_cv_folds.csv` (CV 5 x 3 da Família B) e `phase2_report.json`; as predições de validação e fora-do-fold ficam em `outputs/predictions/`. As execuções já concluídas ficam em um cache local (`outputs/metrics/phase2_runs_cache.json`, fora do Git), então uma nova chamada só treina o que falta.
+A Fase 2 grava `phase2_results.csv` (média ± desvio entre seeds e tempo de treino), `phase2_seeds_runs.csv` (uma linha por execução), `phase2_lr_search.csv` (busca de hiperparâmetros na validação), `phase2_family_b_cv_folds.csv` (CV 5 x 3 da Família B) e `phase2_report.json`; as predições de validação e fora-do-fold ficam em `outputs/predictions/`. As execuções já concluídas ficam em um cache local (`outputs/metrics/phase2_runs_cache.json`, versionado), então uma nova chamada só treina o que falta.
 
 Os pesos dos encoders não são gravados por padrão. Para guardar o checkpoint da melhor época de cada modelo e seed (necessário para a avaliação no teste da Fase 5), informe o diretório de checkpoints:
 
@@ -201,7 +214,7 @@ A Fase 3 precisa das chaves de API em um arquivo `.env` na raiz (copie `.env.exa
 
 A Fase 5 avalia os finalistas das Famílias A–D uma única vez no conjunto de teste (`data/splits/test.csv`, 180 exemplos) e grava em `outputs/metrics/` as tabelas `phase5_test_results.csv`, `phase5_test_seeds_runs.csv`, `phase5_pairwise_tests.csv` (bootstrap pareado e McNemar com correção de Holm), `phase5_test_subgroups.csv`, `phase5_error_analysis.csv`, `phase5_error_summary.csv`, `phase5_explainability_terms.csv` e `phase5_report.json`; as predições de teste ficam em `outputs/predictions/phase5_test_predictions.csv` e os gráficos finais em `outputs/figures/phase5_*.png`. Na tabela de resultados, a coluna `model_type` separa modelos individuais (os únicos com `rank_test`), o *ensemble* (treino e latência somados, `n_inference_passes = 3`) e a regra de referência; nas predições, respostas inválidas dos LLMs têm `y_pred` vazio e `valid = False` (`y_pred_scored` é a versão usada nas métricas, em que contam como erro). Em `phase5_pairwise_tests.csv`, a coluna `analysis` indica se a comparação é confirmatória (campeões de família definidos antes do teste) ou exploratória (líder escolhido no teste). A codificação dos erros por leitura fica em `phase5_error_manual_coding.csv` e `phase5_error_manual_coding_summary.csv`.
 
-A Fase 6 (complementar, `python -m src.application_recipe`) não altera nenhum arquivo das fases anteriores. Ela grava em `outputs/metrics/` `phase6_app_recipe_results.csv` (*ensembles* da receita de aplicação lado a lado com `BERTabaporu`, `BERTimbau Large` e o *ensemble* da Fase 5, coluna `origem`), `phase6_app_recipe_seeds.csv` (validação e teste por seed), `phase6_app_recipe_pairwise.csv` (comparações exploratórias, Holm dentro do grupo), `phase6_app_recipe_report.json` (receita e ressalvas) e o cache `phase6_runs_cache.json`; as predições ficam em `outputs/predictions/phase6_app_recipe_test_predictions.csv` e os pesos em `models/encoders_aplicacao/` (fora do Git). Ressalvas: o teste já foi usado na Fase 5; as 4 épocas vêm da melhor época na validação da Fase 2, então o F1 de validação destes candidatos é levemente otimista; os modelos aplicados à base própria treinam com os 896 textos, e os daqui com 572.
+A Fase 6 (complementar, `python -m src.application_recipe`) não altera nenhum arquivo das fases anteriores. Ela grava em `outputs/metrics/` `phase6_app_recipe_results.csv` (*ensembles* da receita de aplicação lado a lado com `BERTabaporu`, `BERTimbau Large` e o *ensemble* da Fase 5, coluna `origem`), `phase6_app_recipe_seeds.csv` (validação e teste por seed), `phase6_app_recipe_pairwise.csv` (comparações exploratórias, Holm dentro do grupo), `phase6_app_recipe_report.json` (receita e ressalvas) e o cache `phase6_runs_cache.json`; as predições ficam em `outputs/predictions/phase6_app_recipe_test_predictions.csv` e os pesos em `models/encoders_aplicacao/` (fora do Git; hashes em `app_recipe_checkpoints` no manifesto de reprodutibilidade). Ressalvas: o teste já foi usado na Fase 5; as 4 épocas vêm da melhor época na validação da Fase 2, então o F1 de validação destes candidatos é levemente otimista; os modelos aplicados à base própria treinam com os 896 textos, e os daqui com 572.
 
 A CV aninhada (`python -m src.nested_cv`) grava `phase1_nested_results.csv` (CV original × aninhada por combinação, otimismo e estabilidade dos hiperparâmetros), `phase1_nested_cv_folds.csv`, `phase1_nested_inner_scores.csv`, `phase1_nested_full_procedure.csv` (combinação escolhida em cada fold externo), `phase1_nested_report.json` (inclui o resumo do SetFit em `family_b_setfit`), `phase2_family_b_nested_cv.csv` (E5), `phase2_setfit_nested_cv.csv` e `phase2_setfit_nested_inner_scores.csv` (SetFit; cache por fold em `outputs/metrics/phase2_setfit_nested_cache/`). Os folds externos concluídos ficam em `outputs/metrics/phase1_nested_cache/`.
 

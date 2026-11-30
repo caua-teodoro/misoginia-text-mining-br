@@ -1,0 +1,541 @@
+model_key,model,id,y_true,y_pred,y_prob
+bertabaporu_app,BERTabaporu · receita de aplicação,a78cbbb102c04842868a402a0eb471e2,0,0,0.050371
+bertabaporu_app,BERTabaporu · receita de aplicação,1927906818358943841,0,1,0.945917
+bertabaporu_app,BERTabaporu · receita de aplicação,1917700803181121617,0,0,0.204720
+bertabaporu_app,BERTabaporu · receita de aplicação,1939416707589718163,1,1,0.997682
+bertabaporu_app,BERTabaporu · receita de aplicação,196cd21663da474aa2c64dbccfbdf331,0,0,0.234335
+bertabaporu_app,BERTabaporu · receita de aplicação,1947783557709238309,1,1,0.997721
+bertabaporu_app,BERTabaporu · receita de aplicação,6f52eab5f601429eab319aaaff189924,0,1,0.840470
+bertabaporu_app,BERTabaporu · receita de aplicação,5466fe962b104078a1291d3a7a5ff947,1,0,0.432735
+bertabaporu_app,BERTabaporu · receita de aplicação,1938463989161505049,1,1,0.996483
+bertabaporu_app,BERTabaporu · receita de aplicação,c3304ff3fb7f41cd95801cb52b7a2911,1,1,0.996472
+bertabaporu_app,BERTabaporu · receita de aplicação,0314d529fde44cada0f55ff252921c2b,1,1,0.986323
+bertabaporu_app,BERTabaporu · receita de aplicação,4241437d65ac456680a7dea7a83a27f4,1,0,0.011818
+bertabaporu_app,BERTabaporu · receita de aplicação,6eb00cbd7a2d4eb081005bdf7f0f2812,1,0,0.398995
+bertabaporu_app,BERTabaporu · receita de aplicação,274cdfa2f71e45ebb8ef284dcc0839e7,0,0,0.021650
+bertabaporu_app,BERTabaporu · receita de aplicação,b40d1933e77e4f36b34f4c92e3d9abf1,0,0,0.088357
+bertabaporu_app,BERTabaporu · receita de aplicação,1814153340785230206,1,1,0.804228
+bertabaporu_app,BERTabaporu · receita de aplicação,cb9ee413052040beaf2eb29164f329f7,1,0,0.032864
+bertabaporu_app,BERTabaporu · receita de aplicação,b53efc12ac274092a57648a9c4950f3d,0,1,0.594604
+bertabaporu_app,BERTabaporu · receita de aplicação,1938213556077396387,0,0,0.030748
+bertabaporu_app,BERTabaporu · receita de aplicação,85bc3ebed6dd4dc1b491b85e1dd25470,0,0,0.014415
+bertabaporu_app,BERTabaporu · receita de aplicação,1767941057138868332,1,1,0.996240
+bertabaporu_app,BERTabaporu · receita de aplicação,1881325904917574109,0,0,0.053591
+bertabaporu_app,BERTabaporu · receita de aplicação,28a2982c847a4e6ab435bdac693a4ee1,1,1,0.712976
+bertabaporu_app,BERTabaporu · receita de aplicação,f55774581275479f8f887cc58fa2872f,1,1,0.566806
+bertabaporu_app,BERTabaporu · receita de aplicação,1893406146632823121,1,1,0.955770
+bertabaporu_app,BERTabaporu · receita de aplicação,1909723718466543774,1,1,0.994747
+bertabaporu_app,BERTabaporu · receita de aplicação,1938443375344079166,1,1,0.997199
+bertabaporu_app,BERTabaporu · receita de aplicação,4316e034191e4629a01953798954946f,1,0,0.019246
+bertabaporu_app,BERTabaporu · receita de aplicação,1782358003707940928,1,1,0.997183
+bertabaporu_app,BERTabaporu · receita de aplicação,f55ef36240714577b788bbd0f5a585ff,1,0,0.085897
+bertabaporu_app,BERTabaporu · receita de aplicação,1dbe54562a824d42bd95a728c5d6afef,1,1,0.997077
+bertabaporu_app,BERTabaporu · receita de aplicação,1910026336787104249,1,1,0.997419
+bertabaporu_app,BERTabaporu · receita de aplicação,73e17b221a3b44ab92b4390dd1abfd44,0,0,0.117603
+bertabaporu_app,BERTabaporu · receita de aplicação,4061d6c2cc11499d81b75b72917a806f,0,0,0.030869
+bertabaporu_app,BERTabaporu · receita de aplicação,95b4010fa68347a0903cd5609b157301,0,0,0.027583
+bertabaporu_app,BERTabaporu · receita de aplicação,1932951755064525197,1,1,0.996220
+bertabaporu_app,BERTabaporu · receita de aplicação,1938254817320964573,1,1,0.646520
+bertabaporu_app,BERTabaporu · receita de aplicação,170c184ea12d4ef7a3f9fa10a27a6012,0,0,0.012455
+bertabaporu_app,BERTabaporu · receita de aplicação,4b0220ec57cc4a5d87a6d7036f310709,0,0,0.026494
+bertabaporu_app,BERTabaporu · receita de aplicação,2cd511fb337d4a0bbc25f685a37b080b,0,0,0.120886
+bertabaporu_app,BERTabaporu · receita de aplicação,cb0def722dc64b32a7deb9a67fd12f1b,0,0,0.076420
+bertabaporu_app,BERTabaporu · receita de aplicação,1774780998187614573,0,0,0.021887
+bertabaporu_app,BERTabaporu · receita de aplicação,07a9f97f73c64440a46b83ff16778889,0,0,0.017463
+bertabaporu_app,BERTabaporu · receita de aplicação,1777343676689088699,0,1,0.971580
+bertabaporu_app,BERTabaporu · receita de aplicação,ee1f7352701f479c8890fb339e7dc151,0,0,0.206047
+bertabaporu_app,BERTabaporu · receita de aplicação,1921695566460846348,0,1,0.937937
+bertabaporu_app,BERTabaporu · receita de aplicação,d9838afb61eb418aa56801235a116cc9,0,1,0.503061
+bertabaporu_app,BERTabaporu · receita de aplicação,278317a958444d189b84362bf64f0fad,1,0,0.443654
+bertabaporu_app,BERTabaporu · receita de aplicação,1806307213935349945,0,0,0.027673
+bertabaporu_app,BERTabaporu · receita de aplicação,bae1c770914946c9a633ee2a830695c3,0,0,0.025474
+bertabaporu_app,BERTabaporu · receita de aplicação,aa8455f9454c4cbf89b0dc4690b856b5,1,1,0.863394
+bertabaporu_app,BERTabaporu · receita de aplicação,1938396978884538699,1,0,0.148631
+bertabaporu_app,BERTabaporu · receita de aplicação,e4a239649f864c0f9ebfd308094a00cb,0,0,0.209507
+bertabaporu_app,BERTabaporu · receita de aplicação,1899901372582990295,1,1,0.997614
+bertabaporu_app,BERTabaporu · receita de aplicação,38139bf0f2cf487a99a2a3da16cef076,0,0,0.148066
+bertabaporu_app,BERTabaporu · receita de aplicação,edacf139888c40d3999915c51a2bc9de,1,1,0.996840
+bertabaporu_app,BERTabaporu · receita de aplicação,0278436927c0469e9d013d71a4c6dd43,0,0,0.020272
+bertabaporu_app,BERTabaporu · receita de aplicação,1922092630785085752,1,1,0.997335
+bertabaporu_app,BERTabaporu · receita de aplicação,a50f0d2ed7054b3c815f8ef8b4e1eb32,0,0,0.016319
+bertabaporu_app,BERTabaporu · receita de aplicação,5df0cf9d546f44c7b168b4346f7430bd,0,0,0.023782
+bertabaporu_app,BERTabaporu · receita de aplicação,1888085105719025888,0,1,0.575991
+bertabaporu_app,BERTabaporu · receita de aplicação,1889409376550789269,1,1,0.994155
+bertabaporu_app,BERTabaporu · receita de aplicação,271e828aaf61473aba323ce75043d320,0,0,0.009736
+bertabaporu_app,BERTabaporu · receita de aplicação,1948089603698639340,0,0,0.499315
+bertabaporu_app,BERTabaporu · receita de aplicação,e05dd4f2b8834265a76ba3e8855c5c05,0,0,0.010323
+bertabaporu_app,BERTabaporu · receita de aplicação,36a30f2c197f42bd9ee74fff80389ee8,1,0,0.108292
+bertabaporu_app,BERTabaporu · receita de aplicação,ce52ea8b83504bb9b8919e2121de6c09,0,0,0.084064
+bertabaporu_app,BERTabaporu · receita de aplicação,9dfd38086e914f3bbe8b7658c232605b,1,0,0.291415
+bertabaporu_app,BERTabaporu · receita de aplicação,1931336025328034297,1,0,0.086984
+bertabaporu_app,BERTabaporu · receita de aplicação,1932462303242342431,1,1,0.997104
+bertabaporu_app,BERTabaporu · receita de aplicação,d184c60eb6994038b66f650b610b5c49,1,1,0.945655
+bertabaporu_app,BERTabaporu · receita de aplicação,98c63ec208284f7a8256a22c4f0828eb,0,1,0.812085
+bertabaporu_app,BERTabaporu · receita de aplicação,1895846371468669417,1,1,0.997520
+bertabaporu_app,BERTabaporu · receita de aplicação,1930091563532615832,0,0,0.430198
+bertabaporu_app,BERTabaporu · receita de aplicação,419b44db6e0a438c960528cf38b90705,0,0,0.016443
+bertabaporu_app,BERTabaporu · receita de aplicação,7fb29490f2994ad08700d6adff44b086,0,0,0.016207
+bertabaporu_app,BERTabaporu · receita de aplicação,ef9f3ff69e7e4194b61530471a41446a,0,0,0.082166
+bertabaporu_app,BERTabaporu · receita de aplicação,687e258fa6f14e6cbd9f2c93237d389d,1,1,0.996513
+bertabaporu_app,BERTabaporu · receita de aplicação,1761775293348315386,0,0,0.025412
+bertabaporu_app,BERTabaporu · receita de aplicação,1637847842436833283,1,1,0.508530
+bertabaporu_app,BERTabaporu · receita de aplicação,1745162871141466284,1,0,0.228018
+bertabaporu_app,BERTabaporu · receita de aplicação,08f573fad8be4d77b0b64900a45432a7,0,0,0.244527
+bertabaporu_app,BERTabaporu · receita de aplicação,ba49668b2ea7427d99c8b7457adf462d,1,1,0.968593
+bertabaporu_app,BERTabaporu · receita de aplicação,e8ca3dc144b34cbb8d2920d5a5184bf1,1,1,0.993658
+bertabaporu_app,BERTabaporu · receita de aplicação,afff74d360c049dbbecfc6e1e6a228a2,1,1,0.631928
+bertabaporu_app,BERTabaporu · receita de aplicação,f942df43af3747c98ecc1354cd50c357,0,0,0.488450
+bertabaporu_app,BERTabaporu · receita de aplicação,d4316bba7e2e497bbc49253af4a658bd,1,1,0.983956
+bertabaporu_app,BERTabaporu · receita de aplicação,1896152504339193886,1,1,0.997400
+bertabaporu_app,BERTabaporu · receita de aplicação,7f261342484643b98bdbbbbdcc311c8c,1,1,0.730719
+bertabaporu_app,BERTabaporu · receita de aplicação,1906969683405758475,1,1,0.985560
+bertabaporu_app,BERTabaporu · receita de aplicação,b61bc753ab894a68938c4a0b85ea24b9,0,0,0.086361
+bertabaporu_app,BERTabaporu · receita de aplicação,1937965845272993909,1,1,0.802092
+bertabaporu_app,BERTabaporu · receita de aplicação,1939027611969044916,1,1,0.997758
+bertabaporu_app,BERTabaporu · receita de aplicação,1788632938546102318,0,1,0.726415
+bertabaporu_app,BERTabaporu · receita de aplicação,1909807822423851164,1,1,0.996448
+bertabaporu_app,BERTabaporu · receita de aplicação,1906054869003186394,1,1,0.997524
+bertabaporu_app,BERTabaporu · receita de aplicação,1912835013894189555,1,1,0.984075
+bertabaporu_app,BERTabaporu · receita de aplicação,1754500383240561049,1,1,0.800357
+bertabaporu_app,BERTabaporu · receita de aplicação,1b6ea39008e441098d57aad24fda734d,0,1,0.727843
+bertabaporu_app,BERTabaporu · receita de aplicação,ab6e7b54d84544ad9fb851fdfabce731,0,0,0.403189
+bertabaporu_app,BERTabaporu · receita de aplicação,1907967737357296109,1,1,0.996601
+bertabaporu_app,BERTabaporu · receita de aplicação,b0250a1580a64163ad1e57fd93860bbf,1,1,0.997548
+bertabaporu_app,BERTabaporu · receita de aplicação,1872846667629904000,0,0,0.101716
+bertabaporu_app,BERTabaporu · receita de aplicação,1932149505551433936,0,0,0.492886
+bertabaporu_app,BERTabaporu · receita de aplicação,1909716975103688829,1,1,0.995454
+bertabaporu_app,BERTabaporu · receita de aplicação,61ff2524126e4335a50b31a1aee56b82,0,1,0.845052
+bertabaporu_app,BERTabaporu · receita de aplicação,8ca840bce8ef4d49b8c2c3137a344335,1,0,0.403275
+bertabaporu_app,BERTabaporu · receita de aplicação,ca3d5abf60834fa788b9ca5e578d56cc,0,0,0.035090
+bertabaporu_app,BERTabaporu · receita de aplicação,1851746396136698367,1,1,0.996881
+bertabaporu_app,BERTabaporu · receita de aplicação,70d69ce72fdb43ad826cddc2a5aa72ca,1,0,0.463613
+bertabaporu_app,BERTabaporu · receita de aplicação,16f875df6d8c4b5b9973d2168dd3a231,0,1,0.961825
+bertabaporu_app,BERTabaporu · receita de aplicação,1948471033930858561,1,1,0.997696
+bertabaporu_app,BERTabaporu · receita de aplicação,1937644572525441215,0,0,0.290212
+bertabaporu_app,BERTabaporu · receita de aplicação,1938723904840966578,0,0,0.018688
+bertabaporu_app,BERTabaporu · receita de aplicação,1886727858640273584,1,1,0.994763
+bertabaporu_app,BERTabaporu · receita de aplicação,8d3679e97e854bb299c9b056e9bfe556,0,0,0.328055
+bertabaporu_app,BERTabaporu · receita de aplicação,777cd872c5f74f13854396fd9bd9d35b,0,0,0.042713
+bertabaporu_app,BERTabaporu · receita de aplicação,507c52a9b7634e519830a070801c901f,0,0,0.010943
+bertabaporu_app,BERTabaporu · receita de aplicação,1915876452303511637,0,0,0.303275
+bertabaporu_app,BERTabaporu · receita de aplicação,1948768883730776074,1,1,0.997731
+bertabaporu_app,BERTabaporu · receita de aplicação,8062cf986b204cef83fd6ebcf0289205,0,0,0.084277
+bertabaporu_app,BERTabaporu · receita de aplicação,1e8a2f0443f4482b99823aaebc13d2da,1,1,0.988087
+bertabaporu_app,BERTabaporu · receita de aplicação,1930657638917849199,0,0,0.133874
+bertabaporu_app,BERTabaporu · receita de aplicação,3de2d529370b47cf8cac9c7c943b7446,1,1,0.993824
+bertabaporu_app,BERTabaporu · receita de aplicação,79d773969c99434897b4b35824b6dfc3,0,0,0.096939
+bertabaporu_app,BERTabaporu · receita de aplicação,0a2c6b70db454500b02dfac825260249,0,0,0.020361
+bertabaporu_app,BERTabaporu · receita de aplicação,4ade421cdfba463e946fc63e63d4f470,0,0,0.017432
+bertabaporu_app,BERTabaporu · receita de aplicação,1938321559380209772,0,0,0.024522
+bertabaporu_app,BERTabaporu · receita de aplicação,7e802e1ff19f44a186cf5e546c81bf7c,0,0,0.014554
+bertabaporu_app,BERTabaporu · receita de aplicação,1938247744495259977,1,1,0.912876
+bertabaporu_app,BERTabaporu · receita de aplicação,f417254a24514a94859de1b3eaf3bd4d,1,1,0.868623
+bertabaporu_app,BERTabaporu · receita de aplicação,335a9b874575490a86c12ac4e7bf37b7,0,0,0.036472
+bertabaporu_app,BERTabaporu · receita de aplicação,0763ee0eb47d49858c6f86ea91b62f0c,0,0,0.020718
+bertabaporu_app,BERTabaporu · receita de aplicação,09449449c2ea42b782c84a2f63d196de,1,0,0.054367
+bertabaporu_app,BERTabaporu · receita de aplicação,1767241890980630551,1,1,0.974507
+bertabaporu_app,BERTabaporu · receita de aplicação,1928504091841360375,0,0,0.035951
+bertabaporu_app,BERTabaporu · receita de aplicação,ba88800a895a4264b28c5c27867d9b03,0,0,0.044529
+bertabaporu_app,BERTabaporu · receita de aplicação,1898749522718740989,1,1,0.993349
+bertabaporu_app,BERTabaporu · receita de aplicação,1690a480f0764ea9a7306b6798e435bc,0,0,0.320748
+bertabaporu_app,BERTabaporu · receita de aplicação,1894383966175601012,1,1,0.993574
+bertabaporu_app,BERTabaporu · receita de aplicação,1934703328883364029,0,0,0.254329
+bertabaporu_app,BERTabaporu · receita de aplicação,1878953202571452754,1,1,0.994243
+bertabaporu_app,BERTabaporu · receita de aplicação,1c9161a9206d44b584d8a9591eca4c10,0,0,0.201722
+bertabaporu_app,BERTabaporu · receita de aplicação,1869083267737227682,1,1,0.996783
+bertabaporu_app,BERTabaporu · receita de aplicação,ac7349b4b3b0429685a5e20d422fe4d0,1,1,0.995754
+bertabaporu_app,BERTabaporu · receita de aplicação,a5bf290d77bd43e0be48b448cb228bc4,0,0,0.017596
+bertabaporu_app,BERTabaporu · receita de aplicação,28caab68febb43c9bb0d58c7b375d0e9,0,1,0.549980
+bertabaporu_app,BERTabaporu · receita de aplicação,1948170900387344557,1,1,0.995876
+bertabaporu_app,BERTabaporu · receita de aplicação,65a33b212ec64f5f854a41c9aac7349d,1,1,0.852192
+bertabaporu_app,BERTabaporu · receita de aplicação,06560278b3fb4de681231dfb6ac744b3,0,0,0.010434
+bertabaporu_app,BERTabaporu · receita de aplicação,1895940486894141886,1,0,0.199871
+bertabaporu_app,BERTabaporu · receita de aplicação,d2f88a27ef37490197d7c047a54196fd,0,1,0.516163
+bertabaporu_app,BERTabaporu · receita de aplicação,1814009581728678302,0,0,0.021000
+bertabaporu_app,BERTabaporu · receita de aplicação,652cdcec1909402a87ccba1b5805c505,1,0,0.492943
+bertabaporu_app,BERTabaporu · receita de aplicação,1869872263337828441,1,1,0.997475
+bertabaporu_app,BERTabaporu · receita de aplicação,2a6efcc4dec7478da7dd63aa5d63a64c,1,0,0.397563
+bertabaporu_app,BERTabaporu · receita de aplicação,1889859403186360470,0,0,0.066740
+bertabaporu_app,BERTabaporu · receita de aplicação,1938914053058953608,1,1,0.997377
+bertabaporu_app,BERTabaporu · receita de aplicação,d6541c3b37944f678eacc55aae2c70fd,1,1,0.695589
+bertabaporu_app,BERTabaporu · receita de aplicação,e8bd90b1f6114ed6b42bc442e3a7b676,0,0,0.433405
+bertabaporu_app,BERTabaporu · receita de aplicação,26a88e48e8804e549266201744b14a49,1,1,0.843935
+bertabaporu_app,BERTabaporu · receita de aplicação,03fc40d270dc426fbd11b30227d1082e,0,0,0.013792
+bertabaporu_app,BERTabaporu · receita de aplicação,e7949047ed774ed2af563842836b4de8,0,1,0.909311
+bertabaporu_app,BERTabaporu · receita de aplicação,ea200cad7321460ab13b8798f9b44904,0,0,0.029346
+bertabaporu_app,BERTabaporu · receita de aplicação,89f7c34007a84de7a906cb388b90912d,1,1,0.713746
+bertabaporu_app,BERTabaporu · receita de aplicação,1938353964811964678,1,1,0.997188
+bertabaporu_app,BERTabaporu · receita de aplicação,6f339b1748c94f4ebe7fb448b39fd629,1,1,0.560896
+bertabaporu_app,BERTabaporu · receita de aplicação,1938957173188411499,1,1,0.993547
+bertabaporu_app,BERTabaporu · receita de aplicação,1884046783384527293,1,1,0.994349
+bertabaporu_app,BERTabaporu · receita de aplicação,1937232558804062472,1,1,0.882636
+bertabaporu_app,BERTabaporu · receita de aplicação,0c4a46b20441443f8a0d644781540341,0,0,0.015064
+bertabaporu_app,BERTabaporu · receita de aplicação,f13eca63acd94477b115b90bc707faf3,0,0,0.097158
+bertabaporu_app,BERTabaporu · receita de aplicação,6eb865ed77e542648cd5cf697ae78aca,0,0,0.249482
+bertabaporu_app,BERTabaporu · receita de aplicação,281d5710bd574c108a23f12e85b47a90,1,1,0.561329
+bertabaporu_app,BERTabaporu · receita de aplicação,1930362681170469110,1,1,0.996283
+bertabaporu_app,BERTabaporu · receita de aplicação,1767977779256021220,0,1,0.980663
+bertabaporu_app,BERTabaporu · receita de aplicação,0c45516b9a7d4856bfeb1c831b068a2a,0,0,0.022172
+bertabaporu_app,BERTabaporu · receita de aplicação,1721326780391260222,0,0,0.171753
+bertabaporu_app,BERTabaporu · receita de aplicação,b78751518b3b47be9b4da21953c29104,0,0,0.290958
+bertabaporu_app,BERTabaporu · receita de aplicação,9bd95e1d6f074eb58e64733f7cb5935d,1,1,0.969380
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),a78cbbb102c04842868a402a0eb471e2,0,0,0.015065
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1927906818358943841,0,0,0.319565
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1917700803181121617,0,0,0.006591
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1939416707589718163,1,1,0.998936
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),196cd21663da474aa2c64dbccfbdf331,0,0,0.288348
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1947783557709238309,1,1,0.998669
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),6f52eab5f601429eab319aaaff189924,0,1,0.810717
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),5466fe962b104078a1291d3a7a5ff947,1,0,0.146430
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938463989161505049,1,1,0.887198
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),c3304ff3fb7f41cd95801cb52b7a2911,1,1,0.998064
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),0314d529fde44cada0f55ff252921c2b,1,1,0.721093
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),4241437d65ac456680a7dea7a83a27f4,1,0,0.041982
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),6eb00cbd7a2d4eb081005bdf7f0f2812,1,0,0.447923
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),274cdfa2f71e45ebb8ef284dcc0839e7,0,0,0.006250
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),b40d1933e77e4f36b34f4c92e3d9abf1,0,0,0.136447
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1814153340785230206,1,1,0.673650
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),cb9ee413052040beaf2eb29164f329f7,1,1,0.981450
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),b53efc12ac274092a57648a9c4950f3d,0,0,0.004022
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938213556077396387,0,0,0.002721
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),85bc3ebed6dd4dc1b491b85e1dd25470,0,0,0.002559
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1767941057138868332,1,1,0.988300
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1881325904917574109,0,0,0.019087
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),28a2982c847a4e6ab435bdac693a4ee1,1,1,0.776599
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),f55774581275479f8f887cc58fa2872f,1,1,0.865793
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1893406146632823121,1,1,0.994622
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1909723718466543774,1,1,0.517664
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938443375344079166,1,1,0.998417
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),4316e034191e4629a01953798954946f,1,0,0.006674
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1782358003707940928,1,1,0.998836
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),f55ef36240714577b788bbd0f5a585ff,1,0,0.006776
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1dbe54562a824d42bd95a728c5d6afef,1,1,0.994647
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1910026336787104249,1,1,0.994889
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),73e17b221a3b44ab92b4390dd1abfd44,0,0,0.027912
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),4061d6c2cc11499d81b75b72917a806f,0,0,0.004957
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),95b4010fa68347a0903cd5609b157301,0,0,0.017165
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1932951755064525197,1,1,0.997698
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938254817320964573,1,1,0.623983
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),170c184ea12d4ef7a3f9fa10a27a6012,0,0,0.002218
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),4b0220ec57cc4a5d87a6d7036f310709,0,0,0.002869
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),2cd511fb337d4a0bbc25f685a37b080b,0,0,0.039354
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),cb0def722dc64b32a7deb9a67fd12f1b,0,0,0.027468
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1774780998187614573,0,0,0.123672
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),07a9f97f73c64440a46b83ff16778889,0,0,0.009319
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1777343676689088699,0,1,0.864095
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ee1f7352701f479c8890fb339e7dc151,0,1,0.988819
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1921695566460846348,0,1,0.901025
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),d9838afb61eb418aa56801235a116cc9,0,0,0.227495
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),278317a958444d189b84362bf64f0fad,1,1,0.608281
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1806307213935349945,0,0,0.007433
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),bae1c770914946c9a633ee2a830695c3,0,0,0.003197
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),aa8455f9454c4cbf89b0dc4690b856b5,1,1,0.943801
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938396978884538699,1,0,0.314903
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),e4a239649f864c0f9ebfd308094a00cb,0,0,0.104594
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1899901372582990295,1,1,0.998807
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),38139bf0f2cf487a99a2a3da16cef076,0,0,0.009745
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),edacf139888c40d3999915c51a2bc9de,1,1,0.997048
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),0278436927c0469e9d013d71a4c6dd43,0,0,0.018941
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1922092630785085752,1,1,0.998879
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),a50f0d2ed7054b3c815f8ef8b4e1eb32,0,0,0.003341
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),5df0cf9d546f44c7b168b4346f7430bd,0,0,0.255326
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1888085105719025888,0,0,0.169775
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1889409376550789269,1,1,0.998210
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),271e828aaf61473aba323ce75043d320,0,0,0.001900
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1948089603698639340,0,0,0.042576
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),e05dd4f2b8834265a76ba3e8855c5c05,0,0,0.001839
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),36a30f2c197f42bd9ee74fff80389ee8,1,0,0.017419
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ce52ea8b83504bb9b8919e2121de6c09,0,0,0.005265
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),9dfd38086e914f3bbe8b7658c232605b,1,1,0.868415
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1931336025328034297,1,0,0.008522
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1932462303242342431,1,1,0.998619
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),d184c60eb6994038b66f650b610b5c49,1,0,0.190015
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),98c63ec208284f7a8256a22c4f0828eb,0,0,0.014547
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1895846371468669417,1,1,0.998463
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1930091563532615832,0,0,0.071763
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),419b44db6e0a438c960528cf38b90705,0,0,0.002353
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),7fb29490f2994ad08700d6adff44b086,0,0,0.002511
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ef9f3ff69e7e4194b61530471a41446a,0,0,0.013138
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),687e258fa6f14e6cbd9f2c93237d389d,1,1,0.998283
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1761775293348315386,0,0,0.009212
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1637847842436833283,1,0,0.335296
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1745162871141466284,1,0,0.159421
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),08f573fad8be4d77b0b64900a45432a7,0,0,0.050266
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ba49668b2ea7427d99c8b7457adf462d,1,0,0.010720
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),e8ca3dc144b34cbb8d2920d5a5184bf1,1,1,0.998006
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),afff74d360c049dbbecfc6e1e6a228a2,1,1,0.595765
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),f942df43af3747c98ecc1354cd50c357,0,0,0.022221
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),d4316bba7e2e497bbc49253af4a658bd,1,1,0.996437
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1896152504339193886,1,1,0.998404
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),7f261342484643b98bdbbbbdcc311c8c,1,0,0.037885
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1906969683405758475,1,1,0.996229
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),b61bc753ab894a68938c4a0b85ea24b9,0,0,0.057649
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1937965845272993909,1,0,0.319588
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1939027611969044916,1,1,0.998789
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1788632938546102318,0,0,0.017383
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1909807822423851164,1,1,0.987341
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1906054869003186394,1,1,0.998749
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1912835013894189555,1,1,0.998463
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1754500383240561049,1,1,0.549141
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1b6ea39008e441098d57aad24fda734d,0,1,0.995572
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ab6e7b54d84544ad9fb851fdfabce731,0,0,0.032249
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1907967737357296109,1,1,0.997679
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),b0250a1580a64163ad1e57fd93860bbf,1,1,0.998696
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1872846667629904000,0,0,0.060121
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1932149505551433936,0,0,0.412725
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1909716975103688829,1,1,0.998232
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),61ff2524126e4335a50b31a1aee56b82,0,0,0.025110
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),8ca840bce8ef4d49b8c2c3137a344335,1,1,0.654953
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ca3d5abf60834fa788b9ca5e578d56cc,0,0,0.001883
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1851746396136698367,1,1,0.996047
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),70d69ce72fdb43ad826cddc2a5aa72ca,1,0,0.086527
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),16f875df6d8c4b5b9973d2168dd3a231,0,1,0.958219
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1948471033930858561,1,1,0.999009
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1937644572525441215,0,0,0.383862
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938723904840966578,0,0,0.009937
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1886727858640273584,1,1,0.988818
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),8d3679e97e854bb299c9b056e9bfe556,0,0,0.067304
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),777cd872c5f74f13854396fd9bd9d35b,0,0,0.003524
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),507c52a9b7634e519830a070801c901f,0,0,0.003367
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1915876452303511637,0,0,0.040560
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1948768883730776074,1,1,0.999014
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),8062cf986b204cef83fd6ebcf0289205,0,0,0.018977
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1e8a2f0443f4482b99823aaebc13d2da,1,1,0.998580
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1930657638917849199,0,0,0.043817
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),3de2d529370b47cf8cac9c7c943b7446,1,1,0.752978
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),79d773969c99434897b4b35824b6dfc3,0,1,0.597635
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),0a2c6b70db454500b02dfac825260249,0,0,0.002952
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),4ade421cdfba463e946fc63e63d4f470,0,0,0.005842
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938321559380209772,0,0,0.003400
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),7e802e1ff19f44a186cf5e546c81bf7c,0,0,0.003157
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938247744495259977,1,1,0.988887
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),f417254a24514a94859de1b3eaf3bd4d,1,1,0.995827
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),335a9b874575490a86c12ac4e7bf37b7,0,0,0.003182
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),0763ee0eb47d49858c6f86ea91b62f0c,0,0,0.003239
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),09449449c2ea42b782c84a2f63d196de,1,0,0.009017
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1767241890980630551,1,1,0.989427
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1928504091841360375,0,0,0.062885
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ba88800a895a4264b28c5c27867d9b03,0,0,0.029429
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1898749522718740989,1,1,0.997621
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1690a480f0764ea9a7306b6798e435bc,0,0,0.491205
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1894383966175601012,1,1,0.998467
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1934703328883364029,0,0,0.199466
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1878953202571452754,1,0,0.374400
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1c9161a9206d44b584d8a9591eca4c10,0,0,0.019007
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1869083267737227682,1,1,0.998752
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ac7349b4b3b0429685a5e20d422fe4d0,1,1,0.680663
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),a5bf290d77bd43e0be48b448cb228bc4,0,0,0.002682
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),28caab68febb43c9bb0d58c7b375d0e9,0,1,0.891775
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1948170900387344557,1,1,0.937578
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),65a33b212ec64f5f854a41c9aac7349d,1,1,0.956068
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),06560278b3fb4de681231dfb6ac744b3,0,0,0.002007
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1895940486894141886,1,0,0.217304
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),d2f88a27ef37490197d7c047a54196fd,0,0,0.313789
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1814009581728678302,0,0,0.016678
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),652cdcec1909402a87ccba1b5805c505,1,0,0.211972
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1869872263337828441,1,1,0.998752
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),2a6efcc4dec7478da7dd63aa5d63a64c,1,0,0.298702
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1889859403186360470,0,0,0.013088
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938914053058953608,1,1,0.998822
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),d6541c3b37944f678eacc55aae2c70fd,1,1,0.862141
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),e8bd90b1f6114ed6b42bc442e3a7b676,0,1,0.927167
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),26a88e48e8804e549266201744b14a49,1,1,0.781527
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),03fc40d270dc426fbd11b30227d1082e,0,0,0.002507
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),e7949047ed774ed2af563842836b4de8,0,0,0.312567
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),ea200cad7321460ab13b8798f9b44904,0,0,0.006043
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),89f7c34007a84de7a906cb388b90912d,1,1,0.993985
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938353964811964678,1,1,0.998976
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),6f339b1748c94f4ebe7fb448b39fd629,1,0,0.442097
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1938957173188411499,1,1,0.988818
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1884046783384527293,1,1,0.998551
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1937232558804062472,1,0,0.050116
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),0c4a46b20441443f8a0d644781540341,0,0,0.001921
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),f13eca63acd94477b115b90bc707faf3,0,0,0.009235
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),6eb865ed77e542648cd5cf697ae78aca,0,0,0.279587
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),281d5710bd574c108a23f12e85b47a90,1,1,0.600609
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1930362681170469110,1,1,0.994101
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1767977779256021220,0,0,0.010054
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),0c45516b9a7d4856bfeb1c831b068a2a,0,0,0.011833
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),1721326780391260222,0,0,0.003853
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),b78751518b3b47be9b4da21953c29104,0,0,0.005258
+bertimbau_large_app,BERTimbau Large · receita de aplicação (minúsculas),9bd95e1d6f074eb58e64733f7cb5935d,1,1,0.992023
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",a78cbbb102c04842868a402a0eb471e2,0,0,0.065324
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1927906818358943841,0,1,0.896061
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1917700803181121617,0,0,0.092527
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1939416707589718163,1,1,0.997425
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",196cd21663da474aa2c64dbccfbdf331,0,0,0.095811
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1947783557709238309,1,1,0.997387
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",6f52eab5f601429eab319aaaff189924,0,1,0.542904
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",5466fe962b104078a1291d3a7a5ff947,1,0,0.341783
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938463989161505049,1,1,0.994091
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",c3304ff3fb7f41cd95801cb52b7a2911,1,1,0.991512
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",0314d529fde44cada0f55ff252921c2b,1,1,0.959098
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",4241437d65ac456680a7dea7a83a27f4,1,0,0.026299
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",6eb00cbd7a2d4eb081005bdf7f0f2812,1,0,0.414597
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",274cdfa2f71e45ebb8ef284dcc0839e7,0,0,0.019315
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",b40d1933e77e4f36b34f4c92e3d9abf1,0,0,0.091464
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1814153340785230206,1,1,0.527736
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",cb9ee413052040beaf2eb29164f329f7,1,0,0.046909
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",b53efc12ac274092a57648a9c4950f3d,0,0,0.461687
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938213556077396387,0,0,0.036595
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",85bc3ebed6dd4dc1b491b85e1dd25470,0,0,0.019125
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1767941057138868332,1,1,0.993563
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1881325904917574109,0,0,0.049290
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",28a2982c847a4e6ab435bdac693a4ee1,1,1,0.756272
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",f55774581275479f8f887cc58fa2872f,1,0,0.459045
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1893406146632823121,1,1,0.925560
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1909723718466543774,1,1,0.988337
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938443375344079166,1,1,0.995198
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",4316e034191e4629a01953798954946f,1,0,0.027192
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1782358003707940928,1,1,0.995949
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",f55ef36240714577b788bbd0f5a585ff,1,0,0.171637
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1dbe54562a824d42bd95a728c5d6afef,1,1,0.996220
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1910026336787104249,1,1,0.995484
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",73e17b221a3b44ab92b4390dd1abfd44,0,0,0.108533
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",4061d6c2cc11499d81b75b72917a806f,0,0,0.051449
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",95b4010fa68347a0903cd5609b157301,0,0,0.032019
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1932951755064525197,1,1,0.994006
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938254817320964573,1,1,0.882928
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",170c184ea12d4ef7a3f9fa10a27a6012,0,0,0.018506
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",4b0220ec57cc4a5d87a6d7036f310709,0,0,0.030072
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",2cd511fb337d4a0bbc25f685a37b080b,0,0,0.108768
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",cb0def722dc64b32a7deb9a67fd12f1b,0,0,0.084635
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1774780998187614573,0,0,0.030000
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",07a9f97f73c64440a46b83ff16778889,0,0,0.024884
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1777343676689088699,0,1,0.917419
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ee1f7352701f479c8890fb339e7dc151,0,0,0.362143
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1921695566460846348,0,1,0.951343
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",d9838afb61eb418aa56801235a116cc9,0,0,0.165492
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",278317a958444d189b84362bf64f0fad,1,0,0.418413
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1806307213935349945,0,0,0.021527
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",bae1c770914946c9a633ee2a830695c3,0,0,0.023948
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",aa8455f9454c4cbf89b0dc4690b856b5,1,1,0.813656
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938396978884538699,1,0,0.098178
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",e4a239649f864c0f9ebfd308094a00cb,0,0,0.178478
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1899901372582990295,1,1,0.996808
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",38139bf0f2cf487a99a2a3da16cef076,0,0,0.076676
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",edacf139888c40d3999915c51a2bc9de,1,1,0.994330
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",0278436927c0469e9d013d71a4c6dd43,0,0,0.038112
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1922092630785085752,1,1,0.996680
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",a50f0d2ed7054b3c815f8ef8b4e1eb32,0,0,0.024032
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",5df0cf9d546f44c7b168b4346f7430bd,0,0,0.031145
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1888085105719025888,0,1,0.687364
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1889409376550789269,1,1,0.990672
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",271e828aaf61473aba323ce75043d320,0,0,0.017613
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1948089603698639340,0,0,0.350192
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",e05dd4f2b8834265a76ba3e8855c5c05,0,0,0.013486
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",36a30f2c197f42bd9ee74fff80389ee8,1,0,0.077218
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ce52ea8b83504bb9b8919e2121de6c09,0,0,0.048879
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",9dfd38086e914f3bbe8b7658c232605b,1,0,0.265060
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1931336025328034297,1,0,0.057622
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1932462303242342431,1,1,0.995661
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",d184c60eb6994038b66f650b610b5c49,1,1,0.931690
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",98c63ec208284f7a8256a22c4f0828eb,0,1,0.694675
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1895846371468669417,1,1,0.996647
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1930091563532615832,0,0,0.226076
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",419b44db6e0a438c960528cf38b90705,0,0,0.030035
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",7fb29490f2994ad08700d6adff44b086,0,0,0.028695
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ef9f3ff69e7e4194b61530471a41446a,0,0,0.082780
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",687e258fa6f14e6cbd9f2c93237d389d,1,1,0.992615
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1761775293348315386,0,0,0.045801
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1637847842436833283,1,0,0.220263
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1745162871141466284,1,0,0.176477
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",08f573fad8be4d77b0b64900a45432a7,0,0,0.220102
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ba49668b2ea7427d99c8b7457adf462d,1,1,0.948877
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",e8ca3dc144b34cbb8d2920d5a5184bf1,1,1,0.985107
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",afff74d360c049dbbecfc6e1e6a228a2,1,0,0.436099
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",f942df43af3747c98ecc1354cd50c357,0,0,0.322034
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",d4316bba7e2e497bbc49253af4a658bd,1,1,0.971699
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1896152504339193886,1,1,0.996806
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",7f261342484643b98bdbbbbdcc311c8c,1,1,0.784085
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1906969683405758475,1,1,0.960042
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",b61bc753ab894a68938c4a0b85ea24b9,0,0,0.037574
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1937965845272993909,1,1,0.900322
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1939027611969044916,1,1,0.997094
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1788632938546102318,0,1,0.717810
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1909807822423851164,1,1,0.993299
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1906054869003186394,1,1,0.996447
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1912835013894189555,1,1,0.968790
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1754500383240561049,1,1,0.840704
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1b6ea39008e441098d57aad24fda734d,0,1,0.740938
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ab6e7b54d84544ad9fb851fdfabce731,0,0,0.153742
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1907967737357296109,1,1,0.994517
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",b0250a1580a64163ad1e57fd93860bbf,1,1,0.997098
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1872846667629904000,0,0,0.177277
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1932149505551433936,0,0,0.365717
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1909716975103688829,1,1,0.991309
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",61ff2524126e4335a50b31a1aee56b82,0,1,0.729988
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",8ca840bce8ef4d49b8c2c3137a344335,1,0,0.337315
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ca3d5abf60834fa788b9ca5e578d56cc,0,0,0.026485
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1851746396136698367,1,1,0.995115
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",70d69ce72fdb43ad826cddc2a5aa72ca,1,0,0.127611
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",16f875df6d8c4b5b9973d2168dd3a231,0,1,0.668623
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1948471033930858561,1,1,0.997426
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1937644572525441215,0,0,0.117818
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938723904840966578,0,0,0.019800
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1886727858640273584,1,1,0.972746
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",8d3679e97e854bb299c9b056e9bfe556,0,0,0.461011
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",777cd872c5f74f13854396fd9bd9d35b,0,0,0.039412
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",507c52a9b7634e519830a070801c901f,0,0,0.021071
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1915876452303511637,0,0,0.089152
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1948768883730776074,1,1,0.997367
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",8062cf986b204cef83fd6ebcf0289205,0,0,0.097064
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1e8a2f0443f4482b99823aaebc13d2da,1,1,0.943375
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1930657638917849199,0,0,0.181386
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",3de2d529370b47cf8cac9c7c943b7446,1,1,0.980352
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",79d773969c99434897b4b35824b6dfc3,0,0,0.104853
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",0a2c6b70db454500b02dfac825260249,0,0,0.029385
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",4ade421cdfba463e946fc63e63d4f470,0,0,0.027641
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938321559380209772,0,0,0.029468
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",7e802e1ff19f44a186cf5e546c81bf7c,0,0,0.020310
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938247744495259977,1,1,0.880201
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",f417254a24514a94859de1b3eaf3bd4d,1,1,0.854054
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",335a9b874575490a86c12ac4e7bf37b7,0,0,0.036305
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",0763ee0eb47d49858c6f86ea91b62f0c,0,0,0.021411
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",09449449c2ea42b782c84a2f63d196de,1,0,0.056944
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1767241890980630551,1,1,0.949256
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1928504091841360375,0,0,0.046916
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ba88800a895a4264b28c5c27867d9b03,0,0,0.065104
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1898749522718740989,1,1,0.985240
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1690a480f0764ea9a7306b6798e435bc,0,0,0.309288
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1894383966175601012,1,1,0.990283
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1934703328883364029,0,0,0.161846
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1878953202571452754,1,1,0.987358
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1c9161a9206d44b584d8a9591eca4c10,0,0,0.110723
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1869083267737227682,1,1,0.994971
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ac7349b4b3b0429685a5e20d422fe4d0,1,1,0.992715
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",a5bf290d77bd43e0be48b448cb228bc4,0,0,0.016767
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",28caab68febb43c9bb0d58c7b375d0e9,0,0,0.212047
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1948170900387344557,1,1,0.995701
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",65a33b212ec64f5f854a41c9aac7349d,1,1,0.780563
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",06560278b3fb4de681231dfb6ac744b3,0,0,0.013364
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1895940486894141886,1,0,0.072691
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",d2f88a27ef37490197d7c047a54196fd,0,0,0.218430
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1814009581728678302,0,0,0.020656
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",652cdcec1909402a87ccba1b5805c505,1,0,0.152570
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1869872263337828441,1,1,0.996680
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",2a6efcc4dec7478da7dd63aa5d63a64c,1,1,0.683453
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1889859403186360470,0,0,0.044916
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938914053058953608,1,1,0.997172
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",d6541c3b37944f678eacc55aae2c70fd,1,1,0.580004
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",e8bd90b1f6114ed6b42bc442e3a7b676,0,0,0.313671
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",26a88e48e8804e549266201744b14a49,1,1,0.900100
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",03fc40d270dc426fbd11b30227d1082e,0,0,0.020867
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",e7949047ed774ed2af563842836b4de8,0,1,0.746902
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",ea200cad7321460ab13b8798f9b44904,0,0,0.028995
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",89f7c34007a84de7a906cb388b90912d,1,1,0.665931
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938353964811964678,1,1,0.996517
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",6f339b1748c94f4ebe7fb448b39fd629,1,0,0.432772
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1938957173188411499,1,1,0.984103
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1884046783384527293,1,1,0.990699
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1937232558804062472,1,1,0.878853
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",0c4a46b20441443f8a0d644781540341,0,0,0.026304
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",f13eca63acd94477b115b90bc707faf3,0,0,0.053661
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",6eb865ed77e542648cd5cf697ae78aca,0,0,0.209758
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",281d5710bd574c108a23f12e85b47a90,1,0,0.256772
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1930362681170469110,1,1,0.985677
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1767977779256021220,0,1,0.959571
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",0c45516b9a7d4856bfeb1c831b068a2a,0,0,0.026192
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",1721326780391260222,0,0,0.098720
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",b78751518b3b47be9b4da21953c29104,0,0,0.256190
+bertabaporu_ens3_original,"BERTabaporu · 3 seeds, receita original",9bd95e1d6f074eb58e64733f7cb5935d,1,1,0.852147

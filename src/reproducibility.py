@@ -9,7 +9,8 @@ Grava `outputs/reproducibility_manifest.json` com:
 3. **Checkpoints**: para cada encoder salvo em `models/encoders/<modelo>/<seed>/`, o SHA-256 e o
    tamanho do `model.safetensors` e os metadados do treino (`training_run.json`). Os pesos não
    vão para o Git (`models/` está no .gitignore); o hash permite verificar se um checkpoint
-   recebido ou regerado é o mesmo usado nas Fases 2 e 5.
+   recebido ou regerado é o mesmo usado nas Fases 2 e 5. Os checkpoints da Fase 6
+   (`models/encoders_aplicacao/`) entram à parte, em `app_recipe_checkpoints`.
 4. **LLMs**: arquivos de respostas brutas (`outputs/llm_responses/*.jsonl`) com hash e contagem,
    modelo servido e temperatura efetivamente enviada.
 
@@ -29,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config import (
+    APP_RECIPE_CHECKPOINTS_DIR,
     ENCODER_CHECKPOINTS_DIR,
     LLM_RESPONSES_DIR,
     OUTPUTS_DIR,
@@ -108,11 +110,11 @@ def data_info() -> dict[str, Any]:
     return {p.name if p.parent == SPLITS_DIR else f"raw/{p.name}": _file_entry(p) for p in files if p.is_file()}
 
 
-def checkpoints_info() -> dict[str, Any]:
+def checkpoints_info(base_dir: Path = ENCODER_CHECKPOINTS_DIR) -> dict[str, Any]:
     out: dict[str, Any] = {}
-    if not ENCODER_CHECKPOINTS_DIR.exists():
+    if not base_dir.exists():
         return out
-    for run_file in sorted(ENCODER_CHECKPOINTS_DIR.glob("*/seed_*/training_run.json")):
+    for run_file in sorted(base_dir.glob("*/seed_*/training_run.json")):
         ckpt_dir = run_file.parent
         weights = ckpt_dir / "model.safetensors"
         entry: dict[str, Any] = {"training_run": json.loads(run_file.read_text(encoding="utf-8"))}
@@ -142,6 +144,7 @@ def build_manifest() -> dict[str, Any]:
         "environment": environment_info(),
         "data": data_info(),
         "encoder_checkpoints": checkpoints_info(),
+        "app_recipe_checkpoints": checkpoints_info(APP_RECIPE_CHECKPOINTS_DIR),
         "llm_responses": llm_responses_info(),
     }
 
@@ -160,3 +163,4 @@ if __name__ == "__main__":
     print(f"Python {env['python']} | CUDA {env.get('torch_cuda')} | GPU {env.get('gpu')}")
     print(f"Pacotes fixados divergentes ou ausentes: {mismatched or 'nenhum'}")
     print(f"Checkpoints: {list(m['encoder_checkpoints'])}")
+    print(f"Checkpoints da Fase 6: {list(m['app_recipe_checkpoints'])}")

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-16T23:17:04+00:00",
+  "generated_utc": "2026-11-30T18:17:31+00:00",
   "environment": {
     "python": "3.14.7",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -181,6 +181,38 @@
     }
   },
   "encoder_checkpoints": {
+    "bertabaporu/seed_100": {
+      "training_run": {
+        "hf_id": "pablocosta/bertabaporu-base-uncased",
+        "seed": 100,
+        "learning_rate": 2e-05,
+        "best_epoch": 3,
+        "fixed_epochs": null,
+        "val_f1_macro": 0.7637065637065636,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders/bertabaporu/seed_100/model.safetensors",
+        "bytes": 540803072,
+        "sha256": "8dc33906675cbbd90d0806d7f0dd409a2c9ed4eeb0da7335d917f9d4a2a7f9fb"
+      }
+    },
+    "bertabaporu/seed_2024": {
+      "training_run": {
+        "hf_id": "pablocosta/bertabaporu-base-uncased",
+        "seed": 2024,
+        "learning_rate": 2e-05,
+        "best_epoch": 7,
+        "fixed_epochs": null,
+        "val_f1_macro": 0.7288397469943508,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders/bertabaporu/seed_2024/model.safetensors",
+        "bytes": 540803072,
+        "sha256": "4db836cf26ef9f25ce097963f69b927befedd4ce8121a74c117f39af122f93c4"
+      }
+    },
     "bertabaporu/seed_42": {
       "training_run": {
         "hf_id": "pablocosta/bertabaporu-base-uncased",
@@ -254,6 +286,104 @@
         "path": "models/encoders/bertimbau_large/seed_42/model.safetensors",
         "bytes": 1337640872,
         "sha256": "cd836836f658e1a00d7f2cf1db06f368e0c4a37f9a5b196a05f95554fae11225"
+      }
+    }
+  },
+  "app_recipe_checkpoints": {
+    "bertabaporu_app/seed_100": {
+      "training_run": {
+        "hf_id": "pablocosta/bertabaporu-base-uncased",
+        "seed": 100,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "fixed_epochs": 4,
+        "val_f1_macro": 0.7348323318472572,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders_aplicacao/bertabaporu_app/seed_100/model.safetensors",
+        "bytes": 540803072,
+        "sha256": "35ce3aaa56603defe02b7deb467b6d1d433b048d07f8861ddd3d88deab53d561"
+      }
+    },
+    "bertabaporu_app/seed_2024": {
+      "training_run": {
+        "hf_id": "pablocosta/bertabaporu-base-uncased",
+        "seed": 2024,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "fixed_epochs": 4,
+        "val_f1_macro": 0.7074303405572755,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders_aplicacao/bertabaporu_app/seed_2024/model.safetensors",
+        "bytes": 540803072,
+        "sha256": "cb7ddfcf8e3c17dbb80e857144355dca7f4bc4314a38db9fef55c810e7ef4716"
+      }
+    },
+    "bertabaporu_app/seed_42": {
+      "training_run": {
+        "hf_id": "pablocosta/bertabaporu-base-uncased",
+        "seed": 42,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "fixed_epochs": 4,
+        "val_f1_macro": 0.7290490664350847,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders_aplicacao/bertabaporu_app/seed_42/model.safetensors",
+        "bytes": 540803072,
+        "sha256": "c6ec6c61dc38a882a48667beaba4b62c398107c1071668ce2552253f2b0f831d"
+      }
+    },
+    "bertimbau_large_app/seed_100": {
+      "training_run": {
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "seed": 100,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "fixed_epochs": 4,
+        "val_f1_macro": 0.726941216511888,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders_aplicacao/bertimbau_large_app/seed_100/model.safetensors",
+        "bytes": 1337640872,
+        "sha256": "2feffd3750ee2e04f60d3841ad35de4aab1db15412ece32ba25c204c3e888b48"
+      }
+    },
+    "bertimbau_large_app/seed_2024": {
+      "training_run": {
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "seed": 2024,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "fixed_epochs": 4,
+        "val_f1_macro": 0.7823606845107504,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders_aplicacao/bertimbau_large_app/seed_2024/model.safetensors",
+        "bytes": 1337640872,
+        "sha256": "f8f4f511767d28dc7bd962f4ce8d4e41e9f530bfd7e8dcc3c88a5a2024ffe49c"
+      }
+    },
+    "bertimbau_large_app/seed_42": {
+      "training_run": {
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "seed": 42,
+        "learning_rate": 2e-05,
+        "best_epoch": 4,
+        "fixed_epochs": 4,
+        "val_f1_macro": 0.7112534846187705,
+        "max_length": 160
+      },
+      "weights": {
+        "path": "models/encoders_aplicacao/bertimbau_large_app/seed_42/model.safetensors",
+        "bytes": 1337640872,
+        "sha256": "53867fe5f1e248d49edc6e77dc6a9c34b697d5a6374dee48435022e91ef5b748"
       }
     }
   },
