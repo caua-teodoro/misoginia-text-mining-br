@@ -9,7 +9,7 @@ Configurações globais do projeto MISO-BR:
 from pathlib import Path
 
 # =============================================================================
-# 1. Caminhos do Repositório
+# Caminhos do Repositório
 # =============================================================================
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
@@ -41,7 +41,7 @@ CV_FOLDS_JSON_FILE = SPLITS_DIR / "cv_5x3_folds.json"
 CV_FOLDS_CSV_FILE = SPLITS_DIR / "cv_5x3_folds.csv"
 
 # =============================================================================
-# 2. Dataset e Esquema de Colunas
+# Dataset e Esquema de Colunas
 # =============================================================================
 HF_DATASET_ID = "fabiopassos/miso-br"
 HF_REVISION = "v1.0"
@@ -66,7 +66,7 @@ REFERENCE_BASELINES = {
 }
 
 # =============================================================================
-# 3. Reprodutibilidade e Protocolo de Particionamento
+# Reprodutibilidade e Protocolo de Particionamento
 # =============================================================================
 SEED = 42
 TRANSFORMER_SEEDS = [42, 100, 2024]  # 3 seeds para encoders na Fase 2
@@ -91,7 +91,7 @@ NEAR_DUPLICATE_MIN_CHARS = 25
 CSV_LINE_TERMINATOR = "\r\n"
 
 # =============================================================================
-# 4. Hiperparâmetros Base para Fases Posteriores
+# Hiperparâmetros Base para Fases Posteriores
 # =============================================================================
 ENCODER_LR_GRID = [2e-5, 3e-5, 5e-5]
 ENCODER_MAX_EPOCHS = 10
@@ -101,7 +101,7 @@ BOOTSTRAP_CI_LEVEL = 0.95
 
 
 # =============================================================================
-# 5. Família A — Clássicos (Fase 1)
+# Família A — Clássicos (Fase 1)
 # =============================================================================
 # Representações: parâmetros fixos (não entram na busca). O texto entra como publicado,
 # sem lematização; `lowercase=True` neutraliza o marcador `USER` (twitter) vs. `user`
@@ -190,7 +190,7 @@ PHASE2_SETFIT_NESTED_FILE = METRICS_DIR / "phase2_setfit_nested_cv.csv"
 PHASE2_SETFIT_NESTED_INNER_FILE = METRICS_DIR / "phase2_setfit_nested_inner_scores.csv"
 
 # =============================================================================
-# 6. Famílias B e C — Embeddings Congelados, SetFit e Encoders (Fase 2)
+# Famílias B e C — Embeddings Congelados, SetFit e Encoders (Fase 2)
 # =============================================================================
 ENCODER_MAX_LENGTH = 160
 ENCODER_PATIENCE = 3
@@ -314,7 +314,7 @@ PHASE2_CV_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase2_family_b_cv_oof_predictio
 ENCODER_CHECKPOINTS_DIR = ROOT_DIR / "models" / "encoders"
 
 # =============================================================================
-# 7. Família D — LLMs (Fase 3)
+# Família D — LLMs (Fase 3)
 # =============================================================================
 # Dois LLMs (Sabiá e GPT), em zero-shot e few-shot.
 #
@@ -370,7 +370,7 @@ PHASE3_REPORT_FILE = METRICS_DIR / "phase3_report.json"
 PHASE3_VAL_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase3_val_predictions.csv"
 
 # =============================================================================
-# 8. Avaliação Final e Escolha do Modelo (Fase 5)
+# Avaliação Final e Escolha do Modelo (Fase 5)
 # =============================================================================
 PHASE5_TEST_RESULTS_FILE = METRICS_DIR / "phase5_test_results.csv"
 PHASE5_TEST_SEEDS_FILE = METRICS_DIR / "phase5_test_seeds_runs.csv"
@@ -383,7 +383,7 @@ PHASE5_REPORT_FILE = METRICS_DIR / "phase5_report.json"
 PHASE5_TEST_PREDICTIONS_FILE = PREDICTIONS_DIR / "phase5_test_predictions.csv"
 
 # =============================================================================
-# 9. Receita de Aplicação no Protocolo do MISO-BR (Fase 6, complementar)
+# Receita de Aplicação no Protocolo do MISO-BR (Fase 6, complementar)
 # =============================================================================
 # Configuração dos modelos aplicados à base própria:
 # receita da Fase 2 com texto em minúsculas e sem `url`, 4 épocas fixas (mediana da melhor época

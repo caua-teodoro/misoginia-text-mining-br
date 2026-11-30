@@ -1,6 +1,4 @@
 """
-Fase 6 (complementar)
-
 Os modelos que classificam a base própria
 seguem a receita da Fase 2 (lr 2e-5, AdamW, warmup 10%, decaimento linear planejado para 10
 épocas, clipping 1,0, `max_length` 160), com três diferenças:
@@ -96,7 +94,7 @@ def _subgroups(y: np.ndarray, pred: np.ndarray, sources: np.ndarray, conf: np.nd
 
 
 # =============================================================================
-# 1. Candidatos com a receita de aplicação
+# Candidatos com a receita de aplicação
 # =============================================================================
 def _run_app_candidate(
     key: str,
@@ -148,7 +146,7 @@ def _run_app_candidate(
 
 
 # =============================================================================
-# 2. Ablação opcional: ensemble do BERTabaporu com a receita ORIGINAL
+# Ablação opcional: ensemble do BERTabaporu
 # =============================================================================
 def _run_original_bertabaporu_ensemble(splits: dict[str, pd.DataFrame], cache: dict[str, Any],
                                        verbose: bool) -> list[dict[str, Any]]:
@@ -194,7 +192,7 @@ def _run_original_bertabaporu_ensemble(splits: dict[str, pd.DataFrame], cache: d
 
 
 # =============================================================================
-# 3. Pipeline
+# Pipeline
 # =============================================================================
 def run_phase6_pipeline(include_original_ensemble: bool = True, verbose: bool = True) -> dict[str, Any]:
     ensure_directories()

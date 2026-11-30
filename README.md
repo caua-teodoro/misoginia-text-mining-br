@@ -11,7 +11,6 @@
   </p>
   <p>
     <a href="#visão-geral"><b>Visão Geral</b></a> &nbsp;•&nbsp;
-    <a href="#status-das-etapas"><b>Status das Etapas</b></a> &nbsp;•&nbsp;
     <a href="#estrutura-do-repositório"><b>Estrutura do Repositório</b></a> &nbsp;•&nbsp;
     <a href="#como-executar"><b>Como Executar</b></a> &nbsp;•&nbsp;
     <a href="#referências-principais"><b>Referências</b></a>
@@ -30,73 +29,13 @@ Sob isolamento estrito do conjunto de teste — split estratificado fixo em **57
 1. **(A) Modelos Clássicos**: Grade de **7 classificadores** (`MultinomialNB`, `BernoulliNB`, `LogisticRegression`, `LinearSVC`, `RandomForest`, `XGBoost` ou `LightGBM`, `NB-SVM`) × **4 representações** (`BoW`, `TF-IDF de palavras`, `TF-IDF de caracteres 3–5`, `TF-IDF palavras + caracteres`), totalizando **26 combinações** sobre o texto como publicado (sem lematização). *Opcional*: léxico **HurtLex-PT** e lematização no melhor clássico.
 2. **(B) Embeddings Congelados e Poucos Dados**: `multilingual-E5` acoplado à Regressão Logística e **SetFit**. *Opcional*: `BGE-M3`.
 3. **(C) Encoders Pré-treinados via Fine-Tuning**: **BERTimbau** (Base e Large), **BERTabaporu** (pré-treinado em tweets brasileiros), **Albertina PT-BR 100M** e **XLM-RoBERTa base** (3 *seeds* cada no split fixo, *early stopping* e busca de *learning rate* `2e-5`, `3e-5`, `5e-5` na validação). *Opcional*: `Albertina 900M`, `XLM-R large` e `mDeBERTa-v3`.
-4. **(D) Large Language Models (LLMs)**: *(plano; executados 2 LLMs e sem controle de temperatura — ver [Status das Etapas](#status-das-etapas))* Avaliação de **3 LLMs** (ex.: `Sabiá` e `GPT` ou `Claude`) em configurações *zero-shot* e *few-shot* com temperatura `0`, prompt fixo baseado no guia de anotação do MISO-BR e cache de respostas. *(Nota: o Gemini fica fora desta família pois o `gemini-2.5-flash` realizou a triagem original do MISO-BR, o que lhe daria vantagem injusta).* *Opcional*: ajuste fino via **QLoRA** em decoder aberto de 7–8B.
+4. **(D) Large Language Models (LLMs)**: *(plano; executados 2 LLMs e sem controle de temperatura)* Avaliação de **3 LLMs** (ex.: `Sabiá` e `GPT` ou `Claude`) em configurações *zero-shot* e *few-shot* com temperatura `0`, prompt fixo baseado no guia de anotação do MISO-BR e cache de respostas. *(Nota: o Gemini fica fora desta família pois o `gemini-2.5-flash` realizou a triagem original do MISO-BR, o que lhe daria vantagem injusta).* *Opcional*: ajuste fino via **QLoRA** em decoder aberto de 7–8B.
 5. **(E) Melhorias nos 2 Melhores Modelos** *(fora do escopo: a Fase 4 não será executada, por decisão do projeto)*: Continuação do pré-treino (**TAPT**) do melhor encoder na base não rotulada própria seguida de novo *fine-tuning*, e **Ensemble** por média de probabilidades dos 2 melhores modelos. *Opcional*: transferência a partir de outros corpora (`ToLD-Br`, `HateBR`, `TuPy-E`) e aumento de dados restrito ao treino.
 
 Além da avaliação quantitativa e de custo (**F1-Macro** como métrica principal; precisão, recall e F1 da classe misógina; **PR-AUC** e **ROC-AUC**; tempo de treino, latência de inferência e custo de API por 1.000 textos; intervalos de confiança de 95% via **bootstrap** e comparação entre finalistas via **bootstrap pareado** ou **McNemar** com **correção de Holm**), o trabalho responde às seguintes análises (RQ2 e RQ3):
 * **Desempenho por Subgrupo e Análise Qualitativa de Erros (RQ2)**: Métricas estratificadas por origem (`source`: `twitter` vs. `olid-br`) e por concordância dos anotadores (`confidence_label`: `unanimous` vs. `majority`), leitura dos falsos positivos e falsos negativos dos 2–3 melhores modelos segundo as quatro categorias da dissertação (*sexualização/assédio, desqualificação intelectual, estereótipo de gênero, ameaça*) e insulto explícito vs. sutil/ironia, além de explicabilidade dos termos mais influentes. *Opcional*: avaliação cruzada em recortes de misoginia/sexismo (`ToLD-Br`, `HateBR`) e no **Multilingual HateCheck** em português.
 * **Modelagem de Tópicos (RQ3 — Extensão Opcional)**: Comparação entre **LDA** e **BERTopic** nas 448 instâncias misóginas para identificar temas latentes e relacioná-los às categorias da dissertação e aos erros da RQ2.
 
-
-A lista acima descreve o **plano** do projeto. O que foi de fato executado, o que foi feito com desvio do plano e o que ficou de fora está na seção seguinte.
-
----
-
-## Status das Etapas
-
-### Realizadas
-| Etapa | O que foi feito | Onde |
-|---|---|---|
-| Fase 0 — Dados | Cópia do MISO-BR v1.0, duplicatas e quase-duplicatas, atalho de fonte, splits 572/144/180 e folds da CV 5 × 3 | `00_dados.ipynb`, `src/data.py` |
-| Fase 1 — Família A | 26 combinações; hiperparâmetros na validação fixa; CV 5 × 3; **CV aninhada** (seleção refeita dentro de cada fold, sem a validação fixa) | `01_classicos.ipynb`, `src/features.py`, `src/nested_cv.py` |
-| Fase 2 — Família B | `multilingual-E5 + RL` (validação, CV 5 × 3 e **CV aninhada**) e `SetFit` (validação, 3 seeds, CV 5 × 3 e **CV aninhada** em GPU) | `02_encoders.ipynb`, `src/train_encoder.py` |
-| Fase 2 — Família C | 5 encoders (BERTimbau Base e Large, BERTabaporu, Albertina PT-BR 100M, XLM-R base), busca de *learning rate* e 3 seeds na validação fixa | `02_encoders.ipynb` |
-| Fase 5 — Teste | Avaliação única no teste; IC por bootstrap; testes **confirmatórios** entre campeões de família pré-especificados e **exploratórios** contra o líder no teste (bootstrap pareado + McNemar, Holm); subgrupos; explicabilidade dos modelos lineares | `05_avaliacao.ipynb`, `src/evaluate.py` |
-
-### Realizadas com desvio do plano
-| Etapa | Desvio | Consequência |
-|---|---|---|
-| Fase 3 — Família D | **2 LLMs** (`Sabiá S5`, `GPT-6.1 Sol`) em vez de 3 | As conclusões sobre "LLMs" valem só para esses dois modelos |
-| Fase 3 — Família D | **Temperatura não controlada**: o plano previa `0`, mas os dois provedores recusaram o parâmetro e nenhuma chamada o enviou (`temperature_sent` vazio); 1 execução por configuração | Variação entre execuções não medida; repetir as chamadas pode mudar rótulos |
-| Fase 3 — Família D | Respostas inválidas (5 do Sabiá no teste, 2 na validação zero-shot) | Ficam **sem rótulo** nas predições; contam como erro no F1-macro principal; o F1 só nas válidas é reportado ao lado |
-| Fase 3 — Custos | Custo do Sabiá calculado com o preço do Sabiá-4; o modelo chamado foi o `S5-free` | Custo superestimado em cerca de 8× |
-| Fase 2 — SetFit | **Implementação própria**, curta (2 pares por exemplo em vez de 20, camada de *embeddings* congelada, 1 época, 160 tokens) | Resultado vale para esta configuração, não para o método em geral |
-| Fase 5 — Ensemble | Reportado à parte o *ensemble* das 3 seeds do `BERTimbau Large` (o que a Fase 4 faria); fora do ranking, com custo e latência somados | O ranking compara só modelos individuais (seed 42) |
-| Fase 5 — Erros (RQ2) | Triagem por palavras-chave + **pré-codificação por leitura feita por IA (Claude)** das 66 instâncias erradas | Revisada depois pela equipe, que confirmou os 66 casos (`human_review = ok` em `phase5_error_manual_coding.csv`) |
-
-### Complementar (executada)
-| Etapa | O que faz | Onde |
-|---|---|---|
-| Fase 6 | Avalia, como candidatos extras no mesmo protocolo (572 → 144 → 180), a configuração dos modelos aplicados à base própria: `BERTabaporu` e `BERTimbau Large` com texto em minúsculas e sem `url`, **4 épocas fixas** (sem *early stopping*) e *ensemble* das 3 seeds. Inclui a ablação do *ensemble* do `BERTabaporu` com a receita original. Compara com as linhas da Fase 5 por bootstrap pareado + McNemar (Holm), tudo **exploratório**: o teste já foi usado na Fase 5 e não se reabre a escolha | `src/application_recipe.py`, `outputs/metrics/phase6_*` |
-
-Resultados da Fase 6 no teste (180), todos **exploratórios**. *Ensemble* = média das probabilidades das 3 seeds, limiar 0,5:
-
-| Modelo | Origem | F1-macro val. | F1-macro teste (IC 95%) | Média ± dp entre seeds (teste) |
-|---|---|---|---|---|
-| `BERTimbau Large` · receita de aplicação (minúsculas) | Fase 6 | 0,769 | 0,827 (0,769–0,878) | 0,807 ± 0,018 |
-| `BERTabaporu` · receita de aplicação | Fase 6 | 0,750 | 0,811 (0,751–0,866) | 0,805 ± 0,030 |
-| `BERTabaporu` · 3 seeds, receita original (ablação) | Fase 6 | 0,750 | 0,811 (0,750–0,866) | 0,816 ± 0,014 |
-| `Ensemble BERTimbau Large` (3 seeds, texto original) | Fase 5 | 0,805 | 0,850 (0,794–0,900) | — |
-| `BERTabaporu` (seed 42) | Fase 5 | 0,742 | 0,827 (0,768–0,878) | — |
-| `BERTimbau Large` (seed 42) | Fase 5 | 0,776 | 0,805 (0,744–0,861) | — |
-
-Nenhuma das 5 comparações pareadas é significativa (bootstrap pareado e McNemar, Holm: p = 1,0 em todas). As diferenças vão de −2,3 a +1,6 pontos, bem abaixo dos ~6 pontos que o teste de 180 consegue separar. Na prática, a receita de aplicação rende o mesmo que a receita original. O texto em minúsculas e sem `url`, que tira a pista de maiúsculas da fonte, não custou desempenho que se possa detectar. O *ensemble* do `BERTabaporu` não superou a seed 42, que foi a melhor das três nesse teste. Para a ablação, as seeds 100 e 2024 do `BERTabaporu` com a receita original foram treinadas agora, na GPU local, até a melhor época da Fase 2. Como o *fine-tuning* em GPU não é determinístico, esses pesos não são idênticos a um eventual treino anterior; os hashes estão no manifesto.
-
-### Omitidas (núcleo do plano)
-* **Fase 4 completa — fora do escopo por decisão do projeto (não será executada).** TAPT do melhor encoder na base não rotulada própria e *ensemble* dos 2 melhores modelos. O único *ensemble* reportado é o das 3 seeds do `BERTimbau Large`, à parte e fora do ranking (Fase 5).
-* **Terceiro LLM** da Família D.
-* **CV da Família C** (os encoders só têm a validação fixa; a estimativa independente deles é o teste).
-* **Explicabilidade dos encoders e LLMs** (só os pesos dos modelos lineares foram analisados).
-
-### Opcionais não executadas
-HurtLex-PT e lematização no melhor clássico; `BGE-M3`; `Albertina 900M`, `XLM-R large` e `mDeBERTa-v3`; QLoRA em decoder 7–8B; transferência de `ToLD-Br`/`HateBR`/`TuPy-E` e aumento de dados; avaliação cruzada e Multilingual HateCheck; **RQ3** (LDA vs. BERTopic).
-
-### Limitações de leitura dos resultados
-* **CV e seleção.** Na Fase 1, a CV aninhada mostrou que usar a validação fixa para escolher hiperparâmetros quase não enviesa a média de cada combinação (otimismo médio `−0,002`, nenhum significativo), mas escolher o vencedor entre 26 pela própria CV infla a estimativa em cerca de `1,5` ponto: o procedimento completo rende `0,714 ± 0,034`, contra `0,729` reportado para o melhor clássico. No E5 (`0,741` nas duas) e no SetFit (`0,713` original, `0,714 ± 0,035` aninhada) o otimismo é nulo; no SetFit a configuração escolhida dentro dos folds varia muito (a da validação fixa vence em só 4 de 15), mas as alternativas rendem praticamente o mesmo.
-* **Escolha do modelo no teste.** O líder no teste (`BERTabaporu`, `0,827`) foi escolhido olhando o próprio teste e seu F1 é otimista; ele não se distingue estatisticamente do `Sabiá S5 · few_shot`, do `BERTimbau Large`, do `BERTimbau Base` nem do `GPT-6.1 Sol`. A escolha a priori, só pela validação, seria o `Sabiá S5 · few_shot` (`0,811` no teste). Ver `model_selection` em `phase5_report.json`.
-* **Tamanho do teste.** Com 180 exemplos, diferenças menores que cerca de 6 pontos de F1-macro não são distinguíveis.
-* **Ruído de rótulo.** Na leitura dos erros (pré-codificação por IA confirmada na revisão humana), 16 dos 66 textos têm rótulo que parece discutível; parte dos "erros" dos melhores modelos pode ser divergência de anotação.
-* **Maiúsculas e marcadores como pista da fonte.** Os clássicos recebem o texto em minúsculas, mas os encoders que diferenciam maiúsculas (`BERTimbau`, `Albertina`, `XLM-RoBERTa`, E5) recebem o texto original. No Twitter o marcador de usuário é sempre `USER` e nenhum texto tem outra maiúscula; no OLID-BR predomina `user` e 12,7% dos textos têm maiúsculas fora dos marcadores. Esses modelos podem usar a grafia para inferir a fonte, que está associada à classe; padronizar só os marcadores não bastaria, e o texto não foi posto em minúsculas para eles. O `BERTabaporu` (*uncased*) não vê maiúsculas, mas todos os modelos podem usar o vocabulário dos marcadores (`url`, `rt user`, `user user`), que prevê a fonte com F1-macro de `0,821` mesmo em minúsculas.
 ---
 
 ## Estrutura do Repositório
@@ -122,7 +61,7 @@ misoginia-text-mining-br/
 │   ├── data.py                          # Carregamento do dataset e dos splits
 │   ├── features.py                      # BoW, TF-IDF de palavras e de caracteres (3-5), NB-SVM
 │   ├── nested_cv.py                     # CV aninhada das Famílias A e B (seleção dentro de cada fold)
-│   ├── train_encoder.py                 # Fine-tuning de encoders, SetFit e TAPT
+│   ├── train_encoder.py                 # Fine-tuning de encoders, SetFit (e suporte a TAPT, não usado)
 │   ├── llm.py                           # Prompt, exemplos, chamadas de API com cache e registro de custo
 │   ├── evaluate.py                      # Métricas, bootstrap, McNemar, Holm, resultados por subgrupo, Fase 5
 │   ├── error_coding.py                  # Codificação por leitura dos erros da Fase 5 (pré-codificação, a revisar)
